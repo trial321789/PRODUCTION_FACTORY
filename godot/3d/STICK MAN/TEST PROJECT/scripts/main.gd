@@ -39,6 +39,9 @@ var _scene_time := 0.0
 var _prev_states := {}
 var _blend := 0.0
 var _active_index := -1
+var _dip := 0.0
+var _last_framing := "center"
+var _fade: ColorRect
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -132,6 +135,14 @@ func _setup_captions() -> void:
 
 	caption = label
 
+	var fade := ColorRect.new()
+	fade.color = Color(0, 0, 0, 0)
+	fade.position = Vector2.ZERO
+	fade.size = Vector2(720, 1280)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(fade)
+	_fade = fade
+
 func _load_scenes() -> void:
 	var file := FileAccess.open(_scene_file, FileAccess.READ)
 	if file == null:
@@ -179,17 +190,56 @@ func _ease(u: float, mode: String) -> float:
 		_:
 			return u * u * (3.0 - 2.0 * u)
 
+func _auto_camera(scene: Dictionary) -> String:
+	var action := str(scene.get("action", "idle"))
+	var emotion := str(scene.get("emotion", "neutral"))
+	var props: Array = scene.get("props", [])
+
+	if _index == 0:
+		return "wide"
+	if action == "scroll" and props.has("phone"):
+		return "phone"
+	if action == "clock_check" and props.has("clock"):
+		return "clock"
+	if action == "overwhelmed" and props.has("tasks"):
+		return "tasks"
+	if emotion in ["surprised", "fear"]:
+		return "reaction"
+	if emotion in ["happy", "laugh", "excited"]:
+		return "close"
+	return "medium"
+
 func _apply_camera(scene: Dictionary) -> void:
-	var cam = scene.get("camera", "medium")
-	var preset_name := "medium"
+	var cam = scene.get("camera", "auto")
+	var preset_name := "auto"
 	if typeof(cam) == TYPE_DICTIONARY:
-		preset_name = str(cam.get("preset", "medium"))
+		preset_name = str(cam.get("preset", "auto"))
 	else:
 		preset_name = str(cam)
+
+	if preset_name.is_empty() or preset_name == "auto":
+		preset_name = _auto_camera(scene)
 
 	var preset: Dictionary = CAMERAS.get(preset_name, CAMERAS["medium"])
 	var pos: Vector3 = preset.pos
 	var look: Vector3 = preset.look
+
+	# Framing continuity: keep the character on the same side of the frame
+	# unless the scene explicitly asks for a change.
+	var framing := str(scene.get("framing", ""))
+	if framing.is_empty():
+		if preset_name in ["wide", "medium", "close", "reaction"]:
+			framing = _last_framing
+	else:
+		_last_framing = framing
+
+	var fx := 0.0
+	if framing == "left":
+		fx = -0.35
+	elif framing == "right":
+		fx = 0.35
+	look.x += fx
+	pos.x += fx * 0.6
 
 	var k := clampf(_scene_time / maxf(0.001, float(scene.duration)), 0.0, 1.0)
 	var move := str(scene.get("camera_move", "static"))
@@ -199,6 +249,11 @@ func _apply_camera(scene: Dictionary) -> void:
 		pos = pos.lerp(pos + (pos - look).normalized() * 1.2, 0.1 * _ease(k, "out"))
 	elif move == "pan":
 		pos.x += lerpf(-0.5, 0.5, _ease(k, "smooth"))
+	elif move == "tilt":
+		look.y += lerpf(-0.35, 0.45, _ease(k, "smooth"))
+	elif move == "handheld":
+		pos.x += sin(time * 2.1) * 0.02 + sin(time * 3.7) * 0.01
+		pos.y += sin(time * 1.7) * 0.015
 
 	camera.position = pos
 	camera.look_at(look)
@@ -221,6 +276,11 @@ func _process(delta: float) -> void:
 	if _active_index != _index:
 		_active_index = _index
 		stage.setup(scene)
+		if str(scene.get("transition", "cut")) == "dip":
+			_dip = 1.0
+
+	_dip = maxf(0.0, _dip - delta / 0.18)
+	_fade.color.a = _dip
 
 	_blend = maxf(0.0, _blend - delta)
 
