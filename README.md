@@ -1,11 +1,11 @@
-# CONTENT FACTORY
+# PRODUCTION FACTORY
 
 One repository for all animation / content production projects.
 
 Three major folders:
 
 ```
-CONTENT_FACTORY/
+PRODUCTION_FACTORY/
 ├── content-factory/      # auto video maker + hybrid film pipeline (browser)
 ├── 2d-vector-engine/     # procedural 2D cartoon reel engine (browser)
 └── godot/                # Godot 4.8 projects
