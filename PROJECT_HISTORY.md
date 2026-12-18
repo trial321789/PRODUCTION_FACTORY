@@ -1,0 +1,56 @@
+# PROJECT HISTORY
+
+Short record of how PRODUCTION FACTORY was built.
+
+## Origin
+
+Started as separate folders in `PRODUCTION HUB`:
+
+- `2D_VECTOR_ENGINE` - browser 2D cartoon reel engine (Canvas).
+- `CONTENT_FACTORY` - auto video maker (dashboard, controller, video engine).
+- `CONTENT_FACTORY_HYB` - Three.js + PixiJS + GSAP hybrid film pipeline.
+- `GO DOT` - Godot 4.8 3D projects (CARTOON FACTORY, FOX, STICK MAN).
+
+## Consolidation
+
+- Merged into one repository: **PRODUCTION_FACTORY** (`trial321789`).
+- Structure: `content-factory/`, `2d-vector-engine/`, `godot/` (with `2d/` and `3d/`).
+- Added shared `ANIMATION_BRAIN/` and `ASSETS_LIBRARY/`.
+- Originals removed after verification; nothing duplicated.
+
+## Animation Brain
+
+- **v1** - bible, action spec, lifelessness diagnostic, review protocol, roles.
+- **v2** - performance system (life, mechanics, face, coordination, secondary motion,
+  action design, quality scorecard) and motion recipes (idle, reach, turn, walk,
+  surprise, talking, interaction).
+- **v3** - content intelligence (trends, hooks, scripts, storyboards, metaphors,
+  retention, audio, captions, copyright), production intelligence and analytics.
+
+## Stickman Video Director (phases 1-9)
+
+| Phase | Delivered |
+|---|---|
+| 1 | Director V1.1 polish: narration fit, 8 camera presets verified |
+| 2 | Character Performance V3: shoulders, wrists, feet, sitting, more emotions |
+| 3 | Asset Library V1: character options, 11 environments, 16 props |
+| 4 | Script-to-Scene compiler with validation and auto camera selection |
+| 5 | Visual Director V2: framing continuity, tilt, handheld, dip transitions |
+| 6 | Audio engine: TTS voice, SFX, music, mixing, SRT subtitles |
+| 7 | Production workflow + approval-gated orchestrator (`produce.ps1`) |
+| 8 | Quality control scorecards and QC report |
+| 9 | 49 s explainer benchmark: "Why You Procrastinate" |
+
+## Current state
+
+- Godot 4.8 (GL Compatibility), GDScript only, 720x1280 at 30 FPS.
+- JSON-driven scenes: action, emotion, caption, camera, environment, props, SFX.
+- Deterministic rendering, no generative AI at production time.
+- Runs on i5-12400 / 8 GB RAM / Intel UHD 730.
+
+## Known limits
+
+- Uniform 3.5 s scene pacing.
+- Seated pose not fully readable.
+- No foot IK.
+- Placeholder TTS voice, generated music and SFX.
