@@ -83,6 +83,11 @@ var _clock_speed := 0.5
 var _notify: Array = []
 var _task_boxes: Array = []
 
+const PROPS := [
+	"lamp", "plant", "crate", "desk", "phone", "clock", "book", "bed",
+	"tasks", "chair", "computer", "money", "car", "wrench", "cup", "ball"
+]
+
 func setup(scene: Dictionary) -> void:
 	_clock_hour = null
 	_clock_minute = null

@@ -1,0 +1,100 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_move": "static",
+      "caption": "One task today.",
+      "duration": 2.5,
+      "emotion": "neutral",
+      "environment": "bedroom",
+      "props": [
+        "bed",
+        "lamp"
+      ]
+    },
+    {
+      "action": "notice_right",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "One quick check.",
+      "duration": 2.5,
+      "emotion": "neutral",
+      "environment": "bedroom",
+      "props": [
+        "phone",
+        "desk"
+      ]
+    },
+    {
+      "action": "scroll",
+      "camera": "phone",
+      "camera_move": "push",
+      "caption": "Just one video.",
+      "duration": 2.5,
+      "emotion": "happy",
+      "environment": "bedroom",
+      "props": [
+        "phone"
+      ]
+    },
+    {
+      "action": "clock_check",
+      "camera": "clock",
+      "camera_move": "push",
+      "caption": "Maybe two.",
+      "duration": 3.0,
+      "emotion": "neutral",
+      "environment": "bedroom",
+      "props": [
+        "clock"
+      ]
+    },
+    {
+      "action": "surprise",
+      "camera": "reaction",
+      "camera_move": "static",
+      "caption": "Two hours. Gone.",
+      "duration": 3.0,
+      "emotion": "surprised",
+      "environment": "bedroom",
+      "props": [
+        "clock",
+        "tasks"
+      ]
+    },
+    {
+      "action": "overwhelmed",
+      "camera": "tasks",
+      "camera_move": "push",
+      "caption": "Where did the time go?",
+      "duration": 3.0,
+      "emotion": "sad",
+      "environment": "bedroom",
+      "props": [
+        "tasks"
+      ]
+    },
+    {
+      "action": "laugh",
+      "camera": "close",
+      "camera_move": "static",
+      "caption": "The task is still waiting.",
+      "duration": 3.5,
+      "emotion": "laugh",
+      "environment": "office",
+      "props": [
+        "desk",
+        "book",
+        "lamp"
+      ]
+    }
+  ],
+  "title": "The Phone Trap"
+}

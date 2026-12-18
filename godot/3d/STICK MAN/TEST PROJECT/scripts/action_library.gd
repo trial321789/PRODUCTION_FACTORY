@@ -8,6 +8,12 @@ extends RefCounted
 # recovery so scenes can be blended safely.
 # =====================================================
 
+const ACTIONS := [
+	"idle", "notice_right", "reach", "surprise", "shrug", "laugh",
+	"point", "jump", "walk", "scroll", "clock_check", "overwhelmed",
+	"sit", "think", "run"
+]
+
 static func defaults() -> Dictionary:
 	return {
 		"walk": 0.0,
