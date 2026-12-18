@@ -81,7 +81,9 @@ func _init() -> void:
 			"camera": camera,
 			"camera_move": move,
 			"environment": env,
-			"props": props
+			"props": props,
+			"sfx": seg.get("sfx", []),
+			"voice": str(seg.get("voice", ""))
 		})
 		total += duration
 

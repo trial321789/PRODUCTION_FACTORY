@@ -17,7 +17,11 @@
       "props": [
         "bed",
         "lamp"
-      ]
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
     },
     {
       "action": "notice_right",
@@ -30,7 +34,9 @@
       "props": [
         "phone",
         "desk"
-      ]
+      ],
+      "sfx": [],
+      "voice": ""
     },
     {
       "action": "scroll",
@@ -42,7 +48,11 @@
       "environment": "bedroom",
       "props": [
         "phone"
-      ]
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
     },
     {
       "action": "clock_check",
@@ -54,7 +64,11 @@
       "environment": "bedroom",
       "props": [
         "clock"
-      ]
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "voice": ""
     },
     {
       "action": "surprise",
@@ -67,7 +81,11 @@
       "props": [
         "clock",
         "tasks"
-      ]
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "voice": ""
     },
     {
       "action": "overwhelmed",
@@ -79,7 +97,11 @@
       "environment": "bedroom",
       "props": [
         "tasks"
-      ]
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
     },
     {
       "action": "laugh",
@@ -93,7 +115,11 @@
         "desk",
         "book",
         "lamp"
-      ]
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
     }
   ],
   "title": "The Phone Trap"
