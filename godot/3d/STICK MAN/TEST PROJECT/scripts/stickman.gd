@@ -109,10 +109,12 @@ func _next_blink() -> float:
 
 var config := {
 	"head_scale": 1.0,
+	"eye_scale": 1.0,
 	"body": Color(0.1, 0.09, 0.11),
 	"overalls": Color(0.2, 0.4, 0.75),
 	"hat": Color(0.75, 0.2, 0.18),
-	"hat_enabled": true
+	"hat_enabled": true,
+	"hat_style": "cap"
 }
 
 var _ink := Gfx.standard(Color(0.1, 0.09, 0.11), 0.55)
@@ -230,30 +232,50 @@ func _build() -> void:
 
 	var head_mesh := _sphere(_head, _white, Vector3(0, 0.42, 0), Vector3(0.46, 0.46, 0.42))
 
-	# Cap on its own pivot so it can lag behind head motion.
+	# Hat on its own pivot so it can lag behind head motion.
 	_hat = _joint(_head, Vector3(0, 0.8, 0))
-	_hat.visible = bool(config.hat_enabled)
+	_hat.visible = bool(config.hat_enabled) and str(config.hat_style) != "none"
 
-	var cap := MeshInstance3D.new()
-	var cap_mesh := CylinderMesh.new()
-	cap_mesh.top_radius = 0.3
-	cap_mesh.bottom_radius = 0.42
-	cap_mesh.height = 0.2
-	cap.mesh = cap_mesh
-	cap.position = Vector3(0, 0.06, 0)
-	cap.material_override = _red
-	_hat.add_child(cap)
+	if str(config.hat_style) == "top":
+		var crown := MeshInstance3D.new()
+		var crown_mesh := CylinderMesh.new()
+		crown_mesh.top_radius = 0.26
+		crown_mesh.bottom_radius = 0.26
+		crown_mesh.height = 0.5
+		crown.mesh = crown_mesh
+		crown.position = Vector3(0, 0.25, 0)
+		crown.material_override = _red
+		_hat.add_child(crown)
 
-	var brim := MeshInstance3D.new()
-	var brim_mesh := CylinderMesh.new()
-	brim_mesh.top_radius = 0.34
-	brim_mesh.bottom_radius = 0.34
-	brim_mesh.height = 0.03
-	brim.mesh = brim_mesh
-	brim.position = Vector3(0, 0.0, 0.3)
-	brim.scale = Vector3(1.0, 1.0, 0.72)
-	brim.material_override = _red
-	_hat.add_child(brim)
+		var top_brim := MeshInstance3D.new()
+		var top_brim_mesh := CylinderMesh.new()
+		top_brim_mesh.top_radius = 0.38
+		top_brim_mesh.bottom_radius = 0.38
+		top_brim_mesh.height = 0.04
+		top_brim.mesh = top_brim_mesh
+		top_brim.material_override = _red
+		_hat.add_child(top_brim)
+	else:
+		var cap := MeshInstance3D.new()
+		var cap_mesh := CylinderMesh.new()
+		cap_mesh.top_radius = 0.3
+		cap_mesh.bottom_radius = 0.42
+		cap_mesh.height = 0.2
+		cap.mesh = cap_mesh
+		cap.position = Vector3(0, 0.06, 0)
+		cap.material_override = _red
+		_hat.add_child(cap)
+
+		var brim := MeshInstance3D.new()
+		var brim_mesh := CylinderMesh.new()
+		brim_mesh.top_radius = 0.34
+		brim_mesh.bottom_radius = 0.34
+		brim_mesh.height = 0.03
+		brim.mesh = brim_mesh
+		brim.position = Vector3(0, 0.0, 0.3)
+		brim.scale = Vector3(1.0, 1.0, 0.72)
+		brim.material_override = _red
+		_hat.add_child(brim)
 
 	# Eyes.
 	for side in [-1, 1]:
@@ -497,8 +519,8 @@ func update(time: float, delta: float) -> void:
 		var eye: MeshInstance3D = entry.eye
 		var pupil: MeshInstance3D = entry.pupil
 
-		eye.scale = Vector3(0.115, 0.14 * eye_open, 0.075)
-		pupil.scale = Vector3(0.05, 0.06 * eye_open, 0.032)
+		eye.scale = Vector3(0.115, 0.14 * eye_open, 0.075) * float(config.eye_scale)
+		pupil.scale = Vector3(0.05, 0.06 * eye_open, 0.032) * float(config.eye_scale)
 		pupil.position.x = eye.position.x + clampf(_eye_look.x * 0.03, -0.04, 0.04)
 		pupil.position.y = 0.49 + clampf(_eye_look.y * 0.02, -0.025, 0.025)
 

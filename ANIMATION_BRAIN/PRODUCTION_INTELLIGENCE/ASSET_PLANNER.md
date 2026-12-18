@@ -24,6 +24,12 @@ LICENSE:
 ESTIMATED COST (low / medium / high):
 ```
 
+## Library V1 contents (implemented)
+
+- **Characters:** config-driven colors, head scale, eye scale, hat style (cap / top / none). Example configs: `worker_01.json`, `worker_02.json`.
+- **Environments:** studio, bedroom, office, school, hospital, street, park, shop, factory, lab, abstract.
+- **Props:** lamp, plant, crate, desk, phone, clock, book, bed, tasks, chair, computer, money, car, wrench, cup, ball.
+
 ## Rules
 
 - Reuse before creating.

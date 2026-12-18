@@ -160,10 +160,12 @@ func _load_character(path: String) -> void:
 		return
 
 	stick.config.head_scale = float(data.get("head_scale", 1.0))
+	stick.config.eye_scale = float(data.get("eye_scale", 1.0))
 	stick.config.body = Color.from_string(str(data.get("body", "#1a171c")), Color(0.1, 0.09, 0.11))
 	stick.config.overalls = Color.from_string(str(data.get("overalls", "#3d6fbf")), Color(0.2, 0.4, 0.75))
 	stick.config.hat = Color.from_string(str(data.get("hat", "#c23a2f")), Color(0.75, 0.2, 0.18))
 	stick.config.hat_enabled = bool(data.get("hat_enabled", true))
+	stick.config.hat_style = str(data.get("hat_style", "cap"))
 
 func _ease(u: float, mode: String) -> float:
 	u = clampf(u, 0.0, 1.0)
