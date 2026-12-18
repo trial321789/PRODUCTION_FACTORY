@@ -42,7 +42,7 @@ New-Item -ItemType Directory -Force $tmp | Out-Null
 Add-Type -AssemblyName System.Speech
 $tts = New-Object System.Speech.Synthesis.SpeechSynthesizer
 try { $tts.SelectVoice($Voice) } catch { Write-Warning "Voice not found, using default." }
-$tts.Rate = -1
+$tts.Rate = 0
 
 $wavs = @()
 $starts = @()

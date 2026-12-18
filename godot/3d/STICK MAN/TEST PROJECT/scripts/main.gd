@@ -11,7 +11,7 @@ const Stickman = preload("res://scripts/stickman.gd")
 const Stage = preload("res://scripts/stage.gd")
 const Actions = preload("res://scripts/action_library.gd")
 
-const SCENE_FILE := "res://data/scenes/phone_trap_20s.json"
+const DEFAULT_SCENE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
 
 const CAMERAS := {
@@ -33,6 +33,7 @@ var caption: RichTextLabel
 var stage: Node3D
 
 var _scenes: Array = []
+var _scene_file := DEFAULT_SCENE
 var _index := 0
 var _scene_time := 0.0
 var _prev_states := {}
@@ -40,6 +41,11 @@ var _blend := 0.0
 var _active_index := -1
 
 func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	for i in args.size():
+		if args[i] == "--scene" and i + 1 < args.size():
+			_scene_file = args[i + 1]
+
 	_setup_environment()
 	_setup_lights()
 
@@ -127,14 +133,14 @@ func _setup_captions() -> void:
 	caption = label
 
 func _load_scenes() -> void:
-	var file := FileAccess.open(SCENE_FILE, FileAccess.READ)
+	var file := FileAccess.open(_scene_file, FileAccess.READ)
 	if file == null:
-		push_error("Cannot open " + SCENE_FILE)
+		push_error("Cannot open " + _scene_file)
 		return
 
 	var data = JSON.parse_string(file.get_as_text())
 	if typeof(data) != TYPE_DICTIONARY:
-		push_error("Invalid scene JSON: " + SCENE_FILE)
+		push_error("Invalid scene JSON: " + _scene_file)
 		return
 
 	_scenes = data.get("scenes", []) as Array
