@@ -1,0 +1,92 @@
+extends RefCounted
+
+# =====================================================
+# ACTION LIBRARY
+# Reusable stickman actions. Each action returns a
+# complete state dictionary for time t (seconds) inside
+# a scene. Actions include their own anticipation and
+# recovery so scenes can be blended safely.
+# =====================================================
+
+static func defaults() -> Dictionary:
+	return {
+		"walk": 0.0,
+		"wave": 0.0,
+		"shrug": 0.0,
+		"point": 0.0,
+		"laugh": 0.0,
+		"bounce": 0.0,
+		"look_x": 0.0,
+		"look_y": 0.0,
+		"eye_x": 0.0,
+		"eye_y": 0.0,
+		"lean": 0.0,
+		"twist": 0.0,
+		"startle": 0.0,
+		"reach": 0.0,
+		"jump": 0.0
+	}
+
+static func _ease(u: float, mode: String) -> float:
+	u = clampf(u, 0.0, 1.0)
+	match mode:
+		"in":
+			return u * u * u
+		"out":
+			return 1.0 - pow(1.0 - u, 3.0)
+		"snap":
+			return 1.0 - pow(1.0 - u, 5.0)
+		_:
+			return u * u * (3.0 - 2.0 * u)
+
+static func _track(t: float, keys: Array) -> float:
+	if t <= keys[0][0]:
+		return keys[0][1]
+
+	for i in range(1, keys.size()):
+		if t <= keys[i][0]:
+			var a: Array = keys[i - 1]
+			var b: Array = keys[i]
+			var u: float = (t - a[0]) / maxf(0.0001, b[0] - a[0])
+			var mode: String = a[2] if a.size() > 2 else "smooth"
+			return lerpf(a[1], b[1], _ease(u, mode))
+
+	return keys[keys.size() - 1][1]
+
+static func sample(action: String, t: float) -> Dictionary:
+	var s := defaults()
+
+	match action:
+		"notice_right":
+			s.eye_x = _track(t, [[0.0, 0.0, "snap"], [0.15, 0.95], [1.2, 0.95, "smooth"], [1.6, 0.3]])
+			s.look_x = _track(t, [[0.1, 0.0, "in"], [0.3, -0.06], [0.3, -0.06, "snap"], [0.9, 0.92], [0.9, 0.92, "smooth"], [1.3, 0.76]])
+			s.twist = _track(t, [[0.25, 0.0, "out"], [1.0, 0.28]])
+			s.lean = _track(t, [[0.3, 0.0, "out"], [1.0, 0.05]])
+		"reach":
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.2, 0.9], [1.6, 0.9, "smooth"], [1.9, 0.0]])
+			s.look_y = _track(t, [[0.15, 0.0, "out"], [0.5, -0.5], [1.6, -0.5, "smooth"], [1.9, 0.0]])
+			s.reach = _track(t, [[0.0, 0.0, "out"], [0.5, 1.0], [1.6, 1.0, "snap"], [1.9, 0.0]])
+			s.jump = _track(t, [[1.0, 0.0, "snap"], [1.12, 0.8], [1.24, 0.0], [1.3, -0.18], [1.5, 0.0]])
+			s.lean = _track(t, [[0.3, 0.0, "out"], [0.8, -0.06], [1.5, -0.06, "smooth"], [1.9, 0.0]])
+		"surprise":
+			s.eye_x = _track(t, [[0.0, 0.5, "snap"], [0.12, 0.2]])
+			s.look_y = _track(t, [[0.0, 0.0, "snap"], [0.12, -0.45], [0.8, -0.45, "smooth"], [1.2, 0.0]])
+			s.startle = _track(t, [[0.0, 0.0, "snap"], [0.12, 1.0], [0.8, 1.0, "smooth"], [1.2, 0.0]])
+			s.lean = _track(t, [[0.0, 0.05, "snap"], [0.12, -0.14], [0.8, -0.14, "smooth"], [1.2, 0.0]])
+		"shrug":
+			s.shrug = _track(t, [[0.0, 0.0, "out"], [0.3, 1.0], [1.2, 1.0, "smooth"], [1.5, 0.0]])
+			s.look_y = _track(t, [[0.2, 0.0, "out"], [0.4, 0.1], [1.2, 0.1, "smooth"], [1.5, 0.0]])
+		"laugh":
+			s.laugh = _track(t, [[0.0, 0.0, "snap"], [0.2, 1.0], [1.4, 1.0, "smooth"], [1.8, 0.0]])
+			s.bounce = s.laugh
+		"point":
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.15, 0.6], [1.2, 0.6, "smooth"], [1.5, 0.0]])
+			s.point = _track(t, [[0.1, 0.0, "snap"], [0.3, 1.0], [1.2, 1.0, "smooth"], [1.5, 0.0]])
+			s.look_y = _track(t, [[0.1, 0.0, "out"], [0.4, -0.4], [1.2, -0.4, "smooth"], [1.5, 0.0]])
+		"jump":
+			s.jump = _track(t, [[0.0, 0.0, "snap"], [0.15, 1.0], [0.3, 0.0], [0.4, -0.2], [0.6, 0.0]])
+			s.lean = _track(t, [[0.0, 0.0, "snap"], [0.15, -0.08], [0.4, 0.06], [0.7, 0.0]])
+		"walk":
+			s.walk = 1.0
+
+	return s

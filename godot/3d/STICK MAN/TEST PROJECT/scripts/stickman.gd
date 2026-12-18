@@ -46,6 +46,12 @@ var _hat: Node3D
 var _prev_head := Vector3.ZERO
 var _hat_rot := Vector2.ZERO
 var _hat_vel := Vector2.ZERO
+var _emo_chest := 0.0
+var _emo_knee := 0.0
+var _emo_hip := 0.0
+var _emo_arm := 0.0
+var _emo_head := 0.0
+var _force_blink := false
 var _eyes: Array = []
 var _brows: Array = []
 var _mouths := {}
@@ -77,7 +83,7 @@ var _mouth_timer := 0.0
 var _mouth_scale := 1.0
 var _mouth_base := {}
 var _blink_phase := -1.0
-var _blink_timer := 2.4
+var _blink_timer := 0.7
 var _blink_seed := 7.13
 
 func _damp(current: float, target: float, rate: float, delta: float) -> float:
@@ -327,6 +333,9 @@ func update(time: float, delta: float) -> void:
 	var weight := _noise(time * 0.18, 3.1) * 0.8
 
 	_blink_timer -= delta
+	if _force_blink and _blink_phase < 0.0:
+		_force_blink = false
+		_blink_phase = 0.0
 	if _blink_timer <= 0.0 and _blink_phase < 0.0:
 		_blink_phase = 0.0
 	if _blink_phase >= 0.0:
@@ -341,8 +350,16 @@ func update(time: float, delta: float) -> void:
 	if _blink_phase >= 0.0:
 		blink = sin(PI * clampf(_blink_phase, 0.0, 1.0))
 
+	# --- emotional posture: one state drives the whole body ---
+	var emo := _emotion_targets(_expression)
+	_emo_chest = _damp(_emo_chest, emo.chest, 4.0, delta)
+	_emo_knee = _damp(_emo_knee, emo.knee, 4.0, delta)
+	_emo_hip = _damp(_emo_hip, emo.hip, 4.0, delta)
+	_emo_arm = _damp(_emo_arm, emo.arm, 4.0, delta)
+	_emo_head = _damp(_emo_head, emo.head, 4.0, delta)
+
 	# --- root / weight (legs stay planted) ---
-	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02
+	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02 + _emo_hip
 	_hips.position.x = weight * 0.012
 	_hips.rotation.z = sin(_walk_phase) * 0.04 * walk + weight * 0.015
 	_hips.rotation.x = 0.0
@@ -350,13 +367,13 @@ func update(time: float, delta: float) -> void:
 
 	# --- chest leads the body, head leads the chest ---
 	_chest.rotation.y = _damp(_chest.rotation.y, state.twist + state.look_x * 0.08, 5.0, delta)
-	_chest.rotation.x = _damp(_chest.rotation.x, state.lean - state.startle * 0.14 - state.laugh * 0.06, 7.0, delta)
+	_chest.rotation.x = _damp(_chest.rotation.x, state.lean - state.startle * 0.14 - state.laugh * 0.06 + _emo_chest, 7.0, delta)
 	_chest.rotation.z = _damp(_chest.rotation.z, weight * 0.015, 6.0, delta)
 	_chest.position.y = breath * 0.004
 	_torso.scale.y = 1.0 + breath * 0.015
 
 	# --- head: slowest to settle, always micro-moving ---
-	var pitch_target: float = -state.look_y * 0.25 - state.laugh * 0.25 - state.startle * 0.1
+	var pitch_target: float = -state.look_y * 0.25 - state.laugh * 0.25 - state.startle * 0.1 + _emo_head
 	pitch_target += _noise(time * 0.7, 7.7) * 0.02 + _noise(time * 1.5, 2.2) * 0.01 - breath * 0.008
 	_head_yaw = _damp(_head_yaw, state.look_x, 8.0, delta)
 	_head_pitch = _damp(_head_pitch, pitch_target, 10.0, delta)
@@ -386,10 +403,10 @@ func update(time: float, delta: float) -> void:
 	_eye_factor = _damp(_eye_factor, _eye_target, 14.0, delta)
 
 	# --- legs ---
-	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35
-	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35
-	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45
-	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45
+	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08
+	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08
+	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12
+	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12
 	_leg_l.rotation.z = weight * 0.02
 	_leg_r.rotation.z = weight * 0.02
 
@@ -397,11 +414,11 @@ func update(time: float, delta: float) -> void:
 	var swing := sin(_walk_phase) * 0.45 * walk
 
 	_arm_l.rotation.x = _damp(_arm_l.rotation.x, swing - state.laugh * 0.5 - state.startle * 0.15, 12.0, delta)
-	_arm_l.rotation.z = _damp(_arm_l.rotation.z, -0.12 - state.shrug * 0.5 - state.startle * 1.15, 10.0, delta)
+	_arm_l.rotation.z = _damp(_arm_l.rotation.z, -0.12 - state.shrug * 0.5 - state.startle * 1.15 - _emo_arm + _noise(time * 0.35, 11.0) * 0.03, 10.0, delta)
 	_arm_l_fore.rotation.z = _damp(_arm_l_fore.rotation.z, -state.shrug * 1.3 + state.laugh * 1.1 + state.startle * 1.4, 9.0, delta)
 
 	_arm_r.rotation.x = _damp(_arm_r.rotation.x, -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1, 12.0, delta)
-	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9, 10.0, delta)
+	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9 + _emo_arm + _noise(time * 0.4, 12.0) * 0.03, 10.0, delta)
 	_arm_r_fore.rotation.z = _damp(_arm_r_fore.rotation.z, state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1 - state.startle * 1.4 - state.reach * 0.2, 9.0, delta)
 
 	# --- face: asymmetric brows, delayed mouth, blink ---
@@ -448,3 +465,22 @@ func _noise(t: float, seed_offset: float) -> float:
 	var f := t - i
 	var u := f * f * (3.0 - 2.0 * f)
 	return lerpf(_hash(i + seed_offset), _hash(i + 1.0 + seed_offset), u) * 2.0 - 1.0
+
+func blink_now() -> void:
+	_force_blink = true
+
+# One emotional state feeds the face and the whole posture.
+func _emotion_targets(name: String) -> Dictionary:
+	match name:
+		"surprised":
+			return { "chest": -0.07, "knee": 0.16, "hip": -0.025, "arm": 0.12, "head": -0.06 }
+		"happy", "laugh", "excited":
+			return { "chest": 0.02, "knee": 0.03, "hip": 0.008, "arm": 0.05, "head": -0.02 }
+		"sad":
+			return { "chest": 0.08, "knee": 0.06, "hip": -0.02, "arm": -0.04, "head": 0.1 }
+		"confused":
+			return { "chest": 0.0, "knee": 0.04, "hip": 0.0, "arm": 0.03, "head": 0.02 }
+		"angry":
+			return { "chest": -0.03, "knee": 0.05, "hip": -0.01, "arm": 0.08, "head": 0.03 }
+		_:
+			return { "chest": 0.0, "knee": 0.025, "hip": 0.0, "arm": 0.0, "head": 0.0 }

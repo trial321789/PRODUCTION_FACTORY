@@ -1,0 +1,49 @@
+{
+  "title": "The Procrastinator",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "scenes": [
+    {
+      "duration": 3.5,
+      "action": "idle",
+      "emotion": "neutral",
+      "caption": "Tomorrow is the deadline.",
+      "camera": "wide"
+    },
+    {
+      "duration": 3.5,
+      "action": "notice_right",
+      "emotion": "neutral",
+      "caption": "Just five more minutes.",
+      "camera": "medium"
+    },
+    {
+      "duration": 3.5,
+      "action": "reach",
+      "emotion": "happy",
+      "caption": "One more video, then I start.",
+      "camera": "close"
+    },
+    {
+      "duration": 3.5,
+      "action": "surprise",
+      "emotion": "surprised",
+      "caption": "Wait... the deadline is TODAY?",
+      "camera": "close"
+    },
+    {
+      "duration": 3.0,
+      "action": "shrug",
+      "emotion": "confused",
+      "caption": "Well. It can't be helped.",
+      "camera": "medium"
+    },
+    {
+      "duration": 3.0,
+      "action": "laugh",
+      "emotion": "laugh",
+      "caption": "Next time I'll start early.",
+      "camera": "wide"
+    }
+  ]
+}
