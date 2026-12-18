@@ -20,7 +20,7 @@ Central instructions for any agent working in this repository.
 - An animation is not done because the code runs. Render a preview and inspect it.
 - Never claim a visual result you did not see in a rendered frame or video.
 - Renders go inside the project that made them: `<project>/renders/`.
-- Keep only video output there (`.mp4` / `.avi`). Delete extracted frames, contact sheets and test images after review.
+- Keep video output there (`.mp4` / `.avi`) plus at most ONE review JPEG: a contact-sheet collage of sampled frames. No individual frame images.
 - Reusable assets go in `ASSETS_LIBRARY/`, never copied into a project.
 - One feature at a time. Preview -> critic review -> user approval -> next.
 - The user must approve before a final render.

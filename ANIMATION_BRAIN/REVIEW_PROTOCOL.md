@@ -19,7 +19,7 @@ Run the scene. Check runtime errors, resource errors, performance, loading.
 
 - 3-10 seconds, 24 or 30 FPS.
 - Lower resolution only if rendering time demands it.
-- Complete character visible; critical frames included.
+- Complete character visible; critical frames included in ONE collage JPEG.
 - Save to the project that produced it: `<project>/renders/`.
 
 ## Stage 5 - Critic review

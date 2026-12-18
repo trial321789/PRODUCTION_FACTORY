@@ -21,7 +21,7 @@ the browser vector engine and the hybrid film pipeline.
 2. Write the action spec (intention, emotion, keyposes, timing).
 3. Implement one focused action.
 4. Render a short preview into the project's `renders/` folder.
-5. Run the lifelessness diagnostic on the actual frames (delete the extracted images afterwards; keep only the video).
+5. Run the lifelessness diagnostic on the actual frames: extract exactly ONE contact-sheet collage JPEG (grid of sampled frames), never individual frames.
 6. Critic review (independent, read-only).
 7. Present preview + findings, stop, wait for user approval.
 
