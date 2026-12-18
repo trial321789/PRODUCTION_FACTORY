@@ -11,7 +11,7 @@ const Stickman = preload("res://scripts/stickman.gd")
 const Stage = preload("res://scripts/stage.gd")
 const Actions = preload("res://scripts/action_library.gd")
 
-const SCENE_FILE := "res://data/scenes/demo_20s.json"
+const SCENE_FILE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
 
 var time := 0.0
@@ -19,6 +19,7 @@ var time := 0.0
 var stick: Stickman
 var camera: Camera3D
 var caption: Label
+var stage: Node3D
 
 var _scenes: Array = []
 var _index := 0
@@ -26,15 +27,17 @@ var _scene_time := 0.0
 var _prev_states := {}
 var _blend := 0.0
 var _cam_push := 0.0
+var _active_index := -1
 
 func _ready() -> void:
 	_setup_environment()
 	_setup_lights()
 
-	var stage := Stage.new()
+	stage = Stage.new()
 	add_child(stage)
 
 	stick = Stickman.new()
+	_load_scenes()
 	add_child(stick)
 
 	camera = Camera3D.new()
@@ -43,7 +46,6 @@ func _ready() -> void:
 	add_child(camera)
 
 	_setup_captions()
-	_load_scenes()
 
 func _setup_environment() -> void:
 	var world := WorldEnvironment.new()
@@ -123,8 +125,26 @@ func _load_scenes() -> void:
 		return
 
 	_scenes = data.get("scenes", []) as Array
-	if not _scenes.is_empty():
-		caption.text = _scenes[0].get("caption", "")
+	_load_character(str(data.get("character", "")))
+
+func _load_character(path: String) -> void:
+	if path.is_empty():
+		return
+
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_warning("Cannot open character config " + path)
+		return
+
+	var data = JSON.parse_string(file.get_as_text())
+	if typeof(data) != TYPE_DICTIONARY:
+		return
+
+	stick.config.head_scale = float(data.get("head_scale", 1.0))
+	stick.config.body = Color.from_string(str(data.get("body", "#1a171c")), Color(0.1, 0.09, 0.11))
+	stick.config.overalls = Color.from_string(str(data.get("overalls", "#3d6fbf")), Color(0.2, 0.4, 0.75))
+	stick.config.hat = Color.from_string(str(data.get("hat", "#c23a2f")), Color(0.75, 0.2, 0.18))
+	stick.config.hat_enabled = bool(data.get("hat_enabled", true))
 
 func _process(delta: float) -> void:
 	time += delta
@@ -140,6 +160,10 @@ func _process(delta: float) -> void:
 		_index = (_index + 1) % _scenes.size()
 		_blend = BLEND_TIME
 		scene = _scenes[_index]
+
+	if _active_index != _index:
+		_active_index = _index
+		stage.setup(scene)
 
 	_blend = maxf(0.0, _blend - delta)
 

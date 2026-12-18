@@ -96,6 +96,14 @@ func _rand01() -> float:
 func _next_blink() -> float:
 	return 1.8 + _rand01() * 4.2
 
+var config := {
+	"head_scale": 1.0,
+	"body": Color(0.1, 0.09, 0.11),
+	"overalls": Color(0.2, 0.4, 0.75),
+	"hat": Color(0.75, 0.2, 0.18),
+	"hat_enabled": true
+}
+
 var _ink := Gfx.standard(Color(0.1, 0.09, 0.11), 0.55)
 var _white := Gfx.standard(Color(0.97, 0.95, 0.9), 0.6)
 var _black := Gfx.standard(Color(0.03, 0.03, 0.04), 0.45)
@@ -153,6 +161,10 @@ func _limb(parent: Node3D, radius: float, length: float, mat: Material) -> MeshI
 	return mi
 
 func _build() -> void:
+	_ink = Gfx.standard(config.body, 0.55)
+	_blue = Gfx.standard(config.overalls, 0.75)
+	_red = Gfx.standard(config.hat, 0.7)
+
 	_hips = Node3D.new()
 	_hips.position = Vector3(0, 1.02, 0)
 	add_child(_hips)
@@ -193,6 +205,7 @@ func _build() -> void:
 
 	# Neck and head.
 	_head = _joint(_chest, Vector3(0, 0.94, 0))
+	_head.scale = Vector3.ONE * float(config.head_scale)
 
 	var neck := MeshInstance3D.new()
 	var neck_mesh := CylinderMesh.new()
@@ -208,6 +221,7 @@ func _build() -> void:
 
 	# Cap on its own pivot so it can lag behind head motion.
 	_hat = _joint(_head, Vector3(0, 0.8, 0))
+	_hat.visible = bool(config.hat_enabled)
 
 	var cap := MeshInstance3D.new()
 	var cap_mesh := CylinderMesh.new()
