@@ -25,7 +25,8 @@ static func defaults() -> Dictionary:
 		"startle": 0.0,
 		"reach": 0.0,
 		"jump": 0.0,
-		"hold": 0.0
+		"hold": 0.0,
+		"sit": 0.0
 	}
 
 static func _ease(u: float, mode: String) -> float:
@@ -108,5 +109,17 @@ static func sample(action: String, t: float) -> Dictionary:
 			s.look_y = _track(t, [[0.0, 0.0, "out"], [0.6, 0.25], [1.6, 0.25, "smooth"], [2.0, 0.0]])
 			s.lean = _track(t, [[0.2, 0.0, "out"], [0.8, 0.08], [1.6, 0.08, "smooth"], [2.0, 0.0]])
 			s.shrug = _track(t, [[0.4, 0.0, "out"], [0.8, 0.35], [1.6, 0.35, "smooth"], [2.0, 0.0]])
+		"sit":
+			s.sit = _track(t, [[0.0, 0.0, "out"], [0.5, 1.0], [2.5, 1.0, "smooth"], [2.8, 0.0]])
+			s.look_y = _track(t, [[0.2, 0.0, "out"], [0.6, 0.12], [2.5, 0.12, "smooth"], [2.8, 0.0]])
+		"think":
+			s.look_y = _track(t, [[0.0, 0.0, "out"], [0.4, -0.35], [1.6, -0.35, "smooth"], [2.0, 0.0]])
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.2, 0.7], [1.6, 0.7, "smooth"], [2.0, 0.0]])
+			s.hold = _track(t, [[0.3, 0.0, "out"], [0.7, 0.5], [1.6, 0.5, "smooth"], [2.0, 0.0]])
+			s.twist = _track(t, [[0.3, 0.0, "out"], [0.9, 0.08], [1.6, 0.08, "smooth"], [2.0, 0.0]])
+		"run":
+			s.walk = 1.0
+			s.lean = _track(t, [[0.0, 0.0, "out"], [0.3, 0.18], [2.0, 0.18, "smooth"], [2.4, 0.0]])
+			s.bounce = 0.6
 
 	return s

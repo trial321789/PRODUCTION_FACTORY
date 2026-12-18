@@ -25,7 +25,8 @@ var state := {
 	"startle": 0.0,
 	"reach": 0.0,
 	"jump": 0.0,
-	"hold": 0.0
+	"hold": 0.0,
+	"sit": 0.0
 }
 
 const EXPRESSIONS := {
@@ -36,7 +37,10 @@ const EXPRESSIONS := {
 	"angry": { "mouth": "flat", "brow_angle": -0.55, "brow_lift": -0.03, "eye": 1.0 },
 	"laugh": { "mouth": "grin", "brow_angle": -0.2, "brow_lift": 0.05, "eye": 0.35 },
 	"confused": { "mouth": "flat", "brow_angle": 0.25, "brow_lift": 0.04, "eye": 0.9 },
-	"excited": { "mouth": "grin", "brow_angle": -0.15, "brow_lift": 0.07, "eye": 1.2 }
+	"excited": { "mouth": "grin", "brow_angle": -0.15, "brow_lift": 0.07, "eye": 1.2 },
+	"fear": { "mouth": "o", "brow_angle": 0.4, "brow_lift": 0.05, "eye": 1.25 },
+	"frustrated": { "mouth": "frown", "brow_angle": -0.45, "brow_lift": -0.02, "eye": 0.85 },
+	"thinking": { "mouth": "flat", "brow_angle": 0.15, "brow_lift": 0.03, "eye": 0.9 }
 }
 
 var _hips: Node3D
@@ -60,6 +64,12 @@ var _arm_l: Node3D
 var _arm_l_fore: Node3D
 var _arm_r: Node3D
 var _arm_r_fore: Node3D
+var _shoulder_l: Node3D
+var _shoulder_r: Node3D
+var _hand_l: Node3D
+var _hand_r: Node3D
+var _foot_l: Node3D
+var _foot_r: Node3D
 var _leg_l: Node3D
 var _leg_l_shin: Node3D
 var _leg_r: Node3D
@@ -282,30 +292,37 @@ func _build() -> void:
 	_mouths["grin"] = grin
 
 	# Arms.
-	_arm_l = _joint(_chest, Vector3(-0.26, 0.78, 0))
+	# Arms with shoulder joints (scapular response) and hand joints.
+	_shoulder_l = _joint(_chest, Vector3(-0.26, 0.78, 0))
+	_arm_l = _joint(_shoulder_l, Vector3.ZERO)
 	_limb(_arm_l, 0.032, 0.42, _ink)
 	_arm_l_fore = _joint(_arm_l, Vector3(0, -0.42, 0))
 	_limb(_arm_l_fore, 0.03, 0.4, _ink)
-	_sphere(_arm_l_fore, _white, Vector3(0, -0.42, 0), Vector3(0.06, 0.06, 0.06))
+	_hand_l = _joint(_arm_l_fore, Vector3(0, -0.42, 0))
+	_sphere(_hand_l, _white, Vector3.ZERO, Vector3(0.06, 0.06, 0.06))
 
-	_arm_r = _joint(_chest, Vector3(0.26, 0.78, 0))
+	_shoulder_r = _joint(_chest, Vector3(0.26, 0.78, 0))
+	_arm_r = _joint(_shoulder_r, Vector3.ZERO)
 	_limb(_arm_r, 0.032, 0.42, _ink)
 	_arm_r_fore = _joint(_arm_r, Vector3(0, -0.42, 0))
 	_limb(_arm_r_fore, 0.03, 0.4, _ink)
-	_sphere(_arm_r_fore, _white, Vector3(0, -0.42, 0), Vector3(0.06, 0.06, 0.06))
+	_hand_r = _joint(_arm_r_fore, Vector3(0, -0.42, 0))
+	_sphere(_hand_r, _white, Vector3.ZERO, Vector3(0.06, 0.06, 0.06))
 
 	# Legs.
 	_leg_l = _joint(_hips, Vector3(-0.11, 0.0, 0))
 	_limb(_leg_l, 0.036, 0.48, _ink)
 	_leg_l_shin = _joint(_leg_l, Vector3(0, -0.48, 0))
 	_limb(_leg_l_shin, 0.033, 0.44, _ink)
-	_sphere(_leg_l_shin, _black, Vector3(0, -0.46, 0.07), Vector3(0.1, 0.05, 0.14))
+	_foot_l = _joint(_leg_l_shin, Vector3(0, -0.46, 0))
+	_sphere(_foot_l, _black, Vector3(0, 0, 0.07), Vector3(0.1, 0.05, 0.14))
 
 	_leg_r = _joint(_hips, Vector3(0.11, 0.0, 0))
 	_limb(_leg_r, 0.036, 0.48, _ink)
 	_leg_r_shin = _joint(_leg_r, Vector3(0, -0.48, 0))
 	_limb(_leg_r_shin, 0.033, 0.44, _ink)
-	_sphere(_leg_r_shin, _black, Vector3(0, -0.46, 0.07), Vector3(0.1, 0.05, 0.14))
+	_foot_r = _joint(_leg_r_shin, Vector3(0, -0.46, 0))
+	_sphere(_foot_r, _black, Vector3(0, 0, 0.07), Vector3(0.1, 0.05, 0.14))
 
 func _mouth(parent: Node3D, mesh: Mesh) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -374,8 +391,9 @@ func update(time: float, delta: float) -> void:
 	_emo_head = _damp(_emo_head, emo.head, 4.0, delta)
 
 	# --- root / weight (legs stay planted) ---
-	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02 + _emo_hip
+	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02 + _emo_hip - state.sit * 0.45
 	_hips.position.x = weight * 0.012
+	_hips.position.z = -state.sit * 0.2
 	_hips.rotation.z = sin(_walk_phase) * 0.04 * walk + weight * 0.015
 	_hips.rotation.x = 0.0
 	_hips.rotation.y = weight * 0.01
@@ -418,12 +436,16 @@ func update(time: float, delta: float) -> void:
 	_eye_factor = _damp(_eye_factor, _eye_target, 14.0, delta)
 
 	# --- legs ---
-	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08
-	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08
-	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12
-	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12
+	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08 + state.sit * 1.15
+	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08 + state.sit * 1.15
+	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12 - state.sit * 1.35
+	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12 - state.sit * 1.35
 	_leg_l.rotation.z = weight * 0.02
 	_leg_r.rotation.z = weight * 0.02
+
+	# Feet stay closer to level than the shin.
+	_foot_l.rotation.x = -(_leg_l.rotation.x + _leg_l_shin.rotation.x) * 0.6
+	_foot_r.rotation.x = -(_leg_r.rotation.x + _leg_r_shin.rotation.x) * 0.6
 
 	# --- arms: damped so they lag and settle ---
 	var swing := sin(_walk_phase) * 0.45 * walk
@@ -435,6 +457,15 @@ func update(time: float, delta: float) -> void:
 	_arm_r.rotation.x = _damp(_arm_r.rotation.x, -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1 - state.hold * 0.35, 12.0, delta)
 	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9 - state.hold * 0.1 + _emo_arm + _noise(time * 0.4, 12.0) * 0.03, 10.0, delta)
 	_arm_r_fore.rotation.z = _damp(_arm_r_fore.rotation.z, state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1 - state.startle * 1.4 - state.reach * 0.2 + state.hold * (1.45 + sin(time * 7.0) * 0.07), 9.0, delta)
+
+	# Shoulders respond to the arms; hands settle after the forearms.
+	_shoulder_l.rotation.z = _damp(_shoulder_l.rotation.z, _arm_l.rotation.z * 0.22, 10.0, delta)
+	_shoulder_r.rotation.z = _damp(_shoulder_r.rotation.z, _arm_r.rotation.z * 0.22, 10.0, delta)
+	_shoulder_l.rotation.x = _damp(_shoulder_l.rotation.x, _arm_l.rotation.x * 0.18, 10.0, delta)
+	_shoulder_r.rotation.x = _damp(_shoulder_r.rotation.x, _arm_r.rotation.x * 0.18, 10.0, delta)
+
+	_hand_l.rotation.z = _damp(_hand_l.rotation.z, -_arm_l_fore.rotation.z * 0.45, 8.0, delta)
+	_hand_r.rotation.z = _damp(_hand_r.rotation.z, -_arm_r_fore.rotation.z * 0.45 + state.hold * 0.3, 8.0, delta)
 
 	# --- face: asymmetric brows, delayed mouth, blink ---
 	_brow_l = _damp(_brow_l, _brow_target_angle, 7.0, delta)
@@ -497,5 +528,11 @@ func _emotion_targets(name: String) -> Dictionary:
 			return { "chest": 0.0, "knee": 0.04, "hip": 0.0, "arm": 0.03, "head": 0.02 }
 		"angry":
 			return { "chest": -0.03, "knee": 0.05, "hip": -0.01, "arm": 0.08, "head": 0.03 }
+		"fear":
+			return { "chest": -0.05, "knee": 0.2, "hip": -0.03, "arm": 0.15, "head": -0.04 }
+		"frustrated":
+			return { "chest": 0.04, "knee": 0.05, "hip": -0.01, "arm": 0.1, "head": 0.04 }
+		"thinking":
+			return { "chest": 0.02, "knee": 0.03, "hip": 0.0, "arm": -0.02, "head": 0.05 }
 		_:
 			return { "chest": 0.0, "knee": 0.025, "hip": 0.0, "arm": 0.0, "head": 0.0 }
