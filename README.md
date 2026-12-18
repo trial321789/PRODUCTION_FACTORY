@@ -2,15 +2,17 @@
 
 One repository for all animation / content production projects.
 
-Three major folders:
+Three major projects plus two shared folders:
 
 ```
 PRODUCTION_FACTORY/
 ├── content-factory/      # auto video maker + hybrid film pipeline (browser)
 ├── 2d-vector-engine/     # procedural 2D cartoon reel engine (browser)
-└── godot/                # Godot 4.8 projects
-    ├── 2d/               # reserved - project is on the office PC
-    └── 3d/               # CARTOON FACTORY, FOX, STICK MAN
+├── godot/                # Godot 4.8 projects
+│   ├── 2d/               # reserved - project is on the office PC
+│   └── 3d/               # CARTOON FACTORY, FOX, STICK MAN
+├── ANIMATION_BRAIN/      # shared animation standards, specs and review protocol
+└── ASSETS_LIBRARY/       # shared reusable assets (kept out of the projects)
 ```
 
 ## 1. content-factory
@@ -55,6 +57,23 @@ Godot 4.8 (GL Compatibility) projects.
 | `godot/3d/STICK MAN/TEST PROJECT` | STICK MAN TEST |
 
 Open each project folder directly in Godot.
+
+## ANIMATION_BRAIN
+
+The shared backbone for every animation, in Godot and in the browser engines:
+
+- `ANIMATION_BIBLE.md` - the principles that make motion feel alive
+- `ACTION_SPEC_TEMPLATE.md` - fill before animating any action
+- `LIFELESSNESS_DIAGNOSTIC.md` - robotic-motion symptom -> fix checklist
+- `REVIEW_PROTOCOL.md` - preview -> critic -> user approval
+- `REFERENCE_ANALYSIS_TEMPLATE.md` - study references without copying defects
+- `ROLES.md` - director, motion engineer, visual artist, cinematographer, critic
+
+## ASSETS_LIBRARY
+
+One shared asset store (characters, environments, props, audio, fonts,
+textures, references) used by all projects. Projects reference it instead of
+copying files in, so they stay lightweight.
 
 ## Repo notes
 
