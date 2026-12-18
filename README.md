@@ -58,6 +58,7 @@ Open each project folder directly in Godot.
 
 ## Repo notes
 
+- Renders are kept inside each project folder (`<project>/renders/`), not in a separate top-level folder. They are gitignored.
 - `.env` is local only (see `content-factory/.env.example`).
 - `node_modules`, `.godot` caches, outputs, backups and rendered media are gitignored.
 - English Learning and Daily Tracker are separate projects, not part of this repo.
