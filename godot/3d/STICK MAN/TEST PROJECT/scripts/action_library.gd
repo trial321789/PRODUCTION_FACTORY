@@ -24,7 +24,8 @@ static func defaults() -> Dictionary:
 		"twist": 0.0,
 		"startle": 0.0,
 		"reach": 0.0,
-		"jump": 0.0
+		"jump": 0.0,
+		"hold": 0.0
 	}
 
 static func _ease(u: float, mode: String) -> float:
@@ -88,5 +89,23 @@ static func sample(action: String, t: float) -> Dictionary:
 			s.lean = _track(t, [[0.0, 0.0, "snap"], [0.15, -0.08], [0.4, 0.06], [0.7, 0.0]])
 		"walk":
 			s.walk = 1.0
+		"scroll":
+			s.look_y = _track(t, [[0.0, 0.0, "out"], [0.4, 0.3], [2.0, 0.3, "smooth"], [2.4, 0.0]])
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.2, -0.6], [2.0, -0.6, "smooth"], [2.4, 0.0]])
+			s.hold = _track(t, [[0.0, 0.0, "out"], [0.35, 1.0], [2.0, 1.0, "smooth"], [2.3, 0.0]])
+			s.lean = _track(t, [[0.3, 0.0, "out"], [0.8, 0.04], [2.0, 0.04, "smooth"], [2.4, 0.0]])
+		"clock_check":
+			s.eye_x = _track(t, [[0.0, 0.0, "snap"], [0.15, -0.85], [1.0, -0.85, "snap"], [1.2, 0.2], [1.4, 0.2, "snap"], [1.6, -0.9], [2.2, -0.9, "smooth"], [2.5, 0.0]])
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.15, 0.7], [1.0, 0.7, "snap"], [1.2, 0.0], [1.4, 0.0, "snap"], [1.6, 0.8], [2.2, 0.8, "smooth"], [2.5, 0.0]])
+			s.look_x = _track(t, [[0.1, 0.0, "in"], [0.3, 0.05], [0.3, 0.05, "snap"], [0.9, -0.55], [1.1, -0.55, "snap"], [1.3, 0.1], [1.5, 0.1, "snap"], [1.8, -0.6], [2.2, -0.6, "smooth"], [2.5, 0.0]])
+			s.look_y = _track(t, [[0.1, 0.0, "out"], [0.5, -0.35], [2.2, -0.35, "smooth"], [2.5, 0.0]])
+			s.twist = _track(t, [[0.3, 0.0, "out"], [0.9, 0.15], [2.2, 0.15, "smooth"], [2.5, 0.0]])
+		"overwhelmed":
+			s.eye_x = _track(t, [[0.0, 0.0, "snap"], [0.3, 0.7], [1.6, 0.7, "smooth"], [2.0, 0.0]])
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.3, -0.4], [1.6, -0.4, "smooth"], [2.0, 0.0]])
+			s.look_x = _track(t, [[0.0, 0.0, "out"], [0.6, 0.45], [1.6, 0.45, "smooth"], [2.0, 0.0]])
+			s.look_y = _track(t, [[0.0, 0.0, "out"], [0.6, 0.25], [1.6, 0.25, "smooth"], [2.0, 0.0]])
+			s.lean = _track(t, [[0.2, 0.0, "out"], [0.8, 0.08], [1.6, 0.08, "smooth"], [2.0, 0.0]])
+			s.shrug = _track(t, [[0.4, 0.0, "out"], [0.8, 0.35], [1.6, 0.35, "smooth"], [2.0, 0.0]])
 
 	return s

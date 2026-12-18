@@ -2,8 +2,8 @@ extends Node3D
 
 # =====================================================
 # STICK MAN VIDEO DIRECTOR
-# Reads data/scenes/*.json and directs the stickman
-# through scenes: action, emotion, caption, camera.
+# JSON-driven scenes: action, emotion, caption, shot,
+# camera move, environment, props and prop animation.
 # Deterministic, no generative AI at render time.
 # =====================================================
 
@@ -14,11 +14,22 @@ const Actions = preload("res://scripts/action_library.gd")
 const SCENE_FILE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
 
+const CAMERAS := {
+	"wide": { "pos": Vector3(0, 1.8, 5.6), "look": Vector3(0, 1.3, 0) },
+	"medium": { "pos": Vector3(0, 1.7, 4.4), "look": Vector3(0, 1.4, 0) },
+	"close": { "pos": Vector3(0, 1.65, 3.0), "look": Vector3(0, 1.7, 0) },
+	"reaction": { "pos": Vector3(0.5, 1.7, 2.8), "look": Vector3(0, 1.7, 0) },
+	"ots": { "pos": Vector3(1.3, 1.8, 2.4), "look": Vector3(0, 1.5, 0) },
+	"phone": { "pos": Vector3(0.95, 1.2, 0.8), "look": Vector3(1.4, 0.9, -0.5) },
+	"clock": { "pos": Vector3(-0.4, 2.55, -1.2), "look": Vector3(-1.3, 2.7, -2.87) },
+	"tasks": { "pos": Vector3(0.4, 1.5, 2.6), "look": Vector3(0.9, 0.8, 0.7) }
+}
+
 var time := 0.0
 
 var stick: Stickman
 var camera: Camera3D
-var caption: Label
+var caption: RichTextLabel
 var stage: Node3D
 
 var _scenes: Array = []
@@ -26,7 +37,6 @@ var _index := 0
 var _scene_time := 0.0
 var _prev_states := {}
 var _blend := 0.0
-var _cam_push := 0.0
 var _active_index := -1
 
 func _ready() -> void:
@@ -89,24 +99,27 @@ func _setup_lights() -> void:
 func _setup_captions() -> void:
 	var layer := CanvasLayer.new()
 
-	var label := Label.new()
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.scroll_active = false
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	var system := SystemFont.new()
 	system.font_names = PackedStringArray(["Georgia", "Times New Roman", "serif"])
 
 	var variation := FontVariation.new()
 	variation.base_font = system
-	variation.spacing_glyph = 2
+	variation.spacing_glyph = 1
 
-	label.add_theme_font_override("font", variation)
-	label.add_theme_font_size_override("font_size", 24)
-	label.add_theme_color_override("font_color", Color(0.96, 0.9, 0.8, 0.95))
-	label.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.03, 0.9))
-	label.add_theme_constant_override("outline_size", 7)
+	label.add_theme_font_override("normal_font", variation)
+	label.add_theme_font_size_override("normal_font_size", 30)
+	label.add_theme_color_override("default_color", Color(1.0, 0.96, 0.88, 1.0))
+	label.add_theme_color_override("font_outline_color", Color(0.02, 0.02, 0.03, 1.0))
+	label.add_theme_constant_override("outline_size", 9)
 
-	label.position = Vector2(40, 1120)
-	label.size = Vector2(640, 80)
+	label.position = Vector2(60, 980)
+	label.size = Vector2(600, 170)
 
 	layer.add_child(label)
 	add_child(layer)
@@ -146,6 +159,42 @@ func _load_character(path: String) -> void:
 	stick.config.hat = Color.from_string(str(data.get("hat", "#c23a2f")), Color(0.75, 0.2, 0.18))
 	stick.config.hat_enabled = bool(data.get("hat_enabled", true))
 
+func _ease(u: float, mode: String) -> float:
+	u = clampf(u, 0.0, 1.0)
+	match mode:
+		"in":
+			return u * u * u
+		"out":
+			return 1.0 - pow(1.0 - u, 3.0)
+		"snap":
+			return 1.0 - pow(1.0 - u, 5.0)
+		_:
+			return u * u * (3.0 - 2.0 * u)
+
+func _apply_camera(scene: Dictionary) -> void:
+	var cam = scene.get("camera", "medium")
+	var preset_name := "medium"
+	if typeof(cam) == TYPE_DICTIONARY:
+		preset_name = str(cam.get("preset", "medium"))
+	else:
+		preset_name = str(cam)
+
+	var preset: Dictionary = CAMERAS.get(preset_name, CAMERAS["medium"])
+	var pos: Vector3 = preset.pos
+	var look: Vector3 = preset.look
+
+	var k := clampf(_scene_time / maxf(0.001, float(scene.duration)), 0.0, 1.0)
+	var move := str(scene.get("camera_move", "static"))
+	if move == "push":
+		pos = pos.lerp(look, 0.1 * _ease(k, "out"))
+	elif move == "pull":
+		pos = pos.lerp(pos + (pos - look).normalized() * 1.2, 0.1 * _ease(k, "out"))
+	elif move == "pan":
+		pos.x += lerpf(-0.5, 0.5, _ease(k, "smooth"))
+
+	camera.position = pos
+	camera.look_at(look)
+
 func _process(delta: float) -> void:
 	time += delta
 	if _scenes.is_empty():
@@ -179,15 +228,12 @@ func _process(delta: float) -> void:
 	stick.set_expression(scene.get("emotion", "neutral"))
 	stick.update(time, delta)
 
+	stage.animate(_scene_time)
+
 	# Caption with a short fade in/out.
-	caption.text = scene.get("caption", "")
+	caption.text = "[center]" + str(scene.get("caption", "")) + "[/center]"
 	var local: float = _scene_time
 	var duration: float = float(scene.duration)
 	caption.modulate.a = clampf(minf(local / 0.25, (duration - local) / 0.25), 0.0, 1.0)
 
-	# Camera preset with a damped push.
-	var presets := { "wide": 0.0, "medium": 0.3, "close": 0.55, "low": 0.35 }
-	var target: float = presets.get(scene.get("camera", "medium"), 0.3)
-	_cam_push = lerpf(_cam_push, target, 1.0 - exp(-4.0 * delta))
-	camera.position = Vector3(0, lerpf(1.75, 1.63, _cam_push), lerpf(5.8, 4.95, _cam_push))
-	camera.look_at(Vector3(0, 1.35, 0))
+	_apply_camera(scene)

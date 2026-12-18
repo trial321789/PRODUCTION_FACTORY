@@ -1,7 +1,7 @@
 param(
     [string]$ScenesFile = "godot\3d\STICK MAN\TEST PROJECT\data\scenes\phone_trap_20s.json",
-    [string]$Video = "godot\3d\STICK MAN\TEST PROJECT\renders\phone-trap-20s.mp4",
-    [string]$Out = "godot\3d\STICK MAN\TEST PROJECT\renders\phone-trap-20s-voiced.mp4",
+    [string]$Video = "godot\3d\STICK MAN\TEST PROJECT\renders\phone-trap-director-20s.mp4",
+    [string]$Out = "godot\3d\STICK MAN\TEST PROJECT\renders\phone-trap-director-20s-voiced.mp4",
     [string]$Voice = "Microsoft Zira Desktop"
 )
 
@@ -50,7 +50,8 @@ $t = 0.0
 for ($i = 0; $i -lt $scenes.Count; $i++) {
     $wav = Join-Path $tmp ("scene_{0:D2}.wav" -f $i)
     $tts.SetOutputToWaveFile($wav)
-    $tts.Speak([string]$scenes[$i]["caption"])
+    $text = [string]$scenes[$i]["caption"] -replace '\[[^\]]+\]', ''
+    $tts.Speak($text)
     $wavs += $wav
     $starts += $t
     $t += [double]$scenes[$i]["duration"]

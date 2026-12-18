@@ -24,7 +24,8 @@ var state := {
 	"twist": 0.0,
 	"startle": 0.0,
 	"reach": 0.0,
-	"jump": 0.0
+	"jump": 0.0,
+	"hold": 0.0
 }
 
 const EXPRESSIONS := {
@@ -431,9 +432,9 @@ func update(time: float, delta: float) -> void:
 	_arm_l.rotation.z = _damp(_arm_l.rotation.z, -0.12 - state.shrug * 0.5 - state.startle * 1.15 - _emo_arm + _noise(time * 0.35, 11.0) * 0.03, 10.0, delta)
 	_arm_l_fore.rotation.z = _damp(_arm_l_fore.rotation.z, -state.shrug * 1.3 + state.laugh * 1.1 + state.startle * 1.4, 9.0, delta)
 
-	_arm_r.rotation.x = _damp(_arm_r.rotation.x, -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1, 12.0, delta)
-	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9 + _emo_arm + _noise(time * 0.4, 12.0) * 0.03, 10.0, delta)
-	_arm_r_fore.rotation.z = _damp(_arm_r_fore.rotation.z, state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1 - state.startle * 1.4 - state.reach * 0.2, 9.0, delta)
+	_arm_r.rotation.x = _damp(_arm_r.rotation.x, -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1 - state.hold * 0.75, 12.0, delta)
+	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9 + state.hold * 0.15 + _emo_arm + _noise(time * 0.4, 12.0) * 0.03, 10.0, delta)
+	_arm_r_fore.rotation.z = _damp(_arm_r_fore.rotation.z, state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1 - state.startle * 1.4 - state.reach * 0.2 + state.hold * 1.5, 9.0, delta)
 
 	# --- face: asymmetric brows, delayed mouth, blink ---
 	_brow_l = _damp(_brow_l, _brow_target_angle, 7.0, delta)

@@ -5,58 +5,74 @@
   "character": "res://data/characters/worker_01.json",
   "scenes": [
     {
-      "duration": 3.3,
+      "duration": 2.5,
       "action": "idle",
       "emotion": "neutral",
-      "caption": "One task today. That's all.",
+      "caption": "One task today. [b][color=#ffd166]That's all.[/color][/b]",
       "camera": "wide",
+      "camera_move": "push",
       "environment": "bedroom",
-      "props": ["bed", "clock", "lamp"]
+      "props": ["bed", "lamp"]
     },
     {
-      "duration": 3.3,
+      "duration": 2.5,
       "action": "notice_right",
       "emotion": "neutral",
-      "caption": "But first, one quick check.",
-      "camera": "medium",
-      "environment": "bedroom",
-      "props": ["bed", "clock", "phone"]
-    },
-    {
-      "duration": 3.3,
-      "action": "reach",
-      "emotion": "happy",
-      "caption": "Just one video. Maybe two.",
-      "camera": "close",
+      "caption": "But first, [b]one quick check[/b].",
+      "camera": "phone",
+      "camera_move": "push",
       "environment": "bedroom",
       "props": ["phone", "desk"]
     },
     {
-      "duration": 3.3,
-      "action": "surprise",
-      "emotion": "surprised",
-      "caption": "Two hours. Gone.",
+      "duration": 2.5,
+      "action": "scroll",
+      "emotion": "happy",
+      "caption": "Just one video.",
       "camera": "close",
+      "camera_move": "static",
       "environment": "bedroom",
-      "props": ["clock", "desk", "phone"]
+      "props": ["phone"]
     },
     {
-      "duration": 3.3,
-      "action": "shrug",
-      "emotion": "confused",
-      "caption": "Where did the time go?",
-      "camera": "medium",
+      "duration": 3.0,
+      "action": "clock_check",
+      "emotion": "neutral",
+      "caption": "Maybe two.",
+      "camera": "clock",
+      "camera_move": "push",
       "environment": "bedroom",
-      "props": ["clock", "desk"]
+      "props": ["clock"]
+    },
+    {
+      "duration": 3.0,
+      "action": "surprise",
+      "emotion": "surprised",
+      "caption": "[b]Two hours.[/b] Gone.",
+      "camera": "reaction",
+      "camera_move": "static",
+      "environment": "bedroom",
+      "props": ["clock", "tasks"]
+    },
+    {
+      "duration": 3.0,
+      "action": "overwhelmed",
+      "emotion": "sad",
+      "caption": "Where did the time go?",
+      "camera": "tasks",
+      "camera_move": "push",
+      "environment": "bedroom",
+      "props": ["tasks"]
     },
     {
       "duration": 3.5,
       "action": "laugh",
       "emotion": "laugh",
-      "caption": "The task is still waiting.",
+      "caption": "The task is [b]still waiting[/b].",
       "camera": "wide",
-      "environment": "bedroom",
-      "props": ["bed", "clock", "desk"]
+      "camera_move": "pull",
+      "environment": "office",
+      "props": ["desk", "book", "lamp"]
     }
   ]
 }

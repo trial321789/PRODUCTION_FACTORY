@@ -29,7 +29,15 @@ const ENVIRONMENTS := {
 	}
 }
 
+var _clock_pivot: Node3D
+var _notify: Array = []
+var _task_boxes: Array = []
+
 func setup(scene: Dictionary) -> void:
+	_clock_pivot = null
+	_notify = []
+	_task_boxes = []
+
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -140,6 +148,10 @@ func _build_prop(name: String) -> void:
 		"phone":
 			_box(self, Vector3(0.2, 0.03, 0.34), Vector3(1.4, 0.78, -0.55), Gfx.standard(Color(0.02, 0.02, 0.03), 0.4))
 			_box(self, Vector3(0.17, 0.01, 0.28), Vector3(1.4, 0.8, -0.55), Gfx.standard(Color(0.05, 0.08, 0.12), 0.3, Color(0.3, 0.7, 1.0), 1.2))
+			for i in 3:
+				var n := _sphere(Vector3(1.4 + (i - 1) * 0.12, 1.0 + i * 0.1, -0.45), Vector3(0.05, 0.05, 0.05), Gfx.standard(Color(0.3, 0.8, 1.0), 0.3, Color(0.3, 0.8, 1.0), 2.0))
+				n.visible = false
+				_notify.append(n)
 		"clock":
 			var face := MeshInstance3D.new()
 			var disc := CylinderMesh.new()
@@ -151,9 +163,19 @@ func _build_prop(name: String) -> void:
 			face.rotation.x = PI / 2.0
 			face.material_override = Gfx.standard(Color(0.95, 0.93, 0.88), 0.6)
 			add_child(face)
+
+			_clock_pivot = Node3D.new()
+			_clock_pivot.position = Vector3(-1.3, 2.7, -2.8)
+			add_child(_clock_pivot)
+
 			var hand_mat := Gfx.standard(Color(0.08, 0.08, 0.1), 0.5)
-			_box(self, Vector3(0.02, 0.16, 0.02), Vector3(-1.3, 2.76, -2.82), hand_mat)
-			_box(self, Vector3(0.12, 0.02, 0.02), Vector3(-1.35, 2.7, -2.82), hand_mat)
+			_box(_clock_pivot, Vector3(0.02, 0.14, 0.02), Vector3(0, 0.07, 0), hand_mat)
+			_box(_clock_pivot, Vector3(0.018, 0.2, 0.018), Vector3(0, 0.1, 0), hand_mat)
+		"tasks":
+			for i in 5:
+				var box := _box(self, Vector3(0.35, 0.22, 0.3), Vector3(0.9, 0.11 + i * 0.22, 0.7), Gfx.standard(Color(0.55, 0.35, 0.2), 0.9), Vector3(0, i * 0.15, 0))
+				box.visible = false
+				_task_boxes.append(box)
 		"book":
 			_box(self, Vector3(0.3, 0.04, 0.22), Vector3(1.7, 0.78, -0.6), Gfx.standard(Color(0.5, 0.15, 0.15), 0.8), Vector3(0, 0.2, 0))
 			_box(self, Vector3(0.28, 0.03, 0.2), Vector3(1.7, 0.81, -0.6), Gfx.standard(Color(0.9, 0.88, 0.8), 0.8), Vector3(0, 0.15, 0))
@@ -161,3 +183,20 @@ func _build_prop(name: String) -> void:
 			_box(self, Vector3(1.7, 0.35, 1.0), Vector3(-1.7, 0.18, -1.35), Gfx.standard(Color(0.35, 0.25, 0.18), 0.9))
 			_box(self, Vector3(1.6, 0.18, 0.9), Vector3(-1.7, 0.44, -1.35), Gfx.standard(Color(0.35, 0.2, 0.3), 0.9))
 			_box(self, Vector3(0.5, 0.12, 0.7), Vector3(-2.2, 0.55, -1.35), Gfx.standard(Color(0.9, 0.86, 0.8), 0.9))
+
+# Props that act: clock hands, phone notifications, piling tasks.
+func animate(scene_time: float) -> void:
+	if _clock_pivot:
+		_clock_pivot.rotation.z = -scene_time * 1.5
+
+	for i in _notify.size():
+		var n: MeshInstance3D = _notify[i]
+		var k := clampf((scene_time - 0.2 - i * 0.45) / 0.15, 0.0, 1.0)
+		n.visible = k > 0.0
+		n.scale = Vector3.ONE * 0.05 * (0.2 + 0.8 * k)
+
+	for i in _task_boxes.size():
+		var b: MeshInstance3D = _task_boxes[i]
+		var k := clampf((scene_time - 0.15 - i * 0.3) / 0.2, 0.0, 1.0)
+		b.visible = k > 0.0
+		b.scale = Vector3.ONE * k
