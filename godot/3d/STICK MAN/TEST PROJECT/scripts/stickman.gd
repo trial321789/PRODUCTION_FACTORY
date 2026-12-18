@@ -17,7 +17,14 @@ var state := {
 	"laugh": 0.0,
 	"bounce": 0.0,
 	"look_x": 0.0,
-	"look_y": 0.0
+	"look_y": 0.0,
+	"eye_x": 0.0,
+	"eye_y": 0.0,
+	"lean": 0.0,
+	"twist": 0.0,
+	"startle": 0.0,
+	"reach": 0.0,
+	"jump": 0.0
 }
 
 const EXPRESSIONS := {
@@ -26,11 +33,19 @@ const EXPRESSIONS := {
 	"surprised": { "mouth": "o", "brow_angle": 0.0, "brow_lift": 0.08, "eye": 1.3 },
 	"sad": { "mouth": "frown", "brow_angle": 0.35, "brow_lift": -0.02, "eye": 1.0 },
 	"angry": { "mouth": "flat", "brow_angle": -0.55, "brow_lift": -0.03, "eye": 1.0 },
-	"laugh": { "mouth": "grin", "brow_angle": -0.2, "brow_lift": 0.05, "eye": 0.35 }
+	"laugh": { "mouth": "grin", "brow_angle": -0.2, "brow_lift": 0.05, "eye": 0.35 },
+	"confused": { "mouth": "flat", "brow_angle": 0.25, "brow_lift": 0.04, "eye": 0.9 },
+	"excited": { "mouth": "grin", "brow_angle": -0.15, "brow_lift": 0.07, "eye": 1.2 }
 }
 
 var _hips: Node3D
+var _chest: Node3D
 var _head: Node3D
+var _torso: MeshInstance3D
+var _hat: Node3D
+var _prev_head := Vector3.ZERO
+var _hat_rot := Vector2.ZERO
+var _hat_vel := Vector2.ZERO
 var _eyes: Array = []
 var _brows: Array = []
 var _mouths := {}
@@ -44,7 +59,36 @@ var _leg_r: Node3D
 var _leg_r_shin: Node3D
 var _expression := ""
 var _eye_factor := 1.0
+var _eye_target := 1.0
 var _walk_phase := 0.0
+
+# Life layer: everything below keeps the character alive and overlapped.
+var _head_yaw := 0.0
+var _head_pitch := 0.0
+var _eye_look := Vector2.ZERO
+var _brow_target_angle := 0.0
+var _brow_target_lift := 0.0
+var _brow_l := 0.0
+var _brow_r := 0.0
+var _brow_lift := 0.0
+var _mouth_target := "flat"
+var _mouth_current := ""
+var _mouth_timer := 0.0
+var _mouth_scale := 1.0
+var _mouth_base := {}
+var _blink_phase := -1.0
+var _blink_timer := 2.4
+var _blink_seed := 7.13
+
+func _damp(current: float, target: float, rate: float, delta: float) -> float:
+	return lerpf(current, target, 1.0 - exp(-rate * delta))
+
+func _rand01() -> float:
+	_blink_seed = fmod(_blink_seed * 12.9898 + 78.233, 43758.5453)
+	return fmod(absf(sin(_blink_seed) * 43758.5453), 1.0)
+
+func _next_blink() -> float:
+	return 1.8 + _rand01() * 4.2
 
 var _ink := Gfx.standard(Color(0.1, 0.09, 0.11), 0.55)
 var _white := Gfx.standard(Color(0.97, 0.95, 0.9), 0.6)
@@ -66,6 +110,8 @@ func _flat(color: Color) -> StandardMaterial3D:
 
 func _ready() -> void:
 	_build()
+	for key in _mouths:
+		_mouth_base[key] = _mouths[key].scale
 	set_expression("neutral")
 
 func _sphere(parent: Node3D, mat: Material, pos: Vector3, scl: Vector3) -> MeshInstance3D:
@@ -105,6 +151,10 @@ func _build() -> void:
 	_hips.position = Vector3(0, 1.02, 0)
 	add_child(_hips)
 
+	# Upper body rides on its own chest joint so the torso can twist and
+	# lean independently from the planted legs.
+	_chest = _joint(_hips, Vector3.ZERO)
+
 	# Torso.
 	var torso := MeshInstance3D.new()
 	var torso_capsule := CapsuleMesh.new()
@@ -113,7 +163,8 @@ func _build() -> void:
 	torso.mesh = torso_capsule
 	torso.position.y = 0.43
 	torso.material_override = _ink
-	_hips.add_child(torso)
+	_chest.add_child(torso)
+	_torso = torso
 
 	# Overalls with straps.
 	var overalls := MeshInstance3D.new()
@@ -122,7 +173,7 @@ func _build() -> void:
 	overalls.mesh = overalls_box
 	overalls.position = Vector3(0, 0.2, 0.02)
 	overalls.material_override = _blue
-	_hips.add_child(overalls)
+	_chest.add_child(overalls)
 
 	for side in [-1, 1]:
 		var strap := MeshInstance3D.new()
@@ -132,10 +183,10 @@ func _build() -> void:
 		strap.position = Vector3(side * 0.09, 0.6, 0.1)
 		strap.rotation.z = side * 0.12
 		strap.material_override = _blue
-		_hips.add_child(strap)
+		_chest.add_child(strap)
 
 	# Neck and head.
-	_head = _joint(_hips, Vector3(0, 0.94, 0))
+	_head = _joint(_chest, Vector3(0, 0.94, 0))
 
 	var neck := MeshInstance3D.new()
 	var neck_mesh := CylinderMesh.new()
@@ -149,16 +200,18 @@ func _build() -> void:
 
 	var head_mesh := _sphere(_head, _white, Vector3(0, 0.42, 0), Vector3(0.46, 0.46, 0.42))
 
-	# Cap.
+	# Cap on its own pivot so it can lag behind head motion.
+	_hat = _joint(_head, Vector3(0, 0.8, 0))
+
 	var cap := MeshInstance3D.new()
 	var cap_mesh := CylinderMesh.new()
 	cap_mesh.top_radius = 0.3
 	cap_mesh.bottom_radius = 0.42
 	cap_mesh.height = 0.2
 	cap.mesh = cap_mesh
-	cap.position = Vector3(0, 0.86, 0)
+	cap.position = Vector3(0, 0.06, 0)
 	cap.material_override = _red
-	_head.add_child(cap)
+	_hat.add_child(cap)
 
 	var brim := MeshInstance3D.new()
 	var brim_mesh := CylinderMesh.new()
@@ -166,10 +219,10 @@ func _build() -> void:
 	brim_mesh.bottom_radius = 0.34
 	brim_mesh.height = 0.03
 	brim.mesh = brim_mesh
-	brim.position = Vector3(0, 0.8, 0.3)
+	brim.position = Vector3(0, 0.0, 0.3)
 	brim.scale = Vector3(1.0, 1.0, 0.72)
 	brim.material_override = _red
-	_head.add_child(brim)
+	_hat.add_child(brim)
 
 	# Eyes.
 	for side in [-1, 1]:
@@ -208,13 +261,13 @@ func _build() -> void:
 	_mouths["grin"] = grin
 
 	# Arms.
-	_arm_l = _joint(_hips, Vector3(-0.26, 0.78, 0))
+	_arm_l = _joint(_chest, Vector3(-0.26, 0.78, 0))
 	_limb(_arm_l, 0.032, 0.42, _ink)
 	_arm_l_fore = _joint(_arm_l, Vector3(0, -0.42, 0))
 	_limb(_arm_l_fore, 0.03, 0.4, _ink)
 	_sphere(_arm_l_fore, _white, Vector3(0, -0.42, 0), Vector3(0.06, 0.06, 0.06))
 
-	_arm_r = _joint(_hips, Vector3(0.26, 0.78, 0))
+	_arm_r = _joint(_chest, Vector3(0.26, 0.78, 0))
 	_limb(_arm_r, 0.032, 0.42, _ink)
 	_arm_r_fore = _joint(_arm_r, Vector3(0, -0.42, 0))
 	_limb(_arm_r_fore, 0.03, 0.4, _ink)
@@ -249,16 +302,18 @@ func set_expression(name: String) -> void:
 
 	var preset: Dictionary = EXPRESSIONS.get(name, EXPRESSIONS["neutral"])
 
-	for key in _mouths:
-		_mouths[key].visible = key == preset.mouth
+	_eye_target = float(preset.eye)
+	_brow_target_angle = float(preset.brow_angle)
+	_brow_target_lift = float(preset.brow_lift)
+	_mouth_target = preset.mouth
 
-	for brow in _brows:
-		var node: Node3D = brow.node
-		var side: int = brow.side
-		node.rotation.z = side * -float(preset.brow_angle)
-		node.position.y = 0.66 + float(preset.brow_lift)
-
-	_eye_factor = float(preset.eye)
+	if _mouth_current == "":
+		_mouth_current = _mouth_target
+		for key in _mouths:
+			_mouths[key].visible = key == _mouth_current
+	else:
+		# The mouth reacts after the eyes and brows.
+		_mouth_timer = 0.1
 
 func update(time: float, delta: float) -> void:
 	var walk := clampf(state.walk, 0.0, 1.0)
@@ -267,34 +322,112 @@ func update(time: float, delta: float) -> void:
 
 	var bob := absf(sin(_walk_phase)) * 0.05 * walk
 
-	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05
-	_hips.rotation.z = sin(_walk_phase) * 0.04 * walk
-	_hips.rotation.x = -state.laugh * 0.06
+	# --- always-alive layer: irregular, seeded, never a plain sine loop ---
+	var breath := sin(time * TAU / 3.4) * (0.8 + 0.2 * _noise(time * 0.13, 5.5))
+	var weight := _noise(time * 0.18, 3.1) * 0.8
 
-	_head.rotation.x = -state.laugh * 0.25 - state.look_y * 0.25
-	_head.rotation.y = state.look_x
-	_head.rotation.z = sin(time * 1.8) * 0.015 + state.laugh * 0.1
+	_blink_timer -= delta
+	if _blink_timer <= 0.0 and _blink_phase < 0.0:
+		_blink_phase = 0.0
+	if _blink_phase >= 0.0:
+		_blink_phase += delta / 0.16
+		if _blink_phase >= 1.0:
+			_blink_phase = -1.0
+			_blink_timer = _next_blink()
+			if _rand01() < 0.3:
+				_blink_timer = 0.22
 
-	# Legs.
-	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk
-	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk
-	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk
-	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk
+	var blink := 0.0
+	if _blink_phase >= 0.0:
+		blink = sin(PI * clampf(_blink_phase, 0.0, 1.0))
 
-	# Arms.
+	# --- root / weight (legs stay planted) ---
+	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02
+	_hips.position.x = weight * 0.012
+	_hips.rotation.z = sin(_walk_phase) * 0.04 * walk + weight * 0.015
+	_hips.rotation.x = 0.0
+	_hips.rotation.y = weight * 0.01
+
+	# --- chest leads the body, head leads the chest ---
+	_chest.rotation.y = _damp(_chest.rotation.y, state.twist + state.look_x * 0.08, 5.0, delta)
+	_chest.rotation.x = _damp(_chest.rotation.x, state.lean - state.startle * 0.14 - state.laugh * 0.06, 7.0, delta)
+	_chest.rotation.z = _damp(_chest.rotation.z, weight * 0.015, 6.0, delta)
+	_chest.position.y = breath * 0.004
+	_torso.scale.y = 1.0 + breath * 0.015
+
+	# --- head: slowest to settle, always micro-moving ---
+	var pitch_target: float = -state.look_y * 0.25 - state.laugh * 0.25 - state.startle * 0.1
+	pitch_target += _noise(time * 0.7, 7.7) * 0.02 + _noise(time * 1.5, 2.2) * 0.01 - breath * 0.008
+	_head_yaw = _damp(_head_yaw, state.look_x, 8.0, delta)
+	_head_pitch = _damp(_head_pitch, pitch_target, 10.0, delta)
+	_head.rotation.y = _head_yaw + _noise(time * 0.45, 4.4) * 0.015
+	_head.rotation.x = _head_pitch
+	_head.rotation.z = _noise(time * 0.9, 8.8) * 0.02 + state.laugh * 0.1 + weight * 0.012 + state.startle * sin(time * 31.0) * 0.012
+
+	# --- hat secondary motion: lags the head, then settles ---
+	var head_now := Vector3(_head.rotation.x, _head.rotation.y, _head.rotation.z)
+	var head_vel := (head_now - _prev_head) / maxf(delta, 0.0001)
+	_prev_head = head_now
+	_hat_vel.x += (-_hat_rot.x * 70.0 - head_vel.x * 1.5) * delta
+	_hat_vel.y += (-_hat_rot.y * 70.0 - head_vel.y * 1.5) * delta
+	_hat_vel *= exp(-9.0 * delta)
+	_hat_rot += _hat_vel * delta
+	_hat_rot.x = clampf(_hat_rot.x, -0.3, 0.3)
+	_hat_rot.y = clampf(_hat_rot.y, -0.3, 0.3)
+	_hat.rotation.x = _hat_rot.x
+	_hat.rotation.z = _hat_rot.y
+
+	# --- eyes lead the head ---
+	var eye_target := Vector2(state.eye_x + state.look_x * 0.12, state.eye_y + state.look_y * 0.12)
+	var drift := maxf(0.0, 1.0 - absf(state.eye_x) - absf(state.eye_y))
+	eye_target += Vector2(_noise(time * 0.5, 9.1), _noise(time * 0.4, 6.2)) * 0.06 * drift
+	_eye_look.x = _damp(_eye_look.x, eye_target.x, 20.0, delta)
+	_eye_look.y = _damp(_eye_look.y, eye_target.y, 20.0, delta)
+	_eye_factor = _damp(_eye_factor, _eye_target, 14.0, delta)
+
+	# --- legs ---
+	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35
+	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35
+	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45
+	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45
+	_leg_l.rotation.z = weight * 0.02
+	_leg_r.rotation.z = weight * 0.02
+
+	# --- arms: damped so they lag and settle ---
 	var swing := sin(_walk_phase) * 0.45 * walk
 
-	_arm_l.rotation.x = swing - state.laugh * 0.5
-	_arm_l.rotation.z = -0.12 - state.shrug * 0.5
-	_arm_l_fore.rotation.z = -state.shrug * 1.3 + state.laugh * 1.1
+	_arm_l.rotation.x = _damp(_arm_l.rotation.x, swing - state.laugh * 0.5 - state.startle * 0.15, 12.0, delta)
+	_arm_l.rotation.z = _damp(_arm_l.rotation.z, -0.12 - state.shrug * 0.5 - state.startle * 1.15, 10.0, delta)
+	_arm_l_fore.rotation.z = _damp(_arm_l_fore.rotation.z, -state.shrug * 1.3 + state.laugh * 1.1 + state.startle * 1.4, 9.0, delta)
 
-	_arm_r.rotation.x = -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5
-	_arm_r.rotation.z = 0.12 + state.wave * 2.3 + state.shrug * 0.5
-	_arm_r_fore.rotation.z = state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1
+	_arm_r.rotation.x = _damp(_arm_r.rotation.x, -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1, 12.0, delta)
+	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9, 10.0, delta)
+	_arm_r_fore.rotation.z = _damp(_arm_r_fore.rotation.z, state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1 - state.startle * 1.4 - state.reach * 0.2, 9.0, delta)
 
-	# Blink.
-	var blink_cycle := fmod(time, 3.4)
-	var blink: float = sin(PI * blink_cycle / 0.14) if blink_cycle < 0.14 else 0.0
+	# --- face: asymmetric brows, delayed mouth, blink ---
+	_brow_l = _damp(_brow_l, _brow_target_angle, 7.0, delta)
+	_brow_r = _damp(_brow_r, _brow_target_angle * 1.15, 9.5, delta)
+	_brow_lift = _damp(_brow_lift, _brow_target_lift, 8.0, delta)
+
+	for brow in _brows:
+		var node: Node3D = brow.node
+		var side: int = brow.side
+		var angle: float = _brow_l if side < 0 else _brow_r
+		node.rotation.z = side * -angle
+		node.position.y = 0.66 + _brow_lift + (0.005 if side > 0 else 0.0)
+
+	_mouth_timer -= delta
+	if _mouth_timer <= 0.0 and _mouth_current != _mouth_target:
+		_mouth_current = _mouth_target
+		for key in _mouths:
+			_mouths[key].visible = key == _mouth_current
+
+	_mouth_scale = _damp(_mouth_scale, 1.0 + state.startle * 0.3, 10.0, delta)
+	var mouth_node := _mouths.get(_mouth_current) as MeshInstance3D
+	if mouth_node:
+		var base: Vector3 = _mouth_base.get(_mouth_current, Vector3.ONE)
+		mouth_node.scale = base * _mouth_scale
+
 	var eye_open := _eye_factor * (1.0 - blink * 0.92)
 
 	for entry in _eyes:
@@ -303,5 +436,15 @@ func update(time: float, delta: float) -> void:
 
 		eye.scale = Vector3(0.115, 0.14 * eye_open, 0.075)
 		pupil.scale = Vector3(0.05, 0.06 * eye_open, 0.032)
-		pupil.position.x = eye.position.x + state.look_x * 0.03
-		pupil.position.y = 0.49 + state.look_y * 0.02
+		pupil.position.x = eye.position.x + clampf(_eye_look.x * 0.03, -0.04, 0.04)
+		pupil.position.y = 0.49 + clampf(_eye_look.y * 0.02, -0.025, 0.025)
+
+func _hash(n: float) -> float:
+	return fmod(absf(sin(n * 12.9898) * 43758.5453), 1.0)
+
+# Smooth value noise: irregular, deterministic, no wall-clock randomness.
+func _noise(t: float, seed_offset: float) -> float:
+	var i := floorf(t)
+	var f := t - i
+	var u := f * f * (3.0 - 2.0 * f)
+	return lerpf(_hash(i + seed_offset), _hash(i + 1.0 + seed_offset), u) * 2.0 - 1.0
