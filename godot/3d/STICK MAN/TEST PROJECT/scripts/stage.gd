@@ -29,12 +29,16 @@ const ENVIRONMENTS := {
 	}
 }
 
-var _clock_pivot: Node3D
+var _clock_hour: Node3D
+var _clock_minute: Node3D
+var _clock_speed := 0.5
 var _notify: Array = []
 var _task_boxes: Array = []
 
 func setup(scene: Dictionary) -> void:
-	_clock_pivot = null
+	_clock_hour = null
+	_clock_minute = null
+	_clock_speed = float(scene.get("clock_speed", 0.5))
 	_notify = []
 	_task_boxes = []
 
@@ -164,13 +168,17 @@ func _build_prop(name: String) -> void:
 			face.material_override = Gfx.standard(Color(0.95, 0.93, 0.88), 0.6)
 			add_child(face)
 
-			_clock_pivot = Node3D.new()
-			_clock_pivot.position = Vector3(-1.3, 2.7, -2.8)
-			add_child(_clock_pivot)
+			_clock_hour = Node3D.new()
+			_clock_hour.position = Vector3(-1.3, 2.7, -2.8)
+			add_child(_clock_hour)
+
+			_clock_minute = Node3D.new()
+			_clock_minute.position = Vector3(-1.3, 2.7, -2.79)
+			add_child(_clock_minute)
 
 			var hand_mat := Gfx.standard(Color(0.08, 0.08, 0.1), 0.5)
-			_box(_clock_pivot, Vector3(0.02, 0.14, 0.02), Vector3(0, 0.07, 0), hand_mat)
-			_box(_clock_pivot, Vector3(0.018, 0.2, 0.018), Vector3(0, 0.1, 0), hand_mat)
+			_box(_clock_hour, Vector3(0.02, 0.12, 0.02), Vector3(0, 0.06, 0), hand_mat)
+			_box(_clock_minute, Vector3(0.016, 0.2, 0.016), Vector3(0, 0.1, 0), hand_mat)
 		"tasks":
 			for i in 5:
 				var box := _box(self, Vector3(0.35, 0.22, 0.3), Vector3(0.9, 0.11 + i * 0.22, 0.7), Gfx.standard(Color(0.55, 0.35, 0.2), 0.9), Vector3(0, i * 0.15, 0))
@@ -185,9 +193,12 @@ func _build_prop(name: String) -> void:
 			_box(self, Vector3(0.5, 0.12, 0.7), Vector3(-2.2, 0.55, -1.35), Gfx.standard(Color(0.9, 0.86, 0.8), 0.9))
 
 # Props that act: clock hands, phone notifications, piling tasks.
-func animate(scene_time: float) -> void:
-	if _clock_pivot:
-		_clock_pivot.rotation.z = -scene_time * 1.5
+func animate(scene_time: float, story_time: float) -> void:
+	if _clock_minute:
+		# Minute: 1 turn per simulated hour. Hour: 1 turn per 12 hours.
+		var hours := story_time * _clock_speed
+		_clock_minute.rotation.z = -hours * TAU
+		_clock_hour.rotation.z = -hours * TAU / 12.0
 
 	for i in _notify.size():
 		var n: MeshInstance3D = _notify[i]

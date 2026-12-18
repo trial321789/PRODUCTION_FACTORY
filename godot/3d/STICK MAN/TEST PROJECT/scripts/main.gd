@@ -86,7 +86,7 @@ func _setup_lights() -> void:
 	key.rotation_degrees = Vector3(-42, 24, 0)
 	key.light_color = Color(1.0, 0.93, 0.82)
 	key.light_energy = 1.5
-	key.shadow_enabled = true
+	key.shadow_enabled = false
 	add_child(key)
 
 	var warm := OmniLight3D.new()
@@ -228,7 +228,7 @@ func _process(delta: float) -> void:
 	stick.set_expression(scene.get("emotion", "neutral"))
 	stick.update(time, delta)
 
-	stage.animate(_scene_time)
+	stage.animate(_scene_time, time)
 
 	# Caption with a short fade in/out.
 	caption.text = "[center]" + str(scene.get("caption", "")) + "[/center]"
