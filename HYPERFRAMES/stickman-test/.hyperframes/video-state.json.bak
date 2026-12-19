@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "historyId": "001d819f-b346-45bb-9cf4-384bab6e78d2",
+  "currentRevision": "83237bbc-98a7-458f-965e-5956ae1ebb0c",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\3d\\3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "1a9343c078fd12f9feed8e26d9f295d9dc05f88e1ee3cd1957b0f1d4f1e995c7",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\1a\\1a9343c078fd12f9feed8e26d9f295d9dc05f88e1ee3cd1957b0f1d4f1e995c7"
+    },
+    "meta.json": {
+      "hash": "acbe8712e07166bb067417a6b2a77cc77409a5840cc9153ef1dd14e0008d860f",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\ac\\acbe8712e07166bb067417a6b2a77cc77409a5840cc9153ef1dd14e0008d860f"
+    },
+    "package.json": {
+      "hash": "bfb09e1891b86f72d5de38ebd9add94c2ebcd35d4139bbe481a7215ac79afd35",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\bf\\bfb09e1891b86f72d5de38ebd9add94c2ebcd35d4139bbe481a7215ac79afd35"
+    },
+    "assets/audio/soft-pad.wav": {
+      "hash": "2d159c43da5794f09f2002357ae83b863a2a7dc15de01c668f6edfb991ba63f5",
+      "content": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\2d\\2d159c43da5794f09f2002357ae83b863a2a7dc15de01c668f6edfb991ba63f5"
+    }
+  },
+  "revisions": {
+    "b24d0589-3e3c-41bf-a788-e86c38b19cf4": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797679184939,
+      "endedAt": 1797679184978,
+      "files": {
+        "assets/audio/soft-pad.wav": {
+          "before": null,
+          "after": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\2d\\2d159c43da5794f09f2002357ae83b863a2a7dc15de01c668f6edfb991ba63f5"
+        },
+        "index.html": {
+          "before": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\d3\\d3aa390b825534448c6e9be03cb8e825a95c9082decdcaa7053fe6d688b5ff03",
+          "after": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\44\\448f1347e6d3074f22c7abfbf32d84c2b99143b69b7262977915ab0a997b932e"
+        }
+      }
+    },
+    "cffd1709-25c8-41f9-86f9-97e6bc11aae3": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797679216113,
+      "endedAt": 1797679216114,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\44\\448f1347e6d3074f22c7abfbf32d84c2b99143b69b7262977915ab0a997b932e",
+          "after": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\e6\\e64110d61dc28a9b2fcb2703c3e5295550c3b79c2c7ea23b6f8d1220c37334c7"
+        }
+      }
+    },
+    "5bd8b58d-669a-43b7-b556-6f00de8b7117": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797679246274,
+      "endedAt": 1797679246277,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\e6\\e64110d61dc28a9b2fcb2703c3e5295550c3b79c2c7ea23b6f8d1220c37334c7",
+          "after": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\da\\da7ccfc507934fd1fd0917e59d53aa877704ea46baf2e18898714900318fa9c7"
+        }
+      }
+    },
+    "64b24c12-0a0b-4996-87b2-ae6c20baf6eb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797679266844,
+      "endedAt": 1797679266845,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\da\\da7ccfc507934fd1fd0917e59d53aa877704ea46baf2e18898714900318fa9c7",
+          "after": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\ee\\eecb73cf7fd6d46f6aff6a9f890f81e638aeaaf648e3143d93664cdf172e41a5"
+        }
+      }
+    },
+    "83237bbc-98a7-458f-965e-5956ae1ebb0c": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797679379709,
+      "endedAt": 1797679379711,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\ee\\eecb73cf7fd6d46f6aff6a9f890f81e638aeaaf648e3143d93664cdf172e41a5",
+          "after": "C:\\Users\\ADMINSERVER\\.cache\\hyperframes\\history\\001d819f-b346-45bb-9cf4-384bab6e78d2\\blobs\\1a\\1a9343c078fd12f9feed8e26d9f295d9dc05f88e1ee3cd1957b0f1d4f1e995c7"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "83237bbc-98a7-458f-965e-5956ae1ebb0c",
+      "id": "f959d88b-89a8-4895-bf23-171e1881a5aa"
+    },
+    "revisions": {
+      "b24d0589-3e3c-41bf-a788-e86c38b19cf4": [
+        {
+          "id": "bb9aea5c-d360-4ec3-a2ec-9e296d03b95c",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797679187025,
+          "contentHash": "be099af33fa93a5723016fbe2ef546fa8780ddb81d96f7f0c00383211c77cd10",
+          "revision": "b24d0589-3e3c-41bf-a788-e86c38b19cf4",
+          "inputFingerprint": "874dfdfd9918abb535d5dab1d8726a2872ca894e7e99367afb5d0bc617390047",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "731ee8a8-1dde-48c1-8aeb-b877f25ede70"
+        }
+      ],
+      "cffd1709-25c8-41f9-86f9-97e6bc11aae3": [
+        {
+          "id": "c017b1d8-5e48-4042-9031-55161e34297a",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797679220612,
+          "contentHash": "4da5f4766a7c3bca7d1a8ca144f515295159ef63170113ba75c8024c78a95ffc",
+          "revision": "cffd1709-25c8-41f9-86f9-97e6bc11aae3",
+          "inputFingerprint": "adb0702db4b27b120f1106ab9b013cb38fa00e0d6d2bb7d0c43c1cb8af0fd297",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "731ee8a8-1dde-48c1-8aeb-b877f25ede70"
+        }
+      ],
+      "5bd8b58d-669a-43b7-b556-6f00de8b7117": [
+        {
+          "id": "33a83622-a8ef-40ad-868c-2ee882afd5d0",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797679248771,
+          "contentHash": "70e529ae487acabd8510b737c3311ac211aee4a2a4483561f058195b9aec0d57",
+          "revision": "5bd8b58d-669a-43b7-b556-6f00de8b7117",
+          "inputFingerprint": "8042f4d057c84a1ac78cd7d2f244e02f2c810ae4c2229ecd5182e8033906f44a",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "731ee8a8-1dde-48c1-8aeb-b877f25ede70"
+        }
+      ],
+      "64b24c12-0a0b-4996-87b2-ae6c20baf6eb": [
+        {
+          "id": "80208552-9a50-4ff1-842f-302e6dfe2711",
+          "scope": "project",
+          "report": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\.hyperframes\\artifacts\\checks\\80208552-9a50-4ff1-842f-302e6dfe2711.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797679278073,
+          "contentHash": "fb36f3dee11de7e66e7ecb31ed79b3729471fe5fcb1e93fc2dd0ed3ca29cb16b",
+          "revision": "64b24c12-0a0b-4996-87b2-ae6c20baf6eb",
+          "inputFingerprint": "0826be71b7d8a77283eaa4212d318f920bdc74a747f7dc79793e1f6e6da38d3c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "83237bbc-98a7-458f-965e-5956ae1ebb0c": [
+        {
+          "id": "f959d88b-89a8-4895-bf23-171e1881a5aa",
+          "scope": "project",
+          "report": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\.hyperframes\\artifacts\\checks\\f959d88b-89a8-4895-bf23-171e1881a5aa.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797679387751,
+          "contentHash": "efaa77480ecc56163ebc4d214c2c3ece24c82ca9d505260163006203401a92b4",
+          "revision": "83237bbc-98a7-458f-965e-5956ae1ebb0c",
+          "inputFingerprint": "5dfab82c1379098739c3afd1a9ccd27356603ead176d090ba45ef53d2fb1310b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "a0ab992e-2753-446e-a068-aeb5a0553dbb",
+        "scope": "project",
+        "report": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\.hyperframes\\artifacts\\checks\\a0ab992e-2753-446e-a068-aeb5a0553dbb.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797679142254,
+        "contentHash": "bf20fa4b4d5aba612b7b472271ddec08ea31ffaf6da0d1d79fd36a49b0705369",
+        "revision": null,
+        "inputFingerprint": "d433043f72165a364ae155802692baa78d98dfb76fc3a5ab05574cfc9e29d2d7",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "254bb2be-d0d2-4af2-a980-6c1eaf7d8142",
+      "completedAt": 1797679412294,
+      "output": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\renders\\stickman-test_2026-12-19_16-53-08.mp4",
+      "status": "completed",
+      "revision": "83237bbc-98a7-458f-965e-5956ae1ebb0c"
+    },
+    "retainedRevisions": [
+      "83237bbc-98a7-458f-965e-5956ae1ebb0c",
+      "64b24c12-0a0b-4996-87b2-ae6c20baf6eb"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

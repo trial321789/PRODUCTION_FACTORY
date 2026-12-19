@@ -1,0 +1,425 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#title\" runs from 6.1s to 8.1s, past the composition's 8s data-duration, so the animation is cut off before finishing.",
+        "selector": "#title",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 8s, or extend the composition's data-duration to at least 8.1s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#caption\" runs from 6.1s to 8.1s, past the composition's 8s data-duration, so the animation is cut off before finishing.",
+        "selector": "#caption",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 8s, or extend the composition's data-duration to at least 8.1s."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"stage\"> is a timeline element that contains nested <div id=\"floor\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#stage",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\ADMINSERVER\\PRODUCTION_HUB\\REPO_CHECK\\PRODUCTION_FACTORY\\HYPERFRAMES\\stickman-test\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"stage\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 1.333,
+        "selector": "#shinL",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 197.43,
+          "top": 662.26,
+          "right": 236.01,
+          "bottom": 751.53,
+          "width": 38.58,
+          "height": 89.28
+        },
+        "containerSelector": "#thighL",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 231.28,
+          "top": 574.67,
+          "right": 258.33,
+          "bottom": 665.82,
+          "width": 27.05,
+          "height": 91.15
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 197.43,
+          "y": 662.26,
+          "width": 38.58,
+          "height": 89.28
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 3.111,
+        "occurrences": 3,
+        "heldMs": 1778.0000000000002,
+        "times": [
+          1.333,
+          2.222,
+          3.111
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 1.333,
+        "selector": "#foreL",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 268.75,
+          "top": 500.33,
+          "right": 307.53,
+          "bottom": 567.86,
+          "width": 38.78,
+          "height": 67.53
+        },
+        "containerSelector": "#armL",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 235.88,
+          "top": 432.25,
+          "right": 276.84,
+          "bottom": 504.32,
+          "width": 40.97,
+          "height": 72.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 268.75,
+          "y": 500.33,
+          "width": 38.78,
+          "height": 67.53
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 3.111,
+        "occurrences": 3,
+        "heldMs": 1778.0000000000002,
+        "times": [
+          1.333,
+          2.222,
+          3.111
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 1.333,
+        "selector": "#foreR",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 199.31,
+          "top": 500.33,
+          "right": 238.09,
+          "bottom": 567.86,
+          "width": 38.78,
+          "height": 67.53
+        },
+        "containerSelector": "#armR",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 230,
+          "top": 432.25,
+          "right": 270.97,
+          "bottom": 504.32,
+          "width": 40.97,
+          "height": 72.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.31,
+          "y": 500.33,
+          "width": 38.78,
+          "height": 67.53
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 4.889,
+        "occurrences": 4,
+        "heldMs": 1778.0000000000002,
+        "times": [
+          1.333,
+          2.222,
+          3.111,
+          4.889
+        ]
+      },
+      {
+        "selector": "#title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 19.72,
+          "y": 110,
+          "width": 680.56,
+          "height": 76
+        },
+        "time": 5.778,
+        "rect": {
+          "left": 19.72,
+          "top": 110,
+          "right": 700.28,
+          "bottom": 186,
+          "width": 680.56,
+          "height": 76
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PRODUCTION FACTORY",
+        "message": "<h1> \"PRODUCTION FACTORY\" is outside the safe area: TikTok (left and top and right edges), Instagram Reels (left and top and right edges), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.778,
+        "lastSeen": 7.967,
+        "occurrences": 4,
+        "heldMs": 2189,
+        "times": [
+          5.778,
+          6.667,
+          7.556,
+          7.967
+        ]
+      },
+      {
+        "selector": "#caption",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 170.5,
+          "y": 1121.13,
+          "width": 379,
+          "height": 35
+        },
+        "time": 6.667,
+        "rect": {
+          "left": 170.5,
+          "top": 1121.13,
+          "right": 549.5,
+          "bottom": 1156.13,
+          "width": 379,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HyperFrames - stickman test",
+        "message": "<p> \"HyperFrames - stickman test\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.667,
+        "lastSeen": 7.967,
+        "occurrences": 3,
+        "heldMs": 1299.9999999999998,
+        "times": [
+          6.667,
+          7.556,
+          7.967
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 1.333,
+        "selector": "#shinR",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 255.59,
+          "top": 662.3,
+          "right": 290.48,
+          "bottom": 752.37,
+          "width": 34.89,
+          "height": 90.08
+        },
+        "containerSelector": "#thighR",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 258.58,
+          "top": 574.39,
+          "right": 290.53,
+          "bottom": 664.96,
+          "width": 31.95,
+          "height": 90.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 255.59,
+          "y": 662.3,
+          "width": 34.89,
+          "height": 90.08
+        },
+        "firstSeen": 1.333,
+        "lastSeen": 1.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.333
+        ]
+      }
+    ],
+    "duration": 8,
+    "samples": [
+      0.444,
+      1.333,
+      2.222,
+      3.111,
+      4,
+      4.889,
+      5.778,
+      6.667,
+      7.556,
+      7.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.444,
+      2.222,
+      4,
+      5.778,
+      7.556
+    ],
+    "checked": 3,
+    "passed": 3
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 64
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

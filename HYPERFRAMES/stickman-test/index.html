@@ -1,0 +1,219 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      :root {
+        --ground: #f3e9d8;
+        --ink: #1a171c;
+        --paper: #f5f1e8;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 720px;
+        height: 1280px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: sans-serif;
+      }
+      #root { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+      #stage { position: absolute; inset: 0; }
+
+      #floor {
+        position: absolute; left: 0; right: 0; top: 760px; height: 6px; background: #d8c6a8;
+      }
+
+      /* The man's origin is the point between his feet on the floor. */
+      #man {
+        position: absolute; left: 360px; top: 760px; width: 0; height: 0;
+        transform-origin: 50% 100%;
+      }
+      #shadow {
+        position: absolute; left: -60px; top: -7px; width: 120px; height: 14px;
+        border-radius: 7px; background: rgba(0, 0, 0, 0.09);
+      }
+      #body {
+        position: absolute; left: -5px; top: -330px; width: 10px; height: 150px;
+        background: var(--ink); border-radius: 5px;
+      }
+      #head {
+        position: absolute; left: -70px; top: -470px; width: 140px; height: 140px;
+        background: var(--paper); border: 7px solid var(--ink); border-radius: 50%;
+        transform-origin: 50% 100%;
+      }
+      .eye {
+        position: absolute; top: 52px; width: 16px; height: 16px; border-radius: 50%;
+        background: var(--ink);
+      }
+      #eyeL { left: 30px; }
+      #eyeR { left: 92px; }
+      .brow {
+        position: absolute; top: 34px; width: 26px; height: 5px; border-radius: 3px;
+        background: var(--ink);
+      }
+      #browL { left: 26px; }
+      #browR { left: 88px; }
+      #mouth {
+        position: absolute; left: 50px; top: 84px; width: 40px; height: 18px;
+        border-bottom: 5px solid var(--ink); border-radius: 0 0 20px 20px;
+      }
+      .leg {
+        position: absolute; left: -5px; top: -180px; width: 10px; height: 90px;
+        background: var(--ink); border-radius: 5px; transform-origin: 50% 0%;
+      }
+      .leg .leg { top: 90px; height: 90px; }
+      #thighR { left: 5px; }
+      #thighR .leg { left: 0; }
+      .arm {
+        position: absolute; top: -320px; width: 9px; height: 75px;
+        background: var(--ink); border-radius: 4px; transform-origin: 50% 0%;
+      }
+      .arm .arm { top: 75px; height: 70px; }
+      #armL { left: -18px; }
+      #armR { left: 9px; }
+
+      #title {
+        position: absolute; top: 210px; width: 100%; text-align: center;
+        font-size: 38px; font-weight: 800; letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="8"
+      data-width="720"
+      data-height="1280"
+    >
+      <div id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0">
+        <div id="floor"></div>
+        <div id="man">
+          <div id="shadow"></div>
+          <div class="leg" id="thighL"><div class="leg" id="shinL" data-layout-allow-overflow></div></div>
+          <div class="leg" id="thighR"><div class="leg" id="shinR" data-layout-allow-overflow></div></div>
+          <div id="body"></div>
+          <div id="head">
+            <div class="eye" id="eyeL"></div>
+            <div class="eye" id="eyeR"></div>
+            <div class="brow" id="browL"></div>
+            <div class="brow" id="browR"></div>
+            <div id="mouth"></div>
+          </div>
+          <div class="arm" id="armL"><div class="arm" id="foreL" data-layout-allow-overflow></div></div>
+          <div class="arm" id="armR"><div class="arm" id="foreR" data-layout-allow-overflow></div></div>
+        </div>
+        <h1 id="title">PRODUCTION FACTORY</h1>
+      </div>
+      <audio id="music" data-start="0" data-duration="8" data-track-index="2" data-volume="0.35" src="assets/audio/soft-pad.wav"></audio>
+    </div>
+
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      gsap.set("#man", { x: -220 });
+      
+      // Enter with anticipation.
+      
+      tl.to("#man", { x: -150, duration: 0.8, ease: "power2.out" }, 0.1);
+      tl.to("#man", { y: 6, duration: 0.12, ease: "power1.out" }, 0.9);
+
+      // One half-step: contact -> down -> passing -> push (uneven lengths).
+      function halfStep(t0, lead, x) {
+        const f = lead === "L" ? "#thighL" : "#thighR";
+        const fShin = lead === "L" ? "#shinL" : "#shinR";
+        const b = lead === "L" ? "#thighR" : "#thighL";
+        const bShin = lead === "L" ? "#shinR" : "#shinL";
+        const fArm = lead === "L" ? "#armR" : "#armL";
+        const bArm = lead === "L" ? "#armL" : "#armR";
+        const fFore = lead === "L" ? "#foreR" : "#foreL";
+        const bFore = lead === "L" ? "#foreL" : "#foreR";
+
+        tl.to("#man", { x: x, duration: 0.38, ease: "none" }, t0);
+        // contact
+        tl.to(f, { rotation: -24, duration: 0.06 }, t0)
+          .to(fShin, { rotation: 6, duration: 0.06 }, t0)
+          .to(b, { rotation: 24, duration: 0.06 }, t0)
+          .to(bShin, { rotation: 18, duration: 0.06 }, t0)
+          .to(fArm, { rotation: 26, duration: 0.06 }, t0)
+          .to(bArm, { rotation: -26, duration: 0.06 }, t0)
+          .to("#man", { scaleY: 1.005, duration: 0.06 }, t0);
+        // down - lowest, front knee absorbs
+        tl.to(f, { rotation: -10, duration: 0.1 }, t0 + 0.06)
+          .to(fShin, { rotation: 28, duration: 0.1 }, t0 + 0.06)
+          .to(b, { rotation: 30, duration: 0.1 }, t0 + 0.06)
+          .to(bShin, { rotation: 4, duration: 0.1 }, t0 + 0.06)
+          .to("#man", { y: 10, scaleY: 0.985, duration: 0.1 }, t0 + 0.06)
+          .to("#head", { rotation: 2, duration: 0.1 }, t0 + 0.06)
+          .to("#shadow", { scaleX: 0.92, duration: 0.1 }, t0 + 0.06);
+        // passing - highest, back leg lifts
+        tl.to(f, { rotation: 6, duration: 0.12 }, t0 + 0.16)
+          .to(fShin, { rotation: 10, duration: 0.12 }, t0 + 0.16)
+          .to(b, { rotation: -10, duration: 0.12 }, t0 + 0.16)
+          .to(bShin, { rotation: 40, duration: 0.12 }, t0 + 0.16)
+          .to("#man", { y: -4, scaleY: 1.01, duration: 0.12 }, t0 + 0.16)
+          .to("#head", { rotation: -1, duration: 0.12 }, t0 + 0.16)
+          .to("#shadow", { scaleX: 1.02, duration: 0.12 }, t0 + 0.16);
+        // push - shortest phase
+        tl.to(f, { rotation: 20, duration: 0.1 }, t0 + 0.28)
+          .to(fShin, { rotation: 4, duration: 0.1 }, t0 + 0.28)
+          .to(b, { rotation: -22, duration: 0.1 }, t0 + 0.28)
+          .to(bShin, { rotation: 14, duration: 0.1 }, t0 + 0.28)
+          .to("#man", { y: 0, duration: 0.1 }, t0 + 0.28);
+        // overlapping action: forearm arrives late
+        tl.to(fFore, { rotation: -12, duration: 0.05 }, t0 + 0.38)
+          .to(bFore, { rotation: 10, duration: 0.05 }, t0 + 0.38);
+      }
+
+      let x = -150;
+      for (let i = 0; i < 6; i++) {
+        x += 55;
+        halfStep(1.0 + i * 0.43, i % 2 === 0 ? "L" : "R", x);
+      }
+
+      // Settle and brake.
+      tl.to("#thighL, #thighR, #shinL, #shinR", { rotation: 0, duration: 0.25 }, 3.6)
+        .to("#armL, #armR", { rotation: 0, duration: 0.25 }, 3.6)
+        .to("#man", { y: 0, scaleY: 1, duration: 0.25 }, 3.6)
+        .to("#head", { rotation: 0, duration: 0.25 }, 3.6);
+
+      // Irregular blink, never on a beat.
+      function blink(t) {
+        tl.to("#eyeL, #eyeR", { scaleY: 0.08, duration: 0.06 }, t)
+          .to("#eyeL, #eyeR", { scaleY: 1, duration: 0.08 }, t + 0.06);
+      }
+      blink(3.95);
+      blink(5.5);
+
+      // Wave: six-beat action.
+      tl.to("#armR", { rotation: 10, duration: 0.15 }, 4.1);          // anticipation
+      tl.to("#armR", { rotation: -148, duration: 0.25 }, 4.25);       // action
+      tl.to("#armR", { rotation: -162, duration: 0.08 }, 4.5);        // overshoot
+      tl.to("#armR", { rotation: -140, duration: 0.12 }, 4.58);       // settle
+      tl.to("#foreR", { rotation: -14, duration: 0.1 }, 4.6);         // follow-through
+      tl.to("#head", { rotation: 4, duration: 0.2 }, 4.62);           // reaction
+      tl.to("#mouth", { scaleX: 1.35, scaleY: 1.3, duration: 0.2 }, 4.7);
+      tl.to("#armR", { rotation: -118, duration: 0.18 }, 4.8);        // moving hold
+      tl.to("#armR", { rotation: -150, duration: 0.18 }, 4.98);
+      tl.to("#armR", { rotation: -118, duration: 0.18 }, 5.16);
+      tl.to("#armR", { rotation: 18, duration: 0.25 }, 5.34);         // recovery
+      tl.to("#head", { rotation: 0, duration: 0.25 }, 5.34);
+
+      // Title: fade in, then a moving hold instead of a freeze.
+      
+      tl.to("#title", { y: -6, duration: 2.0, ease: "none" }, 6.1);
+
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+
+
+
+
+
