@@ -133,6 +133,12 @@ Started as separate folders in `PRODUCTION HUB`:
 - Partner director with timeline acting, mirroring and listening nods.
 - Visual benchmark lab with baseline regression detection.
 
+## V3.8.1 - Grip Blend and Dynamic Partner (2026-12-19)
+
+- Arm IK weight blends in and out instead of snapping.
+- Partner walk-in and walk-out with gait travel and facing.
+- Frame-rate independent approach helper.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

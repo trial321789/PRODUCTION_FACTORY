@@ -86,6 +86,8 @@ var grip_amount := 0.0
 # World-space target for the right hand. Zero = keep the authored arm pose.
 var arm_target := Vector3.ZERO
 var arm_pole := Vector3.ZERO
+var _arm_hold := Vector3.ZERO
+var _arm_weight := 0.0
 var _foot_l: Node3D
 var _foot_r: Node3D
 var _leg_l: Node3D
@@ -622,8 +624,8 @@ func update(time: float, delta: float) -> void:
 		pupil.position.x = eye.position.x + clampf(_eye_look.x * 0.03, -0.04, 0.04)
 		pupil.position.y = 0.49 + clampf(_eye_look.y * 0.02, -0.025, 0.025)
 
-	# The hand target (if any) overrides the authored arm pose.
-	_solve_arm()
+	# The hand target (if any) blends over the authored arm pose.
+	_solve_arm(delta)
 
 func _hash(n: float) -> float:
 	return fmod(absf(sin(n * 12.9898) * 43758.5453), 1.0)
@@ -672,25 +674,32 @@ func _plant_leg(leg: Node3D, shin: Node3D, foot: Node3D, hip_h: float, u: float,
 	shin.rotation.x = angles.y
 	foot.rotation.x = -(angles.x + angles.y) + float(target.roll) * walk
 
-# Two-bone solve for the right arm when a hand target is set.
-func _solve_arm() -> void:
-	if arm_target == Vector3.ZERO:
+# Two-bone solve for the right arm, blended over the authored pose.
+# The weight eases in on grip and out on release - no snap.
+func _solve_arm(delta: float) -> void:
+	if arm_target != Vector3.ZERO:
+		_arm_hold = arm_target
+	var desired := 1.0 if arm_target != Vector3.ZERO else 0.0
+	_arm_weight = Acting.approach(_arm_weight, desired, 4.0, delta)
+	if _arm_weight <= 0.01 or _arm_hold == Vector3.ZERO:
 		return
+
 	var shoulder := _shoulder_r.global_position
 	var pole := arm_pole
 	if pole == Vector3.ZERO:
 		pole = shoulder + global_basis * Vector3(0.45, -0.9, 0.25)
-	var solved := ArmIK.solve(shoulder, arm_target, 0.42, 0.42, pole)
-	_aim(_arm_r, shoulder, solved["elbow"])
-	_aim(_arm_r_fore, solved["elbow"], solved["hand"])
+	var solved := ArmIK.solve(shoulder, _arm_hold, 0.42, 0.42, pole)
+	_blend_aim(_arm_r, shoulder, solved["elbow"], _arm_weight)
+	_blend_aim(_arm_r_fore, solved["elbow"], solved["hand"], _arm_weight)
 
-# Point a limb (which extends along -Y) from one world point to another.
-func _aim(node: Node3D, from: Vector3, to: Vector3) -> void:
+# Point a limb (which extends along -Y) toward a target, blended by weight.
+func _blend_aim(node: Node3D, from: Vector3, to: Vector3, weight: float) -> void:
 	var direction := to - from
 	if direction.length() < 0.001:
 		return
 	var q := Quaternion(Vector3.DOWN, direction.normalized())
-	node.global_transform = Transform3D(Basis(q), from)
+	var solved := Transform3D(Basis(q), from)
+	node.global_transform = node.global_transform.interpolate_with(solved, clampf(weight, 0.0, 1.0))
 
 # Where a held prop attaches.
 func grip_point() -> Node3D:

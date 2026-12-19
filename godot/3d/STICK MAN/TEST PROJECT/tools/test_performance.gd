@@ -46,6 +46,12 @@ func _init() -> void:
 	_check("micro is bounded", absf(m1.x) <= 0.02 and absf(m1.y) <= 0.04)
 	_check("micro varies", Acting.micro_offsets(3.7) != Acting.micro_offsets(9.1))
 
+	# Approach: monotonic, clamped, frame-rate independent.
+	_check("approach moves toward the target", Acting.approach(0.0, 1.0, 4.0, 0.1) > 0.0)
+	_check("approach never overshoots", Acting.approach(0.9, 1.0, 4.0, 0.5) <= 1.0)
+	_check("approach reaches exactly", is_equal_approx(Acting.approach(0.95, 1.0, 4.0, 1.0), 1.0))
+	_check("approach is symmetric", is_equal_approx(Acting.approach(1.0, 0.0, 4.0, 1.0), 0.0))
+
 	# Finger articulation: staggered, bounded, grip-driven.
 	_check("fingers open when released", Acting.finger_curl(0.0, 0, 1) < 0.2)
 	_check("fingers close on grip", Acting.finger_curl(1.0, 0, 1) > 0.9)

@@ -64,6 +64,8 @@ var _move_velocity := 0.0
 var _dip_length := 0.18
 var _partner: Stickman
 var _partner_cfg := {}
+var _partner_rest := Vector3.ZERO
+var _partner_off := Vector3.ZERO
 var _current_emotion := "neutral"
 var _reaction_pulse := 0.0
 var _prop_velocity := {}
@@ -499,7 +501,12 @@ func _setup_partner(scene: Dictionary) -> void:
 	_partner = Stickman.new()
 	_partner.config = stick.config.duplicate(true)
 	var offset: Array = _partner_cfg.get("offset", [-1.4, 0, 0.4])
-	_partner.position = stick.position + Vector3(float(offset[0]), float(offset[1]), float(offset[2]))
+	_partner_rest = stick.position + Vector3(float(offset[0]), float(offset[1]), float(offset[2]))
+	# Enter and exit on the partner's own side - never through the main character.
+	var away := -1.0 if float(offset[0]) >= 0.0 else 1.0
+	_partner_off = _partner_rest + Vector3(2.4 * away, 0.0, -0.6)
+	# A walk-in scene starts off stage.
+	_partner.position = _partner_off if float(_partner_cfg.get("enter_at", -1.0)) >= 0.0 else _partner_rest
 	add_child(_partner)
 
 	# Stage them facing each other.
@@ -514,6 +521,27 @@ func _update_partner(delta: float) -> void:
 	var resolved: Dictionary = PartnerDirector.resolve(_partner_cfg, _scene_time, _current_emotion)
 	var action := str(resolved["action"])
 	var emotion := str(resolved["emotion"])
+
+	# Dynamic blocking: enter, exit, travel. Movement owns the action while it lasts.
+	var target := _partner_rest
+	var enter := float(_partner_cfg.get("enter_at", -1.0))
+	var exit := float(_partner_cfg.get("exit_at", -1.0))
+	if enter >= 0.0 and _scene_time < enter:
+		target = _partner_off
+	elif exit >= 0.0 and _scene_time >= exit:
+		target = _partner_off
+
+	if _partner.position.distance_to(target) > 0.03:
+		_partner.position = _partner.position.move_toward(target, 1.1 * delta)
+		_partner.travel += 1.1 * delta
+		action = "walk"
+		var dir := target - _partner.position
+		if dir.length() > 0.1:
+			_partner.rotation.y = lerp_angle(_partner.rotation.y, atan2(dir.x, dir.z), clampf(delta * 4.0, 0.0, 1.0))
+	else:
+		var to_main := stick.position - _partner.position
+		if to_main.length() > 0.1:
+			_partner.rotation.y = lerp_angle(_partner.rotation.y, atan2(to_main.x, to_main.z), clampf(delta * 2.0, 0.0, 1.0))
 
 	var states := Actions.sample(action, _scene_time)
 	for key in states:

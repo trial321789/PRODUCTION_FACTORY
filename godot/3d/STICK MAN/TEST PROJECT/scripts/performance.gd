@@ -36,6 +36,10 @@ static func reaction_blink_delay(expression: String) -> float:
 		_:
 			return -1.0
 
+# Frame-rate independent approach toward a target, never overshooting.
+static func approach(current: float, target: float, rate: float, delta: float) -> float:
+	return move_toward(current, target, rate * delta)
+
 # Finger curl for one finger: staggered so the hand closes
 # like a hand, not like a clamp.
 static func finger_curl(grip: float, index: int, side: int) -> float:
