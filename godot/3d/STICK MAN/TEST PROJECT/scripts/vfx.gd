@@ -13,7 +13,22 @@ const TYPES := {
 	"sparks": { "life": 0.8 },
 	"highlight": { "life": 1.2 },
 	"arrow": { "life": 1.0 },
-	"notification": { "life": 0.9 }
+	"notification": { "life": 0.9 },
+	"confetti": { "life": 1.4 },
+	"smoke": { "life": 1.6 }
+}
+
+# Each effect has a colour that makes sense for it; a cue can override.
+const DEFAULT_COLORS := {
+	"speed_lines": Color(0.80, 0.90, 1.0),
+	"shockwave": Color(0.70, 0.85, 1.0),
+	"dust": Color(0.75, 0.65, 0.50),
+	"sparks": Color(1.0, 0.70, 0.30),
+	"highlight": Color(1.0, 0.85, 0.40),
+	"arrow": Color(0.50, 1.0, 0.60),
+	"notification": Color(0.40, 0.80, 1.0),
+	"confetti": Color(1.0, 0.45, 0.70),
+	"smoke": Color(0.55, 0.55, 0.60)
 }
 
 var kind := ""
@@ -22,11 +37,13 @@ var _parts: Array = []
 var _elapsed := 0.0
 var _mat: StandardMaterial3D
 
-func setup(type: String, color := Color(1.0, 0.85, 0.4)) -> void:
+# color = null means "use this effect's default".
+func setup(type: String, color = null) -> void:
 	kind = type
 	life = float(TYPES.get(type, {}).get("life", 1.0))
+	var chosen: Color = DEFAULT_COLORS.get(type, Color(1.0, 0.85, 0.4)) if color == null else color
 	_mat = StandardMaterial3D.new()
-	_mat.albedo_color = color
+	_mat.albedo_color = chosen
 	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_build()
 
@@ -62,6 +79,14 @@ func _build() -> void:
 			for i in 3:
 				var dot := _sphere(0.05, Vector3(0.0, 0.5 + i * 0.18, 0.0))
 				_parts.append({ "node": dot, "seed": float(i) * 0.6 })
+		"confetti":
+			for i in 10:
+				var bit := _box(Vector3(0.04, 0.02, 0.06), Vector3((i % 5 - 2) * 0.08, 0.4, (i / 5) * 0.06))
+				_parts.append({ "node": bit, "seed": float(i) * 0.7 })
+		"smoke":
+			for i in 5:
+				var puff := _sphere(0.12, Vector3((i - 2) * 0.06, 0.1, 0.0))
+				_parts.append({ "node": puff, "seed": float(i) * 0.5 })
 		_:
 			var fallback := _sphere(0.1, Vector3.ZERO)
 			_parts.append({ "node": fallback })
@@ -94,6 +119,15 @@ func advance(delta: float) -> bool:
 			"notification":
 				var pop := clampf((_elapsed - float(p.seed) * 0.12) / 0.2, 0.0, 1.0)
 				node.scale = Vector3.ONE * pop * (1.0 - k * 0.5)
+			"confetti":
+				node.position.y -= delta * 0.9
+				node.position.x += sin(_elapsed * 5.0 + float(p.seed)) * delta * 0.15
+				node.rotation.x += delta * 4.0
+				node.rotation.z += delta * 6.0
+			"smoke":
+				node.position.y += delta * 0.35
+				node.position.x += sin(_elapsed * 2.0 + float(p.seed)) * delta * 0.05
+				node.scale = Vector3.ONE * (0.4 + k * 1.6)
 
 	if k >= 1.0:
 		queue_free()

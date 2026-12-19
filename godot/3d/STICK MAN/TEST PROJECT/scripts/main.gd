@@ -15,6 +15,7 @@ const Composition = preload("res://scripts/composition.gd")
 const VFX = preload("res://scripts/vfx.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
 const Acting = preload("res://scripts/performance.gd")
+const Lighting = preload("res://scripts/lighting_director.gd")
 
 const DEFAULT_SCENE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
@@ -56,6 +57,10 @@ var _prop_home := {}
 var _vfx_layer: Node3D
 var _spawned_vfx := {}
 var _move_velocity := 0.0
+var _world_env: Environment
+var _key_light: DirectionalLight3D
+var _fill_light: OmniLight3D
+var _rim_light: DirectionalLight3D
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -105,22 +110,46 @@ func _setup_environment() -> void:
 	env.fog_density = 0.012
 
 	world.environment = env
+	_world_env = env
 	add_child(world)
 
 func _setup_lights() -> void:
-	var key := DirectionalLight3D.new()
-	key.rotation_degrees = Vector3(-42, 24, 0)
-	key.light_color = Color(1.0, 0.93, 0.82)
-	key.light_energy = 1.5
-	key.shadow_enabled = false
-	add_child(key)
+	_key_light = DirectionalLight3D.new()
+	_key_light.rotation_degrees = Vector3(-42, 24, 0)
+	_key_light.shadow_enabled = false
+	add_child(_key_light)
 
-	var warm := OmniLight3D.new()
-	warm.position = Vector3(0, 3.2, 1.5)
-	warm.light_color = Color(1.0, 0.75, 0.45)
-	warm.light_energy = 2.5
-	warm.omni_range = 10.0
-	add_child(warm)
+	_fill_light = OmniLight3D.new()
+	_fill_light.position = Vector3(0, 3.2, 1.5)
+	_fill_light.omni_range = 10.0
+	add_child(_fill_light)
+
+	# Rim from behind separates the character from the backdrop.
+	_rim_light = DirectionalLight3D.new()
+	_rim_light.rotation_degrees = Vector3(-25, 160, 0)
+	_rim_light.shadow_enabled = false
+	add_child(_rim_light)
+
+# Mood per scene: explicit "lighting" wins, else the environment's default.
+func _apply_lighting(scene: Dictionary) -> void:
+	var preset_name := str(scene.get("lighting", ""))
+	if preset_name.is_empty():
+		preset_name = Lighting.for_environment(str(scene.get("environment", "studio")))
+	var p: Dictionary = Lighting.get_preset(preset_name)
+
+	_key_light.light_color = p["key"]
+	_key_light.light_energy = float(p["key_energy"])
+	_fill_light.light_color = p["fill"]
+	_fill_light.light_energy = float(p["fill_energy"])
+	_rim_light.light_color = p["rim"]
+	_rim_light.light_energy = float(p["rim_energy"])
+
+	if _world_env:
+		_world_env.ambient_light_energy = float(p["ambient"])
+		_world_env.fog_enabled = float(p["fog"]) > 0.0
+		_world_env.fog_density = float(p["fog"])
+		_world_env.fog_light_color = p["fog_color"]
+		_world_env.background_color = p["bg"]
 
 func _setup_captions() -> void:
 	var layer := CanvasLayer.new()
@@ -322,6 +351,7 @@ func _process(delta: float) -> void:
 	if _active_index != _index:
 		_active_index = _index
 		stage.setup(scene)
+		_apply_lighting(scene)
 		_prop_home = {}
 		_spawned_vfx = {}
 		for child in _vfx_layer.get_children():
@@ -451,12 +481,12 @@ func _update_vfx(scene: Dictionary) -> void:
 		var cue = cues[i]
 		var type := ""
 		var at := 0.0
-		var color := Color(1.0, 0.85, 0.4)
+		var color = null
 		if typeof(cue) == TYPE_DICTIONARY:
 			type = str(cue.get("type", ""))
 			at = float(cue.get("at", 0.0))
 			if cue.has("color"):
-				color = Color.from_string(str(cue["color"]), color)
+				color = Color.from_string(str(cue["color"]), Color.WHITE)
 		else:
 			type = str(cue)
 		if type.is_empty() or not VFX.TYPES.has(type):

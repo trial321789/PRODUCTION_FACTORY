@@ -20,6 +20,7 @@ const VFX = preload("res://scripts/vfx.gd")
 const Formats = preload("res://scripts/format_library.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
 const Story = preload("res://scripts/story_structure.gd")
+const Lighting = preload("res://scripts/lighting_director.gd")
 
 func _init() -> void:
 	var input := "res://data/scripts/phone_trap_script.json"
@@ -117,6 +118,10 @@ func _init() -> void:
 		var gaze := str(seg.get("gaze", ""))
 		if not gaze.is_empty() and gaze != "camera" and not Stage.PROPS.has(gaze):
 			errors.append("segment %d: unknown gaze target '%s'" % [index, gaze])
+		var lighting := str(seg.get("lighting", ""))
+		if not lighting.is_empty():
+			for problem in Lighting.validate(lighting):
+				errors.append("segment %d: %s" % [index, str(problem)])
 
 		var prop_anchors: Dictionary = seg.get("prop_anchor", {})
 		for prop in prop_anchors:
@@ -164,6 +169,7 @@ func _init() -> void:
 			"prop_anchor": seg.get("prop_anchor", {}),
 			"emotion_keys": seg.get("emotion_keys", []),
 			"gaze": str(seg.get("gaze", "")),
+			"lighting": str(seg.get("lighting", "")),
 			"sfx": seg.get("sfx", []),
 			"vfx": seg.get("vfx", []),
 			"voice": str(seg.get("voice", "")),

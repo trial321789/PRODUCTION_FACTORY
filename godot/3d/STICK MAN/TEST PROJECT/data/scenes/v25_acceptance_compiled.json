@@ -1,0 +1,168 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Night in the bedroom.",
+      "duration": 2.7,
+      "emotion": "neutral",
+      "emotion_keys": [],
+      "environment": "bedroom",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.9,
+        "natural_s": 3.0
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "bed",
+        "lamp"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.5,
+          "type": "smoke"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "notice_right",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Morning in the office.",
+      "duration": 2.92,
+      "emotion": "surprised",
+      "emotion_keys": [],
+      "environment": "office",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "reaction",
+        "locked": false,
+        "narration_s": 2.03,
+        "natural_s": 1.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.6,
+          "type": "confetti"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "think",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Cold light in the lab.",
+      "duration": 3.47,
+      "emotion": "thinking",
+      "emotion_keys": [],
+      "environment": "lab",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 2.06,
+        "natural_s": 2.0
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "computer",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "laugh",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Sun in the park.",
+      "duration": 2.66,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "park",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "reaction",
+        "locked": false,
+        "narration_s": 1.78,
+        "natural_s": 1.8
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "plant",
+        "ball"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "point",
+      "camera": "front",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Back to the studio.",
+      "duration": 3.51,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "studio",
+      "gaze": "",
+      "intent": "",
+      "lighting": "studio",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.93,
+        "natural_s": 1.5
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.5 Acceptance - Light and Mood"
+}

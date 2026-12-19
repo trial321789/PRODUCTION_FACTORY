@@ -74,6 +74,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - Reaction blink after strong expressions.
 - Prop inserts are camera-safe and acting beats face the viewer.
 
+## V2.5 - Lighting and Mood (2026-12-19)
+
+- Lighting director: six moods with key/fill/rim, ambient, fog and background.
+- Environments pick a mood; scenes can override.
+- Rim light separates the character from the backdrop.
+- Confetti and smoke VFX added.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.
