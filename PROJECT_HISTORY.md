@@ -119,6 +119,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - Audio library metadata and licenses.
 - Sentence-synced subtitles and automatic audio QC in production.
 
+## V3.7 - Commercial Production (2026-12-19)
+
+- Export profiles: shorts, archive master and fast draft.
+- Per-render QC markdown, enriched history and a time/cost production report.
+- Multiple queues in the batch controller.
+- Audio license cross-check in the asset validator.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

@@ -1,0 +1,11 @@
+{
+  "id": "archive",
+  "name": "Archive master",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "crf": 14,
+  "preset": "slow",
+  "audio_bitrate": "192k",
+  "suffix": "-master"
+}

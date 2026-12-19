@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.6 - Professional Audio** (V3.5 pushed at `a64ba25`).
+- Current version: **V3.7 - Commercial Production** (V3.6 pushed at `8c56434`; V3.7 final roadmap item).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,16 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.6)
+## G. RECENT CHANGES (V3.7)
+
+- Export profiles - shorts, archive master, fast draft.
+- Per-render QC file - duration, profile, wall time, audio result.
+- Enriched history - profile, wall time and QC per job.
+- Production report - time and estimated cost.
+- Multiple queues - the batch controller runs several queues.
+- License cross-check - audio assets must be in the register.
+
+## PREVIOUS CHANGES (V3.6)
 
 - Voice casting - roles map to voices with fallbacks.
 - Music beds - three original moods, selected per scene.
@@ -210,6 +219,7 @@ Suspected:
 | v34-storytelling | 17.03 s | 720x1280 | 30 | Metaphors, placements, insert cameras, object arcs, reaction cuts | PASS with caveats | Two-paths money hidden; insert crowding |
 | v35-content | 12.13 s | 720x1280 | 30 | Format treatments, beats, retention, hooks, originality | PASS with caveats | Beats are labels; similarity is lexical |
 | v36-audio | 11.37 s | 720x1280 | 30 | Voice roles, music beds, SFX, sentence SRT, auto QC | PASS with caveats | -15.99 LUFS at tolerance edge |
+| v36-audio-draft | 11.37 s | 720x1280 | 30 | Export profile, QC file, history, report | PASS with caveats | Profile size not enforced |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

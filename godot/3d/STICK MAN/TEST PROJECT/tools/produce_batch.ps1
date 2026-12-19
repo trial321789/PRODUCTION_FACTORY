@@ -1,5 +1,7 @@
 param(
     [string]$Queue = "data\queue.csv",
+    [string[]]$Queues = @(),
+    [string]$Profile = "",
     [switch]$Approve,
     [int]$Retries = 1,
     [string]$ProjectDir = ""
@@ -16,6 +18,20 @@ param(
 
 $ErrorActionPreference = "Stop"
 if ([string]::IsNullOrWhiteSpace($ProjectDir)) { $ProjectDir = Split-Path -Parent $PSScriptRoot }
+
+# Multiple queues: run this same script once per queue.
+if ($Queues.Count -gt 0) {
+    $failures = 0
+    foreach ($q in $Queues) {
+        $childArgs = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $PSCommandPath, "-Queue", $q)
+        if ($Approve) { $childArgs += "-Approve" }
+        if ($Profile) { $childArgs += @("-Profile", $Profile) }
+        & powershell @childArgs
+        if ($LASTEXITCODE -ne 0) { $failures++ }
+    }
+    exit $failures
+}
+
 $queuePath = if ([IO.Path]::IsPathRooted($Queue)) { $Queue } else { Join-Path $ProjectDir $Queue }
 if (-not (Test-Path $queuePath)) { throw "Queue not found: $queuePath" }
 
@@ -43,6 +59,7 @@ for ($i = 0; $i -lt $rows.Count; $i++) {
             "-ScriptRes", $row.script, "-ScenesRes", $row.scenes, "-RenderRes", $row.render
         )
         if ($row.format) { $args += @("-Format", $row.format) }
+        if ($Profile) { $args += @("-Profile", $Profile) }
         if ($Approve) { $args += @("-Stage", "all", "-Approve") } else { $args += @("-Stage", "plan") }
 
         & powershell @args

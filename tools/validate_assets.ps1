@@ -66,6 +66,20 @@ foreach ($l in @($registry.lighting)) {
     if ($lightSrc -notmatch [regex]::Escape('"' + $l + '"')) { $problems += "lighting $l is not in lighting_director.gd" }
 }
 
+# --- audio assets must be in the license register ---
+$audioLibrary = Join-Path $RepoRoot "ASSETS_LIBRARY\audio_library.json"
+$licenseRegister = Join-Path $RepoRoot "ASSETS_LIBRARY\AUDIO_LICENSES.md"
+if ((Test-Path $audioLibrary) -and (Test-Path $licenseRegister)) {
+    $audio = Get-Content -LiteralPath $audioLibrary -Raw | ConvertFrom-Json
+    $text = Get-Content -LiteralPath $licenseRegister -Raw
+    $assets = @($audio.music) + @($audio.sfx)
+    foreach ($asset in $assets) {
+        $fileName = Split-Path $asset.file -Leaf
+        if ($text -notmatch [regex]::Escape($fileName)) { $problems += "audio asset missing from the license register: $fileName" }
+    }
+    $notes += "audio licenses $($assets.Count)"
+}
+
 Write-Host ("ASSET CHECK: " + ($notes -join " | "))
 if ($problems.Count -gt 0) {
     foreach ($p in $problems) { Write-Host "  FAIL: $p" }
