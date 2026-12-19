@@ -46,6 +46,15 @@ OVERALL: PASS with caveats
 
 - Sit still sits slightly forward of the seat back; the chair is hidden by the torso.
 
+## Post-review fixes (V2.2.1)
+
+- Side view backdrop: a lit curved shell now encloses the set - the void is
+  gone. Verified in the re-rendered Test D collage
+  (`renders/v22-test-d-camera-collage.jpg`, 389 frames, 12.9 s, inspected).
+- Finger grip: three fingers per hand curl around a held prop
+  (`grip_amount`), driven by the active grip windows.
+- All 9 test suites still pass.
+
 ## Decision
 
-Present for approval. Next: finger/hand grip, enclose the side view, then V2.3 acting.
+Present for approval. Next: V2.3 cinematic acting.

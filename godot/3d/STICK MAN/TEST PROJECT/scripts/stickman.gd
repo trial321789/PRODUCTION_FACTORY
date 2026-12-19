@@ -78,6 +78,9 @@ var _shoulder_l: Node3D
 var _shoulder_r: Node3D
 var _hand_l: Node3D
 var _hand_r: Node3D
+var _fingers: Array = []
+# Set by the director while a prop is held: 0 open hand, 1 closed grip.
+var grip_amount := 0.0
 var _foot_l: Node3D
 var _foot_r: Node3D
 var _leg_l: Node3D
@@ -344,6 +347,20 @@ func _build() -> void:
 	_hand_r = _joint(_arm_r_fore, Vector3(0, -0.42, 0))
 	_sphere(_hand_r, _white, Vector3.ZERO, Vector3(0.06, 0.06, 0.06))
 
+	# Fingers: they curl around a held prop.
+	for side in [-1, 1]:
+		var hand: Node3D = _hand_l if side < 0 else _hand_r
+		for i in 3:
+			var finger := MeshInstance3D.new()
+			var cap := CapsuleMesh.new()
+			cap.radius = 0.012
+			cap.height = 0.075
+			finger.mesh = cap
+			finger.material_override = _white
+			finger.position = Vector3(0.0, -0.03, (i - 1) * 0.028)
+			hand.add_child(finger)
+			_fingers.append({ "node": finger, "side": side, "index": i })
+
 	# Legs.
 	_leg_l = _joint(_hips, Vector3(-0.11, 0.0, 0))
 	_limb(_leg_l, 0.036, 0.48, _ink)
@@ -523,6 +540,12 @@ func update(time: float, delta: float) -> void:
 
 	_hand_l.rotation.z = _damp(_hand_l.rotation.z, -_arm_l_fore.rotation.z * 0.45, 8.0, delta)
 	_hand_r.rotation.z = _damp(_hand_r.rotation.z, -_arm_r_fore.rotation.z * 0.45 + state.hold * 0.3, 8.0, delta)
+
+	# Fingers curl toward the palm while something is held.
+	var curl := lerpf(0.12, 1.05, clampf(grip_amount, 0.0, 1.0))
+	for f in _fingers:
+		var node: Node3D = f.node
+		node.rotation.z = -float(f.side) * curl
 
 	# --- face: asymmetric brows, delayed mouth, blink ---
 	_brow_l = _damp(_brow_l, _brow_target_angle, 7.0, delta)

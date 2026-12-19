@@ -441,6 +441,8 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 	var anchors: Dictionary = scene.get("prop_anchor", {})
 
 	# Every prop with a root participates: phone, cup, book, computer...
+	stick.grip_amount = 0.0 if grips.is_empty() else 1.0
+
 	for prop in stage.get_prop_names():
 		var node: Node3D = stage.get_prop(prop)
 		if node == null:

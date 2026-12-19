@@ -184,6 +184,25 @@ func _build_base(env: Dictionary) -> void:
 	add_child(rug)
 	_register_parallax(rug, "rug")
 
+	# Curved backdrop: side and three-quarter views never see the void.
+	var backdrop := MeshInstance3D.new()
+	var shell := CylinderMesh.new()
+	shell.top_radius = 8.0
+	shell.bottom_radius = 8.0
+	shell.height = 12.0
+	shell.radial_segments = 48
+	shell.rings = 4
+	shell.cap_top = false
+	shell.cap_bottom = false
+	backdrop.mesh = shell
+	backdrop.position = Vector3(0, 5.0, 0)
+	var shell_mat := StandardMaterial3D.new()
+	shell_mat.albedo_color = Color(0.16, 0.17, 0.22)
+	shell_mat.roughness = 1.0
+	shell_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	backdrop.material_override = shell_mat
+	add_child(backdrop)
+
 # Depth: layers slide against the camera, so a camera move reveals space.
 func _register_parallax(node: Node3D, layer: String) -> void:
 	_parallax.append({ "node": node, "base": node.position, "factor": Composition.parallax_factor(layer) })

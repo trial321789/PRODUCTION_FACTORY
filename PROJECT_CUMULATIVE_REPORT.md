@@ -74,6 +74,8 @@
 - Generic prop interaction - cup/book/computer roots with up or forward front axes.
 - Interaction anchors - hand, mouth (sip), eyes (closer look).
 - `sip_seated` intent - stays seated while the arm acts.
+- Finger grip - fingers curl around a held prop.
+- Enclosed backdrop - a lit curved shell removes the side-view void.
 
 ## PREVIOUS CHANGES (V2.1)
 
