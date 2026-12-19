@@ -20,6 +20,7 @@ const VFX = preload("res://scripts/vfx.gd")
 const Formats = preload("res://scripts/format_library.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
 const Story = preload("res://scripts/story_structure.gd")
+const Storytelling = preload("res://scripts/storytelling.gd")
 const Lighting = preload("res://scripts/lighting_director.gd")
 
 func _init() -> void:
@@ -97,6 +98,14 @@ func _init() -> void:
 		plans.append(plan)
 		var duration := float(plan["duration"])
 
+		# Visual storytelling: technique, metaphor staging and reaction cuts.
+		var directives: Dictionary = Storytelling.resolve(seg, index, segments.size(), duration)
+		for metaphor_prop in directives["props"]:
+			if not props.has(str(metaphor_prop)):
+				props.append(str(metaphor_prop))
+		var scene_vfx: Array = (seg.get("vfx", []) as Array).duplicate()
+		scene_vfx.append_array(directives["vfx"])
+
 		if not Actions.ACTIONS.has(action):
 			errors.append("segment %d: unknown action '%s'" % [index, action])
 		if not intent.is_empty() and not Motion.has(intent):
@@ -106,7 +115,7 @@ func _init() -> void:
 		for prop in props:
 			if not Stage.PROPS.has(str(prop)):
 				errors.append("segment %d: unknown prop '%s'" % [index, str(prop)])
-		for cue in seg.get("vfx", []):
+		for cue in scene_vfx:
 			var cue_type := str(cue) if typeof(cue) != TYPE_DICTIONARY else str(cue.get("type", ""))
 			if not VFX.TYPES.has(cue_type):
 				errors.append("segment %d: unknown vfx '%s'" % [index, cue_type])
@@ -148,6 +157,11 @@ func _init() -> void:
 		var auto_camera := camera.is_empty()
 		if auto_camera:
 			camera = _pick_camera(index, action, emotion, props, intent)
+			# A metaphor can suggest its own shot when the scene left it auto -
+			# and that choice is deliberate, so the format must not override it.
+			if not str(directives["camera"]).is_empty():
+				camera = str(directives["camera"])
+				auto_camera = false
 
 		var move := str(seg.get("camera_move", ""))
 		if move.is_empty():
@@ -159,6 +173,22 @@ func _init() -> void:
 		if cut_at > 0.0 and (camera_after.is_empty() or camera_after == camera):
 			# Already tight? Pull back. Otherwise move in.
 			camera_after = "wide" if camera in ["close", "reaction", "phone", "clock", "tasks"] else "close"
+		# Reaction-driven editing: cut exactly when the emotion turns.
+		if cut_at < 0.0 and float(directives["cut_at"]) > 0.0:
+			cut_at = float(directives["cut_at"])
+			camera_after = "reaction"
+
+		# Metaphor props are placed relative to the body, not left where they were.
+		var placements: Array = directives["placements"]
+		var insert_prop := str(seg.get("insert_prop", ""))
+		if camera == "insert" and insert_prop.is_empty() and not placements.is_empty():
+			insert_prop = str(placements[0]["prop"])
+
+		var object_arc: Dictionary = seg.get("object_arc", directives["object_arc"])
+		# Parallel storytelling: the partner mirrors the main action.
+		if bool(seg.get("parallel", false)) and not partner.is_empty():
+			partner = partner.duplicate(true)
+			partner["action"] = action
 
 		scenes.append({
 			"duration": duration,
@@ -168,6 +198,11 @@ func _init() -> void:
 			"caption": str(seg.get("narration", "")),
 			"camera": camera,
 			"auto_camera": auto_camera,
+			"framing": str(seg.get("framing", directives["framing"])),
+			"technique": directives["technique"],
+			"object_arc": object_arc,
+			"prop_placement": placements,
+			"insert_prop": insert_prop,
 			"camera_move": move,
 			"camera_cut_at": cut_at,
 			"camera_after": camera_after,
@@ -180,7 +215,7 @@ func _init() -> void:
 			"lighting": str(seg.get("lighting", "")),
 			"partner": seg.get("partner", {}),
 			"sfx": seg.get("sfx", []),
-			"vfx": seg.get("vfx", []),
+			"vfx": scene_vfx,
 			"voice": str(seg.get("voice", "")),
 			"pacing": {
 				"category": plan["category"],

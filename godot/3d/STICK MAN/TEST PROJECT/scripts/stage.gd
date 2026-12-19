@@ -276,20 +276,24 @@ func _build_prop(name: String) -> void:
 			cord.material_override = Gfx.standard(Color(0.05, 0.05, 0.05), 0.8)
 			add_child(cord)
 		"plant":
+			var plant_root := Node3D.new()
+			plant_root.position = Vector3(-1.9, 0.0, -0.95)
+			add_child(plant_root)
+			_prop_nodes["plant"] = plant_root
 			var pot := MeshInstance3D.new()
 			var pot_mesh := CylinderMesh.new()
 			pot_mesh.top_radius = 0.22
 			pot_mesh.bottom_radius = 0.16
 			pot_mesh.height = 0.36
 			pot.mesh = pot_mesh
-			pot.position = Vector3(-1.9, 0.18, -0.95)
+			pot.position = Vector3(0, 0.18, 0)
 			pot.material_override = Gfx.standard(Color(0.6, 0.32, 0.2), 0.9)
-			add_child(pot)
+			plant_root.add_child(pot)
 			var leaf_mat := Gfx.standard(Color(0.18, 0.38, 0.24), 0.9)
 			for i in 5:
 				var leaf := _sphere(
-					Vector3(-1.9 + sin(i * 1.3) * 0.12, 0.6 + (i % 3) * 0.12, -0.95 + cos(i * 1.7) * 0.1),
-					Vector3(0.07, 0.3, 0.05), leaf_mat
+					Vector3(sin(i * 1.3) * 0.12, 0.6 + (i % 3) * 0.12, cos(i * 1.7) * 0.1),
+					Vector3(0.07, 0.3, 0.05), leaf_mat, plant_root
 				)
 				leaf.rotation.z = (i - 2) * 0.25
 		"crate":
@@ -368,6 +372,10 @@ func _build_prop(name: String) -> void:
 			_box(pc_root, Vector3(0.1, 0.2, 0.08), Vector3(0, -0.29, 0), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
 			_box(pc_root, Vector3(0.5, 0.04, 0.25), Vector3(0, -0.40, 0.15), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
 		"money":
+			var money_root := Node3D.new()
+			money_root.position = Vector3(-1.2, 0.0, -0.5)
+			add_child(money_root)
+			_prop_nodes["money"] = money_root
 			var gold := Gfx.standard(Color(0.9, 0.7, 0.15), 0.4)
 			for i in 4:
 				var coin := MeshInstance3D.new()
@@ -376,10 +384,10 @@ func _build_prop(name: String) -> void:
 				coin_mesh.bottom_radius = 0.09
 				coin_mesh.height = 0.03
 				coin.mesh = coin_mesh
-				coin.position = Vector3(-1.4, 0.02 + i * 0.03, -0.5)
+				coin.position = Vector3(-0.2, 0.02 + i * 0.03, 0)
 				coin.material_override = gold
-				add_child(coin)
-			_box(self, Vector3(0.3, 0.02, 0.16), Vector3(-1.2, 0.02, -0.5), Gfx.standard(Color(0.3, 0.6, 0.35), 0.7))
+				money_root.add_child(coin)
+			_box(money_root, Vector3(0.3, 0.02, 0.16), Vector3(0, 0.02, 0), Gfx.standard(Color(0.3, 0.6, 0.35), 0.7))
 		"car":
 			var car_body := Gfx.standard(Color(0.75, 0.2, 0.18), 0.5)
 			_box(self, Vector3(1.6, 0.35, 0.8), Vector3(1.3, 0.35, 0.8), car_body)

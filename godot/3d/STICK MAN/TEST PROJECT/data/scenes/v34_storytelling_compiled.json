@@ -1,0 +1,275 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "overwhelmed",
+      "auto_camera": false,
+      "camera": "clock",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "push",
+      "caption": "The deadline is not the problem.",
+      "duration": 2.72,
+      "emotion": "fear",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 2.47,
+        "natural_s": 2.0
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "desk",
+        "clock",
+        "tasks"
+      ],
+      "sfx": [],
+      "technique": "metaphor",
+      "vfx": [
+        {
+          "anchor": "head",
+          "at": 0.3,
+          "type": "speed_lines"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "surprise",
+      "auto_camera": false,
+      "camera": "insert",
+      "camera_after": "reaction",
+      "camera_cut_at": 1.6,
+      "camera_move": "static",
+      "caption": "The value quietly drains.",
+      "duration": 3.4,
+      "emotion": "sad",
+      "emotion_keys": [
+        [
+          0.0,
+          "sad"
+        ],
+        [
+          1.6,
+          "surprised"
+        ]
+      ],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "money",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {
+        "money": {
+          "from": 1.0,
+          "to": 0.25
+        }
+      },
+      "pacing": {
+        "category": "reaction",
+        "locked": false,
+        "narration_s": 2.48,
+        "natural_s": 1.2
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [
+        {
+          "offset": [
+            0.55,
+            1.05,
+            0.65
+          ],
+          "prop": "money"
+        }
+      ],
+      "props": [
+        "desk",
+        "money"
+      ],
+      "sfx": [],
+      "technique": "metaphor",
+      "vfx": [
+        {
+          "anchor": "prop:money",
+          "at": 0.2,
+          "type": "arrow"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "think",
+      "auto_camera": false,
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Small effort compounds.",
+      "duration": 3.82,
+      "emotion": "thinking",
+      "emotion_keys": [],
+      "environment": "park",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {
+        "plant": {
+          "from": 0.3,
+          "to": 1.4
+        }
+      },
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 2.37,
+        "natural_s": 2.0
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [
+        {
+          "offset": [
+            0.9,
+            0.0,
+            0.45
+          ],
+          "prop": "plant"
+        }
+      ],
+      "props": [
+        "plant"
+      ],
+      "sfx": [],
+      "technique": "metaphor",
+      "vfx": [
+        {
+          "anchor": "prop:plant",
+          "at": 0.2,
+          "type": "highlight"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "point",
+      "auto_camera": false,
+      "camera": "front",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Two paths, one choice.",
+      "duration": 3.0,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "studio",
+      "framing": "right",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "explain",
+        "locked": false,
+        "narration_s": 2.65,
+        "natural_s": 1.5
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [
+        {
+          "offset": [
+            -0.8,
+            0.1,
+            0.4
+          ],
+          "prop": "money"
+        },
+        {
+          "offset": [
+            0.8,
+            0.1,
+            0.4
+          ],
+          "prop": "ball"
+        }
+      ],
+      "props": [
+        "money",
+        "ball"
+      ],
+      "sfx": [],
+      "technique": "metaphor",
+      "vfx": [
+        {
+          "at": 0.2,
+          "type": "arrow"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "laugh",
+      "auto_camera": false,
+      "camera": "front",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Tell the story with the picture.",
+      "duration": 4.09,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "studio",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.41,
+        "natural_s": 1.8
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [],
+      "sfx": [],
+      "technique": "punchline",
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "notification"
+        }
+      ],
+      "voice": ""
+    }
+  ],
+  "title": "V3.4 Acceptance - Visual Storytelling"
+}

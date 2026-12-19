@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.3 - Asset Production** (V3.2 pushed at `4d59ec9`; V3.3 awaiting approval).
+- Current version: **V3.4 - Visual Storytelling** (V3.3 pushed at `758bdcf`).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,17 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.3)
+## G. RECENT CHANGES (V3.4)
+
+- Storytelling director - chooses literal, metaphor, comparison, reaction or punchline.
+- Four stageable metaphors - time pressure, money drain, growth, two paths.
+- Metaphor staging - props, insert cameras, VFX and object arcs resolved into scenes.
+- Prop placement - metaphor props sit near the body that reads them.
+- Reaction-driven editing - the cut lands on the emotion turn.
+- Object arcs - props shrink or grow through a shot.
+- Parallel storytelling - the partner mirrors the main action.
+
+## PREVIOUS CHANGES (V3.3)
 
 - Six new characters - scientist, executive, kid, artist, mechanic, teacher.
 - Four new environments - cafe, gym, library, rooftop.
@@ -179,6 +189,7 @@ Suspected:
 | v31-showreel | 32.19 s | 720x1280 | 30 | Distinct scripts, safe zones, anchors, micro-expression | PASS with caveats | Seat contact; sip arm |
 | v32-two-char | 9.37 s | 720x1280 | 30 | Partner staging, reaction, head-lead gaze, finger grip | PASS with caveats | Static partner; one-cue reaction |
 | v33-assets | 13.57 s | 720x1280 | 30 | New character, environments, props, gestures, registry | PASS with caveats | Counts below targets; some props unframed |
+| v34-storytelling | 17.03 s | 720x1280 | 30 | Metaphors, placements, insert cameras, object arcs, reaction cuts | PASS with caveats | Two-paths money hidden; insert crowding |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

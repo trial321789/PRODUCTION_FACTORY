@@ -363,6 +363,7 @@ func _process(delta: float) -> void:
 	if _active_index != _index:
 		_active_index = _index
 		stage.setup(scene)
+		_place_props(scene)
 		_apply_lighting(scene)
 		_setup_partner(scene)
 		_prop_home = {}
@@ -473,6 +474,15 @@ func _update_blocking(scene: Dictionary, delta: float) -> void:
 	if walking and moved < delta * 0.05:
 		# Walking in place still cycles at a nominal cadence.
 		stick.travel += delta * 0.9
+
+# Storytelling placement: metaphor props sit near the body that reads them.
+func _place_props(scene: Dictionary) -> void:
+	for placement in scene.get("prop_placement", []):
+		var node: Node3D = stage.get_prop(str(placement.get("prop", "")))
+		if node == null:
+			continue
+		var offset: Array = placement.get("offset", [0, 0, 0])
+		node.position = stick.position + Vector3(float(offset[0]), float(offset[1]), float(offset[2]))
 
 # A second performer for conversations.
 func _setup_partner(scene: Dictionary) -> void:
@@ -626,3 +636,11 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 			node.position = _prop_home[prop]
 			node.rotation = Vector3.ZERO
 			_prop_velocity.erase(prop)
+
+		# Object-based storytelling: a prop can shrink or grow through the shot.
+		var arc: Dictionary = (scene.get("object_arc", {}) as Dictionary).get(prop, {})
+		if not arc.is_empty():
+			var k := clampf(_scene_time / maxf(0.001, float(scene.duration)), 0.0, 1.0)
+			node.scale = Vector3.ONE * lerpf(float(arc.get("from", 1.0)), float(arc.get("to", 1.0)), k)
+		else:
+			node.scale = Vector3.ONE

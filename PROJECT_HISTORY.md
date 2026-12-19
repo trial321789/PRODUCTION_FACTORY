@@ -100,6 +100,12 @@ Started as separate folders in `PRODUCTION HUB`:
 - Machine-readable registry with metadata, licenses and compatibility.
 - Registry validator plus a 98-check in-project asset test.
 
+## V3.4 - Visual Storytelling (2026-12-19)
+
+- Storytelling director: technique selection and stageable metaphors.
+- Metaphor staging with prop placement, insert cameras and object arcs.
+- Reaction-driven editing and parallel partner action.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

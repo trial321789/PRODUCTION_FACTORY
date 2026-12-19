@@ -1,0 +1,11 @@
+{
+  "title": "V3.4 Acceptance - Visual Storytelling",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "overwhelmed", "emotion": "fear", "narration": "The deadline is not the problem.", "environment": "office", "props": ["desk"], "metaphor": "time_pressure" },
+    { "action": "surprise", "emotion": "sad", "narration": "The value quietly drains.", "environment": "office", "props": ["desk"], "metaphor": "money_drain", "emotion_keys": [[0, "sad"], [1.6, "surprised"]] },
+    { "action": "think", "emotion": "thinking", "narration": "Small effort compounds.", "environment": "park", "props": [], "metaphor": "growth" },
+    { "action": "point", "emotion": "happy", "narration": "Two paths, one choice.", "environment": "studio", "props": [], "metaphor": "two_paths" },
+    { "action": "laugh", "emotion": "happy", "narration": "Tell the story with the picture.", "environment": "studio", "props": [], "camera": "front" }
+  ]
+}
