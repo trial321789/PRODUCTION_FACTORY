@@ -45,7 +45,16 @@ OVERALL: PASS with caveats
 - Reaction framing is now correct, but the head still crops at the hat brim in
   the tightest shots.
 
+## Post-review fixes (V2.3.1)
+
+- Gaze is now resolved before the pose, so the eyes use this frame's target.
+- Per-emotion face timing: reactions snap (surprise 24 eye / 14 brow / 0.02 s
+  mouth), heavy emotions settle (sad 7 / 4.5 / 0.16 s).
+- V2.4 story arc validation added to the compiler (`story: arc ok`).
+- Re-rendered and inspected: 7 beats unchanged, no regressions.
+- Audio re-checked: -14.02 LUFS, peak -1.4 dB, no dead air.
+
 ## Decision
 
-Present for approval. Next: per-emotion timing and gaze ordering (V2.3.1),
-then V2.4 adaptive storytelling.
+Present for approval. Next: V2.5 lighting and environment depth, then V3.0
+multi-format production.
