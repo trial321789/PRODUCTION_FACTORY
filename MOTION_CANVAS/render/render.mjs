@@ -44,3 +44,6 @@ const encode = spawnSync('ffmpeg', [
 if (encode.status !== 0) process.exit(1);
 
 console.log(`Wrote ${out} from ${count} frames`);
+
+// Frames are only an intermediate - keep the video, drop the PNGs.
+fs.rmSync(frames, {recursive: true, force: true});
