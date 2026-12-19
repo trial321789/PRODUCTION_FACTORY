@@ -14,6 +14,7 @@ const Motion = preload("res://scripts/motion_intelligence.gd")
 const Composition = preload("res://scripts/composition.gd")
 const VFX = preload("res://scripts/vfx.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
+const Acting = preload("res://scripts/performance.gd")
 
 const DEFAULT_SCENE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
@@ -21,8 +22,8 @@ const BLEND_TIME := 0.3
 const CAMERAS := {
 	"wide": { "pos": Vector3(0, 1.8, 5.6), "look": Vector3(0, 1.3, 0) },
 	"medium": { "pos": Vector3(0, 1.7, 4.4), "look": Vector3(0, 1.4, 0) },
-	"close": { "pos": Vector3(0, 1.65, 3.0), "look": Vector3(0, 1.7, 0) },
-	"reaction": { "pos": Vector3(0.5, 1.7, 2.8), "look": Vector3(0, 1.7, 0) },
+	"close": { "pos": Vector3(0, 1.95, 3.2), "look": Vector3(0, 2.05, 0) },
+	"reaction": { "pos": Vector3(0.5, 2.0, 3.0), "look": Vector3(0, 2.05, 0) },
 	"ots": { "pos": Vector3(1.3, 1.8, 2.4), "look": Vector3(0, 1.5, 0) },
 	"phone": { "pos": Vector3(0.95, 1.2, 0.8), "look": Vector3(1.4, 0.9, -0.5) },
 	"clock": { "pos": Vector3(-0.4, 2.55, -1.2), "look": Vector3(-1.3, 2.7, -2.87) },
@@ -258,12 +259,19 @@ func _apply_camera(scene: Dictionary) -> void:
 	var preset: Dictionary = CAMERAS.get(preset_name, CAMERAS["medium"])
 	var pos: Vector3 = preset.pos
 	var look: Vector3 = preset.look
-	# An insert shot is anchored to the prop, never to a fixed point.
-	if preset_name == "insert":
-		var target_prop: Node3D = stage.get_prop(str(scene.get("insert_prop", "phone")))
+	# Prop shots are anchored to the prop and placed on the far side of it
+	# from the character, so the body can never block the insert.
+	if preset_name in ["insert", "phone"]:
+		var prop_name := str(scene.get("insert_prop", "phone")) if preset_name == "insert" else "phone"
+		var target_prop: Node3D = stage.get_prop(prop_name)
 		if target_prop:
-			pos = target_prop.global_position + Vector3(0.55, 0.65, 0.85)
-			look = target_prop.global_position
+			var anchor := target_prop.global_position
+			var away := stick.position - anchor
+			away.y = 0.0
+			if away.length() < 0.01:
+				away = Vector3.BACK
+			pos = anchor - away.normalized() * 1.1 + Vector3(0, 0.55, 0)
+			look = anchor
 
 	# Framing continuity: keep the character on the same side of the frame
 	# unless the scene explicitly motivates a change.
@@ -340,7 +348,15 @@ func _process(delta: float) -> void:
 	for key in states:
 		stick.state[key] = states[key]
 
-	stick.set_expression(scene.get("emotion", "neutral"))
+	# Gaze is resolved BEFORE the pose so the eyes can use it this frame.
+	_update_gaze(scene)
+
+	# Emotional arc: a scene can act several emotions in order.
+	var emotion := str(scene.get("emotion", "neutral"))
+	var emotion_keys: Array = scene.get("emotion_keys", [])
+	if not emotion_keys.is_empty():
+		emotion = Acting.emotion_at(emotion_keys, _scene_time, emotion)
+	stick.set_expression(emotion)
 	stick.update(time, delta)
 
 	_update_blocking(scene, delta)
@@ -386,14 +402,17 @@ func _update_blocking(scene: Dictionary, delta: float) -> void:
 
 	if has_target:
 		stick.position = stick.position.move_toward(target, _move_velocity * delta)
-		# Face where you are going; sitting always faces the camera.
-		var face := stick.rotation.y
-		if intent in ["sit_down", "stand_up"]:
-			face = 0.0
-		else:
-			var dir := target - stick.position
-			if dir.length() > 0.1:
-				face = atan2(dir.x, dir.z)
+
+	# Acting beats face the viewer; travel beats face where they are going.
+	var face := stick.rotation.y
+	var face_camera := intent in ["sit_down", "stand_up", "react_bad_news", "celebrate", "hold_phone", "sip_seated", "put_down_phone"]
+	if face_camera:
+		face = 0.0
+	elif has_target:
+		var dir := target - stick.position
+		if dir.length() > 0.1:
+			face = atan2(dir.x, dir.z)
+	if face_camera or has_target:
 		stick.rotation.y = lerp_angle(stick.rotation.y, face, clampf(delta * 3.0, 0.0, 1.0))
 
 	# Gait distance = distance actually travelled, so a stance foot stays put.
@@ -402,6 +421,26 @@ func _update_blocking(scene: Dictionary, delta: float) -> void:
 	if walking and moved < delta * 0.05:
 		# Walking in place still cycles at a nominal cadence.
 		stick.travel += delta * 0.9
+
+# Gaze: eyes find the held prop first, then an explicit target.
+func _update_gaze(scene: Dictionary) -> void:
+	var intent := str(scene.get("intent", ""))
+	var held: Array = []
+	if not intent.is_empty() and Motion.has(intent):
+		held = Motion.grips(intent, _scene_time)
+	if not held.is_empty():
+		var node: Node3D = stage.get_prop(str(held[0]))
+		if node:
+			stick.gaze_target = node.global_position
+			return
+
+	var gaze := str(scene.get("gaze", ""))
+	if gaze == "camera":
+		stick.gaze_target = camera.global_position
+	elif not gaze.is_empty() and stage.get_prop(gaze) != null:
+		stick.gaze_target = stage.get_prop(gaze).global_position
+	else:
+		stick.gaze_target = Vector3.ZERO
 
 # VFX cues: [{ "type": "shockwave", "at": 0.4 }] spawn once per scene.
 func _update_vfx(scene: Dictionary) -> void:

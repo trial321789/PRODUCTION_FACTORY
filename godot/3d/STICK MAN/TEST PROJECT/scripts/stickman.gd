@@ -10,6 +10,7 @@ extends Node3D
 const Gfx = preload("res://scripts/gfx.gd")
 const LegIK = preload("res://scripts/leg_ik.gd")
 const Gait = preload("res://scripts/gait.gd")
+const Acting = preload("res://scripts/performance.gd")
 
 # Effective lengths: thigh to knee, shin to the sole of the foot.
 const THIGH_LEN := 0.48
@@ -94,6 +95,10 @@ var _walk_phase := 0.0
 # Distance travelled on the ground - set by the director. The gait phase
 # comes from this, so a planted foot never slides.
 var travel := 0.0
+# World point the eyes should find (held prop, camera, ...). Zero = none.
+var gaze_target := Vector3.ZERO
+var _reaction_blink := -1.0
+var _timing := { "eye": 14.0, "brow": 8.0, "mouth": 0.10 }
 
 # Life layer: everything below keeps the character alive and overlapped.
 var _head_yaw := 0.0
@@ -389,6 +394,10 @@ func set_expression(name: String) -> void:
 		return
 
 	_expression = name
+	# A strong expression earns a blink shortly after it lands.
+	_reaction_blink = Acting.reaction_blink_delay(name)
+	# Fast reactions snap, heavy emotions settle.
+	_timing = Acting.timing_for(name)
 
 	var preset: Dictionary = EXPRESSIONS.get(name, EXPRESSIONS["neutral"])
 
@@ -403,7 +412,7 @@ func set_expression(name: String) -> void:
 			_mouths[key].visible = key == _mouth_current
 	else:
 		# The mouth reacts after the eyes and brows.
-		_mouth_timer = 0.1
+		_mouth_timer = float(_timing.get("mouth", 0.10))
 
 func update(time: float, delta: float) -> void:
 	var walk := clampf(state.walk, 0.0, 1.0)
@@ -418,6 +427,12 @@ func update(time: float, delta: float) -> void:
 	# --- always-alive layer: irregular, seeded, never a plain sine loop ---
 	var breath := sin(time * TAU / 3.4) * (0.8 + 0.2 * _noise(time * 0.13, 5.5))
 	var weight := _noise(time * 0.18, 3.1) * 0.8
+
+	# Reaction blink: the face answers the expression change.
+	if _reaction_blink > 0.0:
+		_reaction_blink -= delta
+		if _reaction_blink <= 0.0:
+			_force_blink = true
 
 	_blink_timer -= delta
 	if _force_blink and _blink_phase < 0.0:
@@ -487,11 +502,15 @@ func update(time: float, delta: float) -> void:
 
 	# --- eyes lead the head ---
 	var eye_target := Vector2(state.eye_x + state.look_x * 0.12, state.eye_y + state.look_y * 0.12)
+	# Gaze at a real world point (a held prop, the camera) beats abstract look values.
+	if gaze_target != Vector3.ZERO:
+		var local := _head.global_basis.inverse() * (gaze_target - eye_point())
+		eye_target = eye_target.lerp(Acting.to_eye(local), 0.75)
 	var drift := maxf(0.0, 1.0 - absf(state.eye_x) - absf(state.eye_y))
 	eye_target += Vector2(_noise(time * 0.5, 9.1), _noise(time * 0.4, 6.2)) * 0.06 * drift
 	_eye_look.x = _damp(_eye_look.x, eye_target.x, 20.0, delta)
 	_eye_look.y = _damp(_eye_look.y, eye_target.y, 20.0, delta)
-	_eye_factor = _damp(_eye_factor, _eye_target, 14.0, delta)
+	_eye_factor = _damp(_eye_factor, _eye_target, float(_timing.get("eye", 14.0)), delta)
 
 	# --- legs ---
 	# When the feet must stay on the ground (walk / sit), solve the legs
@@ -548,9 +567,10 @@ func update(time: float, delta: float) -> void:
 		node.rotation.z = -float(f.side) * curl
 
 	# --- face: asymmetric brows, delayed mouth, blink ---
-	_brow_l = _damp(_brow_l, _brow_target_angle, 7.0, delta)
-	_brow_r = _damp(_brow_r, _brow_target_angle * 1.15, 9.5, delta)
-	_brow_lift = _damp(_brow_lift, _brow_target_lift, 8.0, delta)
+	var brow_rate := float(_timing.get("brow", 8.0))
+	_brow_l = _damp(_brow_l, _brow_target_angle, brow_rate, delta)
+	_brow_r = _damp(_brow_r, _brow_target_angle * 1.15, brow_rate * 1.35, delta)
+	_brow_lift = _damp(_brow_lift, _brow_target_lift, brow_rate, delta)
 
 	for brow in _brows:
 		var node: Node3D = brow.node

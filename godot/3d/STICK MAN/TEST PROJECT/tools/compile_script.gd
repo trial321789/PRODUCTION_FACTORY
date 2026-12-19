@@ -19,6 +19,7 @@ const Motion = preload("res://scripts/motion_intelligence.gd")
 const VFX = preload("res://scripts/vfx.gd")
 const Formats = preload("res://scripts/format_library.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
+const Story = preload("res://scripts/story_structure.gd")
 
 func _init() -> void:
 	var input := "res://data/scripts/phone_trap_script.json"
@@ -108,6 +109,15 @@ func _init() -> void:
 			var cue_type := str(cue) if typeof(cue) != TYPE_DICTIONARY else str(cue.get("type", ""))
 			if not VFX.TYPES.has(cue_type):
 				errors.append("segment %d: unknown vfx '%s'" % [index, cue_type])
+		# Emotion arcs: [[time, "emotion"], ...] - structure only;
+		# an unknown emotion falls back to neutral at runtime.
+		for key in seg.get("emotion_keys", []):
+			if typeof(key) != TYPE_ARRAY or key.size() < 2 or float(key[0]) < 0.0:
+				errors.append("segment %d: bad emotion key %s" % [index, str(key)])
+		var gaze := str(seg.get("gaze", ""))
+		if not gaze.is_empty() and gaze != "camera" and not Stage.PROPS.has(gaze):
+			errors.append("segment %d: unknown gaze target '%s'" % [index, gaze])
+
 		var prop_anchors: Dictionary = seg.get("prop_anchor", {})
 		for prop in prop_anchors:
 			if not str(prop_anchors[prop]) in ["hand", "mouth", "eyes"]:
@@ -152,6 +162,8 @@ func _init() -> void:
 			"props": props,
 			"prop_orientation": seg.get("prop_orientation", {}),
 			"prop_anchor": seg.get("prop_anchor", {}),
+			"emotion_keys": seg.get("emotion_keys", []),
+			"gaze": str(seg.get("gaze", "")),
 			"sfx": seg.get("sfx", []),
 			"vfx": seg.get("vfx", []),
 			"voice": str(seg.get("voice", "")),
@@ -168,6 +180,9 @@ func _init() -> void:
 		warnings.append("total duration is only %.1f s" % total)
 	for problem in Formats.check_scene_count(format, scenes.size()):
 		warnings.append(str(problem))
+	var story: Dictionary = Story.analyze(scenes)
+	for issue in story["issues"]:
+		warnings.append("story: " + str(issue))
 
 	if not errors.is_empty():
 		printerr("VALIDATION FAILED (%d errors)" % errors.size())
@@ -202,6 +217,7 @@ func _init() -> void:
 	print("  beats: ", "  ".join(beat_parts))
 	if not format.is_empty():
 		print("  format: %s (pacing x%.2f)" % [str(format.get("name", "")), format_scale])
+	print("  story: %s (%d scenes, %.2f s)" % ["arc ok" if story["pass"] else "needs work", story["scenes"], story["total"]])
 	for w in warnings:
 		print("  warning: ", w)
 	quit(0)

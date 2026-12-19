@@ -67,6 +67,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - Generic prop interaction: cup / book / computer roots, front-axis aware (up vs forward).
 - Interaction anchors: hand, mouth, eyes.
 
+## V2.3 - Cinematic Acting (2026-12-19)
+
+- Emotion arcs: one scene can act several emotions in order.
+- Gaze targets: eyes find a held prop, a prop or the camera.
+- Reaction blink after strong expressions.
+- Prop inserts are camera-safe and acting beats face the viewer.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

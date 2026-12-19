@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V2.2 - Seated Interaction** (V2.1 pushed; V2.2 awaiting approval).
+- Current version: **V2.3 - Cinematic Acting** (V2.2 pushed; V2.3 awaiting approval).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,15 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V2.2)
+## G. RECENT CHANGES (V2.3)
+
+- Emotion arcs - a scene acts multiple emotions in order.
+- Gaze targets - eyes lock to a held prop, a prop or the camera.
+- Reaction blink - face answers a strong expression change.
+- Camera-safe prop inserts - the body never blocks the prop.
+- Acting beats face the viewer; travel beats face the destination.
+
+## PREVIOUS CHANGES (V2.2)
 
 - Seat constraint - hips land on the seat plane; feet forward; torso settles back.
 - Handheld viewing pose - `view_phone` raises the phone to face height.
@@ -111,6 +119,7 @@ Suspected:
 | v21-test-d | 12.94 s | 720x1280 | 30 | Front/side/three-quarter consistency | PASS | Side void |
 | v21-acceptance | 28.10 s | 720x1280 | 30 | Continuous spatial interaction | PASS with caveats | See QC V21 |
 | v22-acceptance | 24.23 s | 720x1280 | 30 | Seated phone, sip, generic grips | PASS with caveats | Arm does not follow the cup; side void |
+| v23-acceptance | 23.27 s | 720x1280 | 30 | Emotion arcs, gaze, reaction, inserts | PASS with caveats | Gaze one frame late; tight insert |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 
