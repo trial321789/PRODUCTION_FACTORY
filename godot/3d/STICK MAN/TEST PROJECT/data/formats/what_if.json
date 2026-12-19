@@ -1,0 +1,24 @@
+﻿{
+    "min_scenes":  4,
+    "tone":  "Premise, twist, consequence, image.",
+    "id":  "what_if",
+    "camera_style":  "wide",
+    "pacing_scale":  1.05,
+    "name":  "What If Story",
+    "asset_needs":  [
+                        "abstract",
+                        "lab"
+                    ],
+    "vfx_palette":  [
+                        "shockwave",
+                        "highlight",
+                        "sparks"
+                    ],
+    "default_actions":  [
+                            "think",
+                            "surprise",
+                            "point",
+                            "jump"
+                        ],
+    "max_scenes":  14
+}

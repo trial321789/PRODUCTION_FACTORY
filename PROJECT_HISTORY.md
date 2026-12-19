@@ -48,6 +48,18 @@ Started as separate folders in `PRODUCTION HUB`:
 - Deterministic rendering, no generative AI at production time.
 - Runs on i5-12400 / 8 GB RAM / Intel UHD 730.
 
+## Production Factory V2 (2026-12-19)
+
+- **Phase 10** - adaptive story pacing: measured narration, category beats, mid-scene shot changes, manual overrides, no fixed frame count.
+- **Phase 11** - Motion Intelligence intents, planar leg IK, planted feet, weight shift, prop grips.
+- **Phase 12** - prop roots, blocking marks, chair contact.
+- **Phase 13** - audio license register, sidechain-ducked music, timing drift check, loudness/clipping/dead-air validation.
+- **Phase 14** - composition rules, framing continuity, motivated transitions, depth parallax.
+- **Phase 15** - procedural VFX library (7 effects).
+- **Phase 16** - 9 content formats with their own pacing grammar.
+- **Phase 17** - batch queue, project validator, project template, production history and automatic backups.
+- 188 headless checks across 6 suites.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

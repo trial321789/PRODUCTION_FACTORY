@@ -1,0 +1,24 @@
+﻿{
+    "min_scenes":  5,
+    "tone":  "Slow on the insight, fast on the recognition.",
+    "id":  "psychology",
+    "camera_style":  "reaction",
+    "pacing_scale":  1.08,
+    "name":  "Psychology Explainer",
+    "asset_needs":  [
+                        "bedroom",
+                        "office",
+                        "abstract"
+                    ],
+    "vfx_palette":  [
+                        "highlight",
+                        "notification"
+                    ],
+    "default_actions":  [
+                            "notice_right",
+                            "think",
+                            "overwhelmed",
+                            "point"
+                        ],
+    "max_scenes":  16
+}

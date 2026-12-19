@@ -12,6 +12,7 @@ the browser vector engine and the hybrid film pipeline.
 | `REFERENCE_ANALYSIS_TEMPLATE.md` | Study a reference without copying its defects |
 | `ROLES.md` | The five animation roles and what each owns |
 | `PERFORMANCE_SYSTEM/` | Life, mechanics, face, coordination, secondary, design, scorecard |
+| `MOTION_INTELLIGENCE/` | Planning, contacts, foot planting, balance, anticipation, follow-through, overlap, variation, validation |
 | `MOTION_RECIPES/` | Designed sequences per action (idle, reach, turn, walk, surprise, talking, interaction) |
 | `TEST_LAB/` | Benchmarks grouped by what they test |
 

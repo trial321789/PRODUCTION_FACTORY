@@ -1,0 +1,11 @@
+{
+  "title": "Untitled",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "idle", "emotion": "neutral", "narration": "Hook line goes here.", "environment": "studio", "props": [] },
+    { "intent": "notice", "emotion": "surprised", "narration": "Something gets noticed.", "environment": "bedroom", "props": ["phone"], "vfx": [{ "type": "notification", "at": 0.5 }] },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "Then a choice is made.", "environment": "bedroom", "props": ["phone"], "sfx": ["pop"] },
+    { "action": "think", "emotion": "thinking", "narration": "The turn: what it means.", "environment": "abstract", "props": [] },
+    { "action": "point", "emotion": "happy", "narration": "The payoff line.", "environment": "park", "props": ["ball"], "vfx": [{ "type": "highlight", "at": 0.2 }] }
+  ]
+}

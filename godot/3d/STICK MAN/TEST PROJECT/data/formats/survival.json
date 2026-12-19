@@ -1,0 +1,24 @@
+﻿{
+    "min_scenes":  5,
+    "tone":  "Escalate, then one clear move.",
+    "id":  "survival",
+    "camera_style":  "reaction",
+    "pacing_scale":  0.96,
+    "name":  "Survival Scenario",
+    "asset_needs":  [
+                        "street",
+                        "park",
+                        "factory"
+                    ],
+    "vfx_palette":  [
+                        "shockwave",
+                        "dust"
+                    ],
+    "default_actions":  [
+                            "surprise",
+                            "run",
+                            "notice_right",
+                            "overwhelmed"
+                        ],
+    "max_scenes":  16
+}

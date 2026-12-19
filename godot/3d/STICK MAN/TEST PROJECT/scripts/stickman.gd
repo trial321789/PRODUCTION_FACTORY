@@ -8,6 +8,11 @@ extends Node3D
 # =====================================================
 
 const Gfx = preload("res://scripts/gfx.gd")
+const LegIK = preload("res://scripts/leg_ik.gd")
+
+# Effective lengths: thigh to knee, shin to the sole of the foot.
+const THIGH_LEN := 0.48
+const SHIN_LEN := 0.52
 
 var state := {
 	"walk": 0.0,
@@ -458,16 +463,27 @@ func update(time: float, delta: float) -> void:
 	_eye_factor = _damp(_eye_factor, _eye_target, 14.0, delta)
 
 	# --- legs ---
-	_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08 + state.sit * 1.15
-	_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08 + state.sit * 1.15
-	_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12 - state.sit * 1.35
-	_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12 - state.sit * 1.35
+	# When the feet must stay on the ground (walk / sit), solve the legs
+	# instead of swinging them by hand. A slight walk crouch keeps the
+	# stride reachable.
+	if walk > 0.01 or state.sit > 0.01:
+		_hips.position.y -= 0.05 * walk
+		var hip_h := _hips.position.y
+		_plant_leg(_leg_l, _leg_l_shin, _foot_l, hip_h, _walk_phase, walk, state.sit)
+		_plant_leg(_leg_r, _leg_r_shin, _foot_r, hip_h, _walk_phase + PI, walk, state.sit)
+		# Weight shifts over the stance foot.
+		_hips.position.x += sin(_walk_phase) * 0.02 * walk
+	else:
+		_leg_l.rotation.x = sin(_walk_phase) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08 + state.sit * 1.15
+		_leg_r.rotation.x = sin(_walk_phase + PI) * 0.55 * walk + state.jump * 0.35 - state.startle * 0.08 + state.sit * 1.15
+		_leg_l_shin.rotation.x = maxf(0.0, -sin(_walk_phase)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12 - state.sit * 1.35
+		_leg_r_shin.rotation.x = maxf(0.0, -sin(_walk_phase + PI)) * 0.7 * walk + state.jump * 0.45 + _emo_knee + state.startle * 0.12 - state.sit * 1.35
+		# Feet stay closer to level than the shin.
+		_foot_l.rotation.x = -(_leg_l.rotation.x + _leg_l_shin.rotation.x) * 0.6
+		_foot_r.rotation.x = -(_leg_r.rotation.x + _leg_r_shin.rotation.x) * 0.6
+
 	_leg_l.rotation.z = weight * 0.02
 	_leg_r.rotation.z = weight * 0.02
-
-	# Feet stay closer to level than the shin.
-	_foot_l.rotation.x = -(_leg_l.rotation.x + _leg_l_shin.rotation.x) * 0.6
-	_foot_r.rotation.x = -(_leg_r.rotation.x + _leg_r_shin.rotation.x) * 0.6
 
 	# --- arms: damped so they lag and settle ---
 	var swing := sin(_walk_phase) * 0.45 * walk
@@ -558,3 +574,18 @@ func _emotion_targets(name: String) -> Dictionary:
 			return { "chest": 0.02, "knee": 0.03, "hip": 0.0, "arm": -0.02, "head": 0.05 }
 		_:
 			return { "chest": 0.0, "knee": 0.025, "hip": 0.0, "arm": 0.0, "head": 0.0 }
+
+# One planted leg: stride forward, lift during the swing, feet flat.
+func _plant_leg(leg: Node3D, shin: Node3D, foot: Node3D, hip_h: float, phase: float, walk: float, sit: float) -> void:
+	var stride := sin(phase) * 0.16 * walk
+	var lift := maxf(0.0, cos(phase)) * 0.07 * walk
+	var foot_z := stride + sit * 0.16
+	var foot_y := lift * (1.0 - sit)
+	var angles: Vector2 = LegIK.solve(hip_h, foot_y, foot_z, THIGH_LEN, SHIN_LEN)
+	leg.rotation.x = angles.x
+	shin.rotation.x = angles.y
+	foot.rotation.x = -(angles.x + angles.y)
+
+# Where a held prop attaches.
+func grip_point() -> Node3D:
+	return _hand_r

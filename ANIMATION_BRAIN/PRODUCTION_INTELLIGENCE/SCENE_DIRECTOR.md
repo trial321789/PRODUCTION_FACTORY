@@ -33,11 +33,19 @@ JSON script -> director -> action library -> stickman rig -> Godot render -> FFm
 
 | Field | Values |
 |---|---|
-| `duration` | seconds |
+| `duration` | seconds (used only when `duration_lock` is true) |
+| `duration_lock` | true = keep `duration` exactly; default false |
 | `action` | idle, notice_right, reach, surprise, shrug, laugh, point, jump, walk |
 | `emotion` | neutral, happy, sad, angry, surprised, confused, excited, laugh |
 | `caption` | one short line |
 | `camera` | wide, medium, close, low |
+| `beat` | optional override: hook, explain, action, reaction, emotional, payoff |
+| `pacing` | optional hint: fast, slow, hold |
+
+The compiler writes `camera_cut_at`, `camera_after` and a `pacing` block
+(category, narration seconds, natural beat, locked) into the compiled scene.
+Durations come from `scripts/pacing.gd`: the action's natural beat or the
+measured narration, whichever is longer, scaled per category.
 
 ## Rules
 

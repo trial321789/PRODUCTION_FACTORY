@@ -2,8 +2,10 @@ param(
     [string]$ScenesFile = "godot\3d\STICK MAN\TEST PROJECT\data\scenes\phone_trap_compiled.json",
     [string]$Video = "godot\3d\STICK MAN\TEST PROJECT\renders\phone-trap-director-20s.mp4",
     [string]$Out = "godot\3d\STICK MAN\TEST PROJECT\renders\phone-trap-final-20s.mp4",
-    [string]$Voice = "Microsoft Zira Desktop",
-    [switch]$NoMusic
+    [string]$Voice = "Microsoft David Desktop",
+    [string]$Timing = "",
+    [switch]$NoMusic,
+    [switch]$KeepTemp
 )
 
 # =====================================================
@@ -18,12 +20,18 @@ param(
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
+$audioUtils = Join-Path $PSScriptRoot "..\godot\3d\STICK MAN\TEST PROJECT\tools\audio_utils.ps1"
+if (Test-Path $audioUtils) { . $audioUtils }
 $scenesPath = Join-Path $root $ScenesFile
 $videoPath = Join-Path $root $Video
 $outPath = Join-Path $root $Out
 
-$ffmpeg = (Get-ChildItem (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") -Recurse -Filter "ffmpeg.exe" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
-if (-not $ffmpeg) { throw "ffmpeg not found (install Gyan.FFmpeg)" }
+# Prefer PATH (this PC) and fall back to the WinGet package folder (office PC).
+$ffmpeg = (Get-Command ffmpeg -ErrorAction SilentlyContinue).Source
+if (-not $ffmpeg) {
+    $ffmpeg = (Get-ChildItem (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages") -Recurse -Filter "ffmpeg.exe" -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+}
+if (-not $ffmpeg) { throw "ffmpeg not found (install Gyan.FFmpeg or add it to PATH)" }
 
 function Invoke-FFmpeg {
     param([string[]]$FFArgs)
@@ -33,6 +41,7 @@ function Invoke-FFmpeg {
     $ErrorActionPreference = "Stop"
 }
 
+
 Add-Type -AssemblyName System.Web.Extensions
 $serializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer
 $data = $serializer.DeserializeObject((Get-Content $scenesPath -Raw))
@@ -40,6 +49,21 @@ $scenes = @($data["scenes"])
 
 $total = 0.0
 foreach ($s in $scenes) { $total += [double]$s["duration"] }
+
+# Optional measured narration timing (from measure_narration.ps1):
+# warns when the synthesized voice drifts from the timing used to direct.
+$timingMap = @{}
+if (-not [string]::IsNullOrWhiteSpace($Timing)) {
+    $timingPath = Join-Path $root $Timing
+    if (Test-Path $timingPath) {
+        $timingData = $serializer.DeserializeObject((Get-Content $timingPath -Raw))
+        foreach ($entry in @($timingData["segments"])) {
+            $timingMap[[int]$entry["index"]] = [double]$entry["narration_s"]
+        }
+    } else {
+        Write-Warning "Timing file not found: $timingPath"
+    }
+}
 
 $tmp = Join-Path $env:TEMP "stickman-audio"
 if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
@@ -100,9 +124,23 @@ for ($i = 0; $i -lt $scenes.Count; $i++) {
         $wav = Join-Path $root $voiceFile
     } else {
         $wav = Join-Path $tmp ("scene_{0:D2}.wav" -f $i)
+        # Per-scene voice wins; otherwise the global voice.
+        $sceneVoice = [string]$scenes[$i]["voice_name"]
+        if (-not [string]::IsNullOrWhiteSpace($sceneVoice)) {
+            try { $tts.SelectVoice($sceneVoice) } catch { Write-Warning "Voice not found: $sceneVoice" }
+        }
         $tts.SetOutputToWaveFile($wav)
         $text = [string]$scenes[$i]["caption"] -replace '\[[^\]]+\]', ''
         $tts.Speak($text)
+        $tts.SetOutputToNull()
+        # Drift check: the director timed this scene with the measured voice.
+        if ($timingMap.ContainsKey($i) -and (Get-Command Get-WavDuration -ErrorAction SilentlyContinue)) {
+            $actual = Get-WavDuration $wav
+            $expected = [double]$timingMap[$i]
+            if ([math]::Abs($actual - $expected) -gt 0.15) {
+                Write-Warning ("scene {0}: narration {1:N2}s vs directed timing {2:N2}s" -f $i, $actual, $expected)
+            }
+        }
     }
 
     $wavs += $wav
@@ -121,16 +159,18 @@ $tts.SetOutputToNull()
 $tts.Dispose()
 
 # --- 4. Mix graph ---
+# Narration + SFX form the voice bus; the music is ducked under it
+# with a sidechain compressor, then everything is normalized.
 $inputs = @()
 $filters = @()
-$mix = @()
+$voiceMix = @()
 $idx = 0
 
 for ($i = 0; $i -lt $wavs.Count; $i++) {
     $ms = [int][math]::Round($starts[$i] * 1000)
     $inputs += @("-i", $wavs[$i])
     $filters += "[$idx`:a]adelay=$ms|$ms,volume=1.0[a$idx]"
-    $mix += "[a$idx]"
+    $voiceMix += "[a$idx]"
     $idx++
 }
 
@@ -138,18 +178,30 @@ for ($i = 0; $i -lt $sfxFiles.Count; $i++) {
     $ms = [int][math]::Round($sfxStarts[$i] * 1000)
     $inputs += @("-i", $sfxFiles[$i])
     $filters += "[$idx`:a]adelay=$ms|$ms,volume=0.45[x$idx]"
-    $mix += "[x$idx]"
+    $voiceMix += "[x$idx]"
     $idx++
 }
+
+if ($voiceMix.Count -eq 0) {
+    $filters += "anullsrc=r=48000:cl=mono,atrim=0:$total[voice]"
+} elseif ($voiceMix.Count -eq 1) {
+    $filters += ($voiceMix[0] + "anull[voice]")
+} else {
+    $filters += (($voiceMix -join "") + "amix=inputs=$($voiceMix.Count):normalize=0[voice]")
+}
+
 
 if (-not $NoMusic -and (Test-Path $music)) {
     $inputs += @("-i", $music)
-    $filters += "[$idx`:a]volume=0.1,atrim=0:$total[m]"
-    $mix += "[m]"
+    $filters += "[$idx`:a]atrim=0:$total,volume=0.35,afade=t=in:d=1.5[m]"
+    $filters += "[m][voice]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[duck]"
+    # The program has a huge peak-to-loudness ratio; two dynaudnorm passes
+    # even it out before the final loudness target is applied.
+    $filters += "[duck][voice]amix=inputs=2:normalize=0,dynaudnorm=f=300:g=15,dynaudnorm=f=300:g=15,loudnorm=I=-14:TP=-1.5:LRA=11[mixout]"
     $idx++
+} else {
+    $filters += "[voice]dynaudnorm=f=300:g=15,dynaudnorm=f=300:g=15,loudnorm=I=-14:TP=-1.5:LRA=11[mixout]"
 }
-
-$filters += ($mix -join "") + "amix=inputs=$($mix.Count):normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[mixout]"
 
 $mixWav = Join-Path $tmp "mix.wav"
 Invoke-FFmpeg (@("-y") + $inputs + @("-filter_complex", ($filters -join ";"), "-map", "[mixout]", "-ar", "48000", "-ac", "1", $mixWav))
@@ -178,6 +230,11 @@ for ($i = 0; $i -lt $scenes.Count; $i++) {
 $srtPath = [IO.Path]::ChangeExtension($outPath, ".srt")
 Set-Content -Path $srtPath -Value $srt.ToString() -Encoding UTF8
 
-Remove-Item $tmp -Recurse -Force
+if ($KeepTemp) {
+    Write-Host "Temp kept: $tmp"
+} else {
+    Remove-Item $tmp -Recurse -Force
+}
 Write-Host "Final video: $outPath"
 Write-Host "Subtitles:   $srtPath"
+Write-Host "Licenses:    ASSETS_LIBRARY\AUDIO_LICENSES.md (every asset must be registered)"

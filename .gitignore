@@ -39,3 +39,10 @@ renders/
 # python caches
 __pycache__/
 *.pyc
+
+# generated narration timing (voice-dependent)
+godot/**/data/timing/
+
+# production history and automatic backups
+godot/**/history/
+godot/**/backups/

@@ -10,6 +10,9 @@ extends Node3D
 const Stickman = preload("res://scripts/stickman.gd")
 const Stage = preload("res://scripts/stage.gd")
 const Actions = preload("res://scripts/action_library.gd")
+const Motion = preload("res://scripts/motion_intelligence.gd")
+const Composition = preload("res://scripts/composition.gd")
+const VFX = preload("res://scripts/vfx.gd")
 
 const DEFAULT_SCENE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
@@ -42,6 +45,9 @@ var _active_index := -1
 var _dip := 0.0
 var _last_framing := "center"
 var _fade: ColorRect
+var _prop_home := {}
+var _vfx_layer: Node3D
+var _spawned_vfx := {}
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -54,6 +60,9 @@ func _ready() -> void:
 
 	stage = Stage.new()
 	add_child(stage)
+
+	_vfx_layer = Node3D.new()
+	add_child(_vfx_layer)
 
 	stick = Stickman.new()
 	_load_scenes()
@@ -191,6 +200,18 @@ func _ease(u: float, mode: String) -> float:
 			return u * u * (3.0 - 2.0 * u)
 
 func _auto_camera(scene: Dictionary) -> String:
+	var intent := str(scene.get("intent", ""))
+	if intent in ["pick_up_phone", "answer_phone"]:
+		return "phone"
+	if intent in ["sit_down", "stand_up"]:
+		return "medium"
+	if intent in ["walk_to_desk", "walk_to_chair"]:
+		return "wide"
+	if intent == "react_bad_news":
+		return "reaction"
+	if intent == "celebrate":
+		return "close"
+
 	var action := str(scene.get("action", "idle"))
 	var emotion := str(scene.get("emotion", "neutral"))
 	var props: Array = scene.get("props", [])
@@ -220,26 +241,24 @@ func _apply_camera(scene: Dictionary) -> void:
 	if preset_name.is_empty() or preset_name == "auto":
 		preset_name = _auto_camera(scene)
 
+	# Adaptive pacing: a long hold gets a second shot so the frame
+	# changes while the performance settles.
+	var cut_at := float(scene.get("camera_cut_at", -1.0))
+	var after := str(scene.get("camera_after", ""))
+	if cut_at > 0.0 and _scene_time >= cut_at and not after.is_empty():
+		preset_name = after
+
 	var preset: Dictionary = CAMERAS.get(preset_name, CAMERAS["medium"])
 	var pos: Vector3 = preset.pos
 	var look: Vector3 = preset.look
 
 	# Framing continuity: keep the character on the same side of the frame
-	# unless the scene explicitly asks for a change.
-	var framing := str(scene.get("framing", ""))
-	if framing.is_empty():
-		if preset_name in ["wide", "medium", "close", "reaction"]:
-			framing = _last_framing
-	else:
-		_last_framing = framing
-
-	var fx := 0.0
-	if framing == "left":
-		fx = -0.35
-	elif framing == "right":
-		fx = 0.35
-	look.x += fx
-	pos.x += fx * 0.6
+	# unless the scene explicitly motivates a change.
+	var framing := Composition.continuity(_last_framing, str(scene.get("framing", "")))
+	_last_framing = framing
+	var offset := Composition.subject_offset(framing)
+	look += offset
+	pos += offset * 0.6
 
 	var k := clampf(_scene_time / maxf(0.001, float(scene.duration)), 0.0, 1.0)
 	var move := str(scene.get("camera_move", "static"))
@@ -255,6 +274,12 @@ func _apply_camera(scene: Dictionary) -> void:
 		pos.x += sin(time * 2.1) * 0.02 + sin(time * 3.7) * 0.01
 		pos.y += sin(time * 1.7) * 0.015
 
+	# Character shots follow the subject when blocking has moved it;
+	# prop shots (phone, clock, tasks) stay aimed at the prop.
+	if preset_name in ["wide", "medium", "close", "reaction", "ots"]:
+		pos.x += stick.position.x
+		look.x += stick.position.x
+
 	camera.position = pos
 	camera.look_at(look)
 
@@ -268,7 +293,7 @@ func _process(delta: float) -> void:
 
 	while _scene_time > float(scene.duration):
 		_scene_time -= float(scene.duration)
-		_prev_states = Actions.sample(scene.action, float(scene.duration))
+		_prev_states = _sample_scene(scene, float(scene.duration))
 		_index = (_index + 1) % _scenes.size()
 		_blend = BLEND_TIME
 		scene = _scenes[_index]
@@ -276,7 +301,16 @@ func _process(delta: float) -> void:
 	if _active_index != _index:
 		_active_index = _index
 		stage.setup(scene)
-		if str(scene.get("transition", "cut")) == "dip":
+		_prop_home = {}
+		_spawned_vfx = {}
+		for child in _vfx_layer.get_children():
+			child.queue_free()
+		# The beat decides the transition; a scene can still override it.
+		var transition := str(scene.get("transition", ""))
+		if transition.is_empty():
+			var pacing: Dictionary = scene.get("pacing", {})
+			transition = Composition.transition_for(str(pacing.get("category", "action")))
+		if transition == "dip":
 			_dip = 1.0
 
 	_dip = maxf(0.0, _dip - delta / 0.18)
@@ -284,7 +318,7 @@ func _process(delta: float) -> void:
 
 	_blend = maxf(0.0, _blend - delta)
 
-	var states := Actions.sample(scene.action, _scene_time)
+	var states := _sample_scene(scene, _scene_time)
 	if _blend > 0.0 and not _prev_states.is_empty():
 		var k := 1.0 - _blend / BLEND_TIME
 		for key in states:
@@ -296,6 +330,9 @@ func _process(delta: float) -> void:
 	stick.set_expression(scene.get("emotion", "neutral"))
 	stick.update(time, delta)
 
+	_update_blocking(scene, delta)
+	_update_contacts(scene, delta)
+	_update_vfx(scene)
 	stage.animate(_scene_time, time)
 
 	# Caption with a short fade in/out.
@@ -305,3 +342,72 @@ func _process(delta: float) -> void:
 	caption.modulate.a = clampf(minf(local / 0.25, (duration - local) / 0.25), 0.0, 1.0)
 
 	_apply_camera(scene)
+	stage.set_parallax(camera.position.x)
+
+# Motion Intelligence intents replace a single action with a coordinated plan.
+func _sample_scene(scene: Dictionary, t: float) -> Dictionary:
+	var intent := str(scene.get("intent", ""))
+	if not intent.is_empty() and Motion.has(intent):
+		return Motion.sample(intent, t)
+	return Actions.sample(str(scene.get("action", "idle")), t)
+
+# Blocking: walk the body to the mark that the prop interaction needs.
+func _update_blocking(scene: Dictionary, delta: float) -> void:
+	var intent := str(scene.get("intent", ""))
+	if intent.is_empty() or not Motion.has(intent):
+		return
+	var marks := Motion.marks(intent, _scene_time)
+	if marks.is_empty():
+		return
+	var target: Vector3 = stage.get_mark(str(marks[0]))
+	if target == Vector3.ZERO:
+		return
+	var speed := 1.4 if intent.begins_with("walk") else 0.9
+	stick.position = stick.position.move_toward(target, speed * delta)
+
+# VFX cues: [{ "type": "shockwave", "at": 0.4 }] spawn once per scene.
+func _update_vfx(scene: Dictionary) -> void:
+	var cues: Array = scene.get("vfx", [])
+	for i in cues.size():
+		if _spawned_vfx.has(i):
+			continue
+		var cue = cues[i]
+		var type := ""
+		var at := 0.0
+		var color := Color(1.0, 0.85, 0.4)
+		if typeof(cue) == TYPE_DICTIONARY:
+			type = str(cue.get("type", ""))
+			at = float(cue.get("at", 0.0))
+			if cue.has("color"):
+				color = Color.from_string(str(cue["color"]), color)
+		else:
+			type = str(cue)
+		if type.is_empty() or not VFX.TYPES.has(type):
+			continue
+		if _scene_time < at:
+			continue
+		_spawned_vfx[i] = true
+		var fx := VFX.new()
+		fx.setup(type, color)
+		fx.position = Vector3(stick.position.x, 1.0, stick.position.z)
+		_vfx_layer.add_child(fx)
+
+# Contacts: a gripped prop follows the hand, then returns home.
+func _update_contacts(scene: Dictionary, delta: float) -> void:
+	var intent := str(scene.get("intent", ""))
+	var grips: Array = []
+	if not intent.is_empty() and Motion.has(intent):
+		grips = Motion.grips(intent, _scene_time)
+
+	for prop in ["phone"]:
+		var node: Node3D = stage.get_prop(prop)
+		if node == null:
+			continue
+		if not _prop_home.has(prop):
+			_prop_home[prop] = node.position
+		if grips.has(prop):
+			var hand: Node3D = stick.grip_point()
+			node.global_position = hand.global_position + Vector3(0, -0.04, 0.05)
+			node.global_rotation = Vector3.ZERO
+		else:
+			node.position = _prop_home[prop]

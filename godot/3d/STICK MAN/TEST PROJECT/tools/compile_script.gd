@@ -14,10 +14,16 @@ extends SceneTree
 
 const Actions = preload("res://scripts/action_library.gd")
 const Stage = preload("res://scripts/stage.gd")
+const Pacing = preload("res://scripts/pacing.gd")
+const Motion = preload("res://scripts/motion_intelligence.gd")
+const VFX = preload("res://scripts/vfx.gd")
+const Formats = preload("res://scripts/format_library.gd")
 
 func _init() -> void:
 	var input := "res://data/scripts/phone_trap_script.json"
 	var output := "res://data/scenes/phone_trap_compiled.json"
+	var timing_path := ""
+	var format_id := ""
 
 	var args := OS.get_cmdline_user_args()
 	for i in args.size():
@@ -25,6 +31,10 @@ func _init() -> void:
 			input = args[i + 1]
 		elif args[i] == "--output" and i + 1 < args.size():
 			output = args[i + 1]
+		elif args[i] == "--timing" and i + 1 < args.size():
+			timing_path = args[i + 1]
+		elif args[i] == "--format" and i + 1 < args.size():
+			format_id = args[i + 1]
 
 	var file := FileAccess.open(input, FileAccess.READ)
 	if file == null:
@@ -41,7 +51,22 @@ func _init() -> void:
 	var errors: Array = []
 	var warnings: Array = []
 	var scenes: Array = []
+	var plans: Array = []
 	var total := 0.0
+
+	var timing := _load_timing(timing_path)
+
+	# Optional format grammar (data/formats/*.json).
+	var format := {}
+	var format_scale := 1.0
+	if not format_id.is_empty():
+		format = Formats.get_format(format_id)
+		if format.is_empty():
+			errors.append("unknown format '%s'" % format_id)
+		else:
+			for problem in Formats.validate(format):
+				errors.append("format: " + str(problem))
+			format_scale = float(format.get("pacing_scale", 1.0))
 
 	var segments: Array = data.get("segments", [])
 	if segments.is_empty():
@@ -50,45 +75,86 @@ func _init() -> void:
 	for index in segments.size():
 		var seg: Dictionary = segments[index]
 		var action := str(seg.get("action", "idle"))
+		var intent := str(seg.get("intent", ""))
 		var env := str(seg.get("environment", "studio"))
 		var emotion := str(seg.get("emotion", "neutral"))
-		var duration := float(seg.get("duration", 2.5))
 		var props: Array = seg.get("props", [])
+
+		# Adaptive pacing: the narration decides the scene length.
+		# Measured timing (from measure_narration.ps1) wins; otherwise estimate.
+		var narration := str(seg.get("narration", ""))
+		var narration_s := float(timing.get(index, -1.0))
+		if narration_s < 0.0:
+			narration_s = Pacing.estimate_narration_s(narration)
+		# A Motion Intelligence intent replaces the single action and owns its beat length.
+		var natural := -1.0
+		if not intent.is_empty():
+			natural = Motion.duration(intent)
+		var plan: Dictionary = Pacing.compute(seg, index, segments.size(), narration_s, natural, format_scale)
+		plans.append(plan)
+		var duration := float(plan["duration"])
 
 		if not Actions.ACTIONS.has(action):
 			errors.append("segment %d: unknown action '%s'" % [index, action])
+		if not intent.is_empty() and not Motion.has(intent):
+			errors.append("segment %d: unknown intent '%s'" % [index, intent])
 		if not Stage.ENVIRONMENTS.has(env):
 			errors.append("segment %d: unknown environment '%s'" % [index, env])
 		for prop in props:
 			if not Stage.PROPS.has(str(prop)):
 				errors.append("segment %d: unknown prop '%s'" % [index, str(prop)])
-		if duration <= 0.0:
-			errors.append("segment %d: duration must be > 0" % index)
+		for cue in seg.get("vfx", []):
+			var cue_type := str(cue) if typeof(cue) != TYPE_DICTIONARY else str(cue.get("type", ""))
+			if not VFX.TYPES.has(cue_type):
+				errors.append("segment %d: unknown vfx '%s'" % [index, cue_type])
+		if bool(seg.get("duration_lock", false)) and float(seg.get("duration", 0.0)) <= 0.0:
+			errors.append("segment %d: duration_lock needs duration > 0" % index)
+		if narration_s > duration - 0.2:
+			warnings.append("segment %d: narration %.2fs may overflow the scene %.2fs" % [index, narration_s, duration])
 
 		var camera := str(seg.get("camera", ""))
 		if camera.is_empty():
-			camera = _pick_camera(index, action, emotion, props)
+			camera = _pick_camera(index, action, emotion, props, intent)
 
 		var move := str(seg.get("camera_move", ""))
 		if move.is_empty():
 			move = "push" if camera in ["phone", "clock", "tasks"] else "static"
 
+		# A long scene gets a second shot so the frame changes during the hold.
+		var cut_at := float(plan["cut_at"])
+		var camera_after := str(plan["camera_after"])
+		if cut_at > 0.0 and (camera_after.is_empty() or camera_after == camera):
+			# Already tight? Pull back. Otherwise move in.
+			camera_after = "wide" if camera in ["close", "reaction", "phone", "clock", "tasks"] else "close"
+
 		scenes.append({
 			"duration": duration,
 			"action": action,
+			"intent": intent,
 			"emotion": emotion,
 			"caption": str(seg.get("narration", "")),
 			"camera": camera,
 			"camera_move": move,
+			"camera_cut_at": cut_at,
+			"camera_after": camera_after,
 			"environment": env,
 			"props": props,
 			"sfx": seg.get("sfx", []),
-			"voice": str(seg.get("voice", ""))
+			"vfx": seg.get("vfx", []),
+			"voice": str(seg.get("voice", "")),
+			"pacing": {
+				"category": plan["category"],
+				"narration_s": plan["narration_s"],
+				"natural_s": plan["natural_s"],
+				"locked": plan["locked"]
+			}
 		})
 		total += duration
 
 	if total < 5.0:
 		warnings.append("total duration is only %.1f s" % total)
+	for problem in Formats.check_scene_count(format, scenes.size()):
+		warnings.append(str(problem))
 
 	if not errors.is_empty():
 		printerr("VALIDATION FAILED (%d errors)" % errors.size())
@@ -115,12 +181,49 @@ func _init() -> void:
 
 	print("COMPILED: %s" % output)
 	print("  scenes: %d   total: %.2f s" % [scenes.size(), total])
+	var stats: Dictionary = Pacing.summarize(plans)
+	print("  pacing: min %.2f s   max %.2f s   avg %.2f s" % [stats["min"], stats["max"], stats["avg"]])
+	var beat_parts: Array = []
+	for key in stats["categories"]:
+		beat_parts.append("%s:%d" % [key, stats["categories"][key]])
+	print("  beats: ", "  ".join(beat_parts))
+	if not format.is_empty():
+		print("  format: %s (pacing x%.2f)" % [str(format.get("name", "")), format_scale])
 	for w in warnings:
 		print("  warning: ", w)
 	quit(0)
 
+# Timing sidecar written by tools/measure_narration.ps1:
+# { "segments": [ { "index": 0, "narration_s": 2.71 }, ... ] }
+func _load_timing(path: String) -> Dictionary:
+	var timing := {}
+	if path.is_empty():
+		return timing
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		printerr("Cannot open timing file: ", path)
+		return timing
+	var data = JSON.parse_string(file.get_as_text())
+	if typeof(data) != TYPE_DICTIONARY:
+		printerr("Invalid timing JSON: ", path)
+		return timing
+	for entry in data.get("segments", []):
+		if typeof(entry) == TYPE_DICTIONARY:
+			timing[int(entry.get("index", -1))] = float(entry.get("narration_s", 0.0))
+	return timing
+
 # Deterministic shot selection from scene metadata.
-func _pick_camera(index: int, action: String, emotion: String, props: Array) -> String:
+func _pick_camera(index: int, action: String, emotion: String, props: Array, intent := "") -> String:
+	if intent in ["pick_up_phone", "answer_phone"]:
+		return "phone"
+	if intent in ["sit_down", "stand_up"]:
+		return "medium"
+	if intent in ["walk_to_desk", "walk_to_chair"]:
+		return "wide"
+	if intent == "react_bad_news":
+		return "reaction"
+	if intent == "celebrate":
+		return "close"
 	if index == 0:
 		return "wide"
 	if action == "scroll" and props.has("phone"):

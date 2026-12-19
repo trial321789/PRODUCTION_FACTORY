@@ -14,6 +14,26 @@ const ACTIONS := [
 	"sit", "think", "run"
 ]
 
+# The beat length each action was designed around (seconds).
+# The pacing brain uses this to decide the shortest honest scene.
+const NATURAL_LENGTH := {
+	"idle": 3.0,
+	"notice_right": 1.6,
+	"reach": 1.9,
+	"surprise": 1.2,
+	"shrug": 1.5,
+	"laugh": 1.8,
+	"point": 1.5,
+	"jump": 0.7,
+	"walk": 2.4,
+	"scroll": 2.4,
+	"clock_check": 2.5,
+	"overwhelmed": 2.0,
+	"sit": 2.8,
+	"think": 2.0,
+	"run": 2.4
+}
+
 static func defaults() -> Dictionary:
 	return {
 		"walk": 0.0,

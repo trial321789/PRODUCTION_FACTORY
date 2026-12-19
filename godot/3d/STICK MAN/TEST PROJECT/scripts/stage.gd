@@ -7,6 +7,7 @@ extends Node3D
 # =====================================================
 
 const Gfx = preload("res://scripts/gfx.gd")
+const Composition = preload("res://scripts/composition.gd")
 
 const ENVIRONMENTS := {
 	"studio": {
@@ -82,11 +83,25 @@ var _clock_minute: Node3D
 var _clock_speed := 0.5
 var _notify: Array = []
 var _task_boxes: Array = []
+var _prop_nodes := {}
+var _parallax := []
 
 const PROPS := [
 	"lamp", "plant", "crate", "desk", "phone", "clock", "book", "bed",
 	"tasks", "chair", "computer", "money", "car", "wrench", "cup", "ball"
 ]
+
+# Blocking marks: where the body stands to use a prop.
+const MARKS := {
+	"chair_seat": Vector3(-1.3, 0.0, 0.05),
+	"desk_front": Vector3(0.75, 0.0, 0.25)
+}
+
+func get_prop(name: String) -> Node3D:
+	return _prop_nodes.get(name)
+
+func get_mark(name: String) -> Vector3:
+	return MARKS.get(name, Vector3.ZERO)
 
 func setup(scene: Dictionary) -> void:
 	_clock_hour = null
@@ -94,6 +109,8 @@ func setup(scene: Dictionary) -> void:
 	_clock_speed = float(scene.get("clock_speed", 0.5))
 	_notify = []
 	_task_boxes = []
+	_prop_nodes = {}
+	_parallax = []
 
 	for child in get_children():
 		remove_child(child)
@@ -113,6 +130,7 @@ func _build_base(env: Dictionary) -> void:
 	floor_mesh.mesh = plane
 	floor_mesh.material_override = Gfx.standard(env.floor, 1.0)
 	add_child(floor_mesh)
+	_register_parallax(floor_mesh, "floor")
 
 	var wall := MeshInstance3D.new()
 	var wall_box := BoxMesh.new()
@@ -121,6 +139,7 @@ func _build_base(env: Dictionary) -> void:
 	wall.position = Vector3(0, 4.5, -3.0)
 	wall.material_override = Gfx.standard(env.wall, 1.0)
 	add_child(wall)
+	_register_parallax(wall, "wall")
 
 	var stripe := MeshInstance3D.new()
 	var stripe_box := BoxMesh.new()
@@ -129,6 +148,7 @@ func _build_base(env: Dictionary) -> void:
 	stripe.position = Vector3(0, 2.4, -2.88)
 	stripe.material_override = Gfx.standard(env.stripe, 0.9)
 	add_child(stripe)
+	_register_parallax(stripe, "stripe")
 
 	var rug := MeshInstance3D.new()
 	var rug_mesh := CylinderMesh.new()
@@ -140,6 +160,16 @@ func _build_base(env: Dictionary) -> void:
 	rug.scale = Vector3(1, 1, 0.72)
 	rug.material_override = Gfx.standard(env.rug, 1.0)
 	add_child(rug)
+	_register_parallax(rug, "rug")
+
+# Depth: layers slide against the camera, so a camera move reveals space.
+func _register_parallax(node: Node3D, layer: String) -> void:
+	_parallax.append({ "node": node, "base": node.position, "factor": Composition.parallax_factor(layer) })
+
+func set_parallax(camera_x: float) -> void:
+	for entry in _parallax:
+		var node: Node3D = entry.node
+		node.position.x = entry.base.x - camera_x * float(entry.factor)
 
 func _box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material, rot := Vector3.ZERO) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -152,7 +182,7 @@ func _box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material, rot := Vec
 	parent.add_child(mi)
 	return mi
 
-func _sphere(pos: Vector3, scl: Vector3, mat: Material) -> MeshInstance3D:
+func _sphere(pos: Vector3, scl: Vector3, mat: Material, parent: Node3D = null) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	var mesh := SphereMesh.new()
 	mesh.radius = 1.0
@@ -161,7 +191,9 @@ func _sphere(pos: Vector3, scl: Vector3, mat: Material) -> MeshInstance3D:
 	mi.position = pos
 	mi.scale = scl
 	mi.material_override = mat
-	add_child(mi)
+	if parent == null:
+		parent = self
+	parent.add_child(mi)
 	return mi
 
 func _build_prop(name: String) -> void:
@@ -203,10 +235,15 @@ func _build_prop(name: String) -> void:
 				for dz in [-0.25, 0.25]:
 					_box(self, Vector3(0.06, 0.72, 0.06), Vector3(1.55 + dx, 0.36, -0.7 + dz), wood)
 		"phone":
-			_box(self, Vector3(0.2, 0.03, 0.34), Vector3(1.4, 0.78, -0.55), Gfx.standard(Color(0.02, 0.02, 0.03), 0.4))
-			_box(self, Vector3(0.17, 0.01, 0.28), Vector3(1.4, 0.8, -0.55), Gfx.standard(Color(0.05, 0.08, 0.12), 0.3, Color(0.3, 0.7, 1.0), 1.2))
+			# One root so the phone can be gripped and carried.
+			var phone_root := Node3D.new()
+			phone_root.position = Vector3(1.4, 0.78, -0.55)
+			add_child(phone_root)
+			_prop_nodes["phone"] = phone_root
+			_box(phone_root, Vector3(0.2, 0.03, 0.34), Vector3.ZERO, Gfx.standard(Color(0.02, 0.02, 0.03), 0.4))
+			_box(phone_root, Vector3(0.17, 0.01, 0.28), Vector3(0, 0.02, 0), Gfx.standard(Color(0.05, 0.08, 0.12), 0.3, Color(0.3, 0.7, 1.0), 1.2))
 			for i in 3:
-				var n := _sphere(Vector3(1.4 + (i - 1) * 0.12, 1.0 + i * 0.1, -0.45), Vector3(0.05, 0.05, 0.05), Gfx.standard(Color(0.3, 0.8, 1.0), 0.3, Color(0.3, 0.8, 1.0), 2.0))
+				var n := _sphere(Vector3((i - 1) * 0.12, 0.22 + i * 0.1, 0.10), Vector3(0.05, 0.05, 0.05), Gfx.standard(Color(0.3, 0.8, 1.0), 0.3, Color(0.3, 0.8, 1.0), 2.0), phone_root)
 				n.visible = false
 				_notify.append(n)
 		"clock":
