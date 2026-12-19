@@ -19,5 +19,12 @@
                             "surprise",
                             "point"
                         ],
-    "max_scenes":  18
+    "max_scenes":  18,
+    "treatment":  [
+                      "question",
+                      "demo",
+                      "mechanism",
+                      "comparison",
+                      "takeaway"
+                  ]
 }

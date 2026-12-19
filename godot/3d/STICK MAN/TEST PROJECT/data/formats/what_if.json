@@ -20,5 +20,11 @@
                             "point",
                             "jump"
                         ],
-    "max_scenes":  14
+    "max_scenes":  14,
+    "treatment":  [
+                      "premise",
+                      "twist",
+                      "consequence",
+                      "image"
+                  ]
 }

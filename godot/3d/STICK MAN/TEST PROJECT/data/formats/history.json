@@ -20,5 +20,12 @@
                             "point",
                             "sit"
                         ],
-    "max_scenes":  20
+    "max_scenes":  20,
+    "treatment":  [
+                      "place",
+                      "before",
+                      "turn",
+                      "after",
+                      "consequence"
+                  ]
 }

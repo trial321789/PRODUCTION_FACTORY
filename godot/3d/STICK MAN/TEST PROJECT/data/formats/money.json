@@ -21,5 +21,12 @@
                             "laugh",
                             "shrug"
                         ],
-    "max_scenes":  15
+    "max_scenes":  15,
+    "treatment":  [
+                      "number",
+                      "stakes",
+                      "flow",
+                      "decision",
+                      "outcome"
+                  ]
 }

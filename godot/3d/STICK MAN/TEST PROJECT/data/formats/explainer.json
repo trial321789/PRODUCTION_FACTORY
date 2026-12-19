@@ -18,5 +18,13 @@
                             "think",
                             "reach"
                         ],
-    "max_scenes":  16
+    "max_scenes":  16,
+    "treatment":  [
+                      "hook",
+                      "question",
+                      "step",
+                      "step",
+                      "check",
+                      "summary"
+                  ]
 }

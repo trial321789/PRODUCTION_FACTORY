@@ -63,6 +63,9 @@ function Invoke-Plan {
         "--input", $ScriptRes, "--output", $ScenesRes, "--timing", $timingRes
     )
     if (-not [string]::IsNullOrWhiteSpace($Format)) { $compileArgs += @("--format", $Format) }
+    # Originality: compare against every script produced so far.
+    $historyFile = Join-Path $projectDir "history\script_fingerprints.jsonl"
+    if (Test-Path $historyFile) { $compileArgs += @("--history", "res://history/script_fingerprints.jsonl") }
     & $godot @compileArgs
     if ($LASTEXITCODE -ne 0) { throw "compile failed" }
 }
@@ -79,6 +82,16 @@ function Invoke-Backup {
         if (Test-Path $path) { Copy-Item $path $dir }
     }
     Write-Host ("== BACKUP -> " + $dir)
+}
+
+function Add-ScriptHistory {
+    $scriptAbs = Join-Path $projectDir ($ScriptRes -replace '^res://', '')
+    $historyDir = Join-Path $projectDir "history"
+    New-Item -ItemType Directory -Force $historyDir | Out-Null
+    $data = Get-Content -LiteralPath $scriptAbs -Raw | ConvertFrom-Json
+    $texts = @($data.segments | ForEach-Object { [string]$_.narration })
+    $line = ConvertTo-Json -InputObject ([object[]]$texts) -Compress
+    Add-Content -LiteralPath (Join-Path $historyDir "script_fingerprints.jsonl") -Value $line
 }
 
 function Add-History([string]$Status, [double]$Seconds) {
@@ -157,6 +170,7 @@ function Invoke-Audio {
             throw ("final duration {0:N2}s does not match directed {1:N2}s" -f [double]$actual, [double]$expected)
         }
         Add-History "done" ([double]$actual)
+        Add-ScriptHistory
         Write-Host ("== DONE: {0:N2}s -> {1}" -f [double]$actual, $final)
     }
 }

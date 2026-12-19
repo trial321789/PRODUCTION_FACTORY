@@ -20,5 +20,12 @@
                             "point",
                             "reach"
                         ],
-    "max_scenes":  15
+    "max_scenes":  15,
+    "treatment":  [
+                      "question",
+                      "example",
+                      "step",
+                      "check",
+                      "takeaway"
+                  ]
 }

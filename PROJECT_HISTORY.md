@@ -106,6 +106,12 @@ Started as separate folders in `PRODUCTION HUB`:
 - Metaphor staging with prop placement, insert cameras and object arcs.
 - Reaction-driven editing and parallel partner action.
 
+## V3.5 - Content Intelligence (2026-12-19)
+
+- Nine format story treatments with beat grammars.
+- Beat and retention labels plus progression validation.
+- Hook variants, script fingerprints, similarity and duplicate detection.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

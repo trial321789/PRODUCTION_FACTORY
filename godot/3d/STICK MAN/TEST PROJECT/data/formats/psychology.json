@@ -20,5 +20,13 @@
                             "overwhelmed",
                             "point"
                         ],
-    "max_scenes":  16
+    "max_scenes":  16,
+    "treatment":  [
+                      "hook",
+                      "behavior",
+                      "hidden_cause",
+                      "pattern",
+                      "reframe",
+                      "payoff"
+                  ]
 }

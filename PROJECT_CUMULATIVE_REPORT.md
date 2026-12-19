@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.4 - Visual Storytelling** (V3.3 pushed at `758bdcf`).
+- Current version: **V3.5 - Content Intelligence** (V3.4 pushed at `fb6fa8d`).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,16 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.4)
+## G. RECENT CHANGES (V3.5)
+
+- Format treatments - each format has its own beat grammar.
+- Beat and retention labels - every compiled scene gets both.
+- Progression validation - missing payoff, bad opening, repeated beats.
+- Hook variants - five styles per topic.
+- Originality - fingerprints, word-set similarity, duplicate detection.
+- Production history - finished scripts feed the next check.
+
+## PREVIOUS CHANGES (V3.4)
 
 - Storytelling director - chooses literal, metaphor, comparison, reaction or punchline.
 - Four stageable metaphors - time pressure, money drain, growth, two paths.
@@ -190,6 +199,7 @@ Suspected:
 | v32-two-char | 9.37 s | 720x1280 | 30 | Partner staging, reaction, head-lead gaze, finger grip | PASS with caveats | Static partner; one-cue reaction |
 | v33-assets | 13.57 s | 720x1280 | 30 | New character, environments, props, gestures, registry | PASS with caveats | Counts below targets; some props unframed |
 | v34-storytelling | 17.03 s | 720x1280 | 30 | Metaphors, placements, insert cameras, object arcs, reaction cuts | PASS with caveats | Two-paths money hidden; insert crowding |
+| v35-content | 12.13 s | 720x1280 | 30 | Format treatments, beats, retention, hooks, originality | PASS with caveats | Beats are labels; similarity is lexical |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

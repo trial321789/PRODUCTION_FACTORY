@@ -21,6 +21,7 @@ const Formats = preload("res://scripts/format_library.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
 const Story = preload("res://scripts/story_structure.gd")
 const Storytelling = preload("res://scripts/storytelling.gd")
+const Content = preload("res://scripts/content_intelligence.gd")
 const Lighting = preload("res://scripts/lighting_director.gd")
 
 func _init() -> void:
@@ -28,6 +29,7 @@ func _init() -> void:
 	var output := "res://data/scenes/phone_trap_compiled.json"
 	var timing_path := ""
 	var format_id := ""
+	var history_path := ""
 
 	var args := OS.get_cmdline_user_args()
 	for i in args.size():
@@ -39,6 +41,8 @@ func _init() -> void:
 			timing_path = args[i + 1]
 		elif args[i] == "--format" and i + 1 < args.size():
 			format_id = args[i + 1]
+		elif args[i] == "--history" and i + 1 < args.size():
+			history_path = args[i + 1]
 
 	var file := FileAccess.open(input, FileAccess.READ)
 	if file == null:
@@ -233,6 +237,28 @@ func _init() -> void:
 	var format_applied := { "camera": 0, "vfx": 0 }
 	if not format.is_empty():
 		format_applied = Formats.apply_scenes(scenes, format)
+
+	# Content intelligence: story beats, retention roles, originality.
+	var beat_labels: Array = []
+	if not format.is_empty():
+		var treatment: Array = format.get("treatment", [])
+		beat_labels = Content.beat_plan(treatment, scenes.size())
+		var retention := Content.retention_plan(beat_labels)
+		for i in scenes.size():
+			scenes[i]["beat"] = beat_labels[i]
+			scenes[i]["retention"] = retention[i]
+		for issue in Content.validate_progression(beat_labels, treatment):
+			warnings.append("content: " + str(issue))
+
+	var narration_texts: Array = []
+	for scene in scenes:
+		narration_texts.append(str(scene.get("caption", "")))
+	if not history_path.is_empty():
+		var history := _load_history(history_path)
+		if not history.is_empty():
+			var dup: Dictionary = Content.duplicate_check(narration_texts, history)
+			if bool(dup["duplicate"]):
+				warnings.append("content: %.0f%% similar to a previous script (#%d)" % [float(dup["best"]) * 100.0, int(dup["match_index"])])
 	for problem in Formats.check_scene_count(format, scenes.size()):
 		warnings.append(str(problem))
 	var story: Dictionary = Story.analyze(scenes)
@@ -275,9 +301,26 @@ func _init() -> void:
 	print("  story: %s (%d scenes, %.2f s)" % ["arc ok" if story["pass"] else "needs work", story["scenes"], story["total"]])
 	if not format.is_empty():
 		print("  format applied: camera x%d, vfx x%d" % [int(format_applied["camera"]), int(format_applied["vfx"])])
+		print("  content: ", " > ".join(beat_labels))
+		print("  hooks: ", Content.hook_variants(str(data.get("title", "")))[0])
 	for w in warnings:
 		print("  warning: ", w)
 	quit(0)
+
+# One JSON array of narration lines per line - written by produce.ps1.
+func _load_history(path: String) -> Array:
+	var history := []
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return history
+	while not file.eof_reached():
+		var line := file.get_line().strip_edges()
+		if line.is_empty():
+			continue
+		var entry = JSON.parse_string(line)
+		if typeof(entry) == TYPE_ARRAY:
+			history.append(entry)
+	return history
 
 # Timing sidecar written by tools/measure_narration.ps1:
 # { "segments": [ { "index": 0, "narration_s": 2.71 }, ... ] }

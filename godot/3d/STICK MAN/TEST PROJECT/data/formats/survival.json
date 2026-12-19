@@ -20,5 +20,12 @@
                             "notice_right",
                             "overwhelmed"
                         ],
-    "max_scenes":  16
+    "max_scenes":  16,
+    "treatment":  [
+                      "situation",
+                      "escalation",
+                      "consequence",
+                      "move",
+                      "result"
+                  ]
 }

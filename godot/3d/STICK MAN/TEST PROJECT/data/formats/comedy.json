@@ -19,5 +19,10 @@
                             "jump"
                         ],
     "max_scenes":  14,
-    "name":  "Visual Comedy"
+    "name":  "Visual Comedy",
+    "treatment":  [
+                      "setup",
+                      "misdirection",
+                      "payoff"
+                  ]
 }
