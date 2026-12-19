@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.7 - Commercial Production** (V3.6 pushed at `8c56434`; V3.7 final roadmap item).
+- Current version: **V3.8 - Animation Intelligence** (V3.7 pushed at `7b4ccd2`; V3.8 awaiting approval).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,15 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.7)
+## G. RECENT CHANGES (V3.8)
+
+- Arm IK - two bones in 3D with a pole; exact hand target, natural elbow.
+- Seat contact measurement - hip-to-seat and foot height are numbers now.
+- Partner director - timeline acting, emotional mirroring, listening nods.
+- Visual benchmark lab - suites, contacts, loudness, baseline regression.
+- Payoff guarantee - scarce scene counts still reach the payoff beat.
+
+## PREVIOUS CHANGES (V3.7)
 
 - Export profiles - shorts, archive master, fast draft.
 - Per-render QC file - duration, profile, wall time, audio result.
@@ -220,6 +228,7 @@ Suspected:
 | v35-content | 12.13 s | 720x1280 | 30 | Format treatments, beats, retention, hooks, originality | PASS with caveats | Beats are labels; similarity is lexical |
 | v36-audio | 11.37 s | 720x1280 | 30 | Voice roles, music beds, SFX, sentence SRT, auto QC | PASS with caveats | -15.99 LUFS at tolerance edge |
 | v36-audio-draft | 11.37 s | 720x1280 | 30 | Export profile, QC file, history, report | PASS with caveats | Profile size not enforced |
+| v38-acceptance | 17.17 s | 720x1280 | 30 | Arm IK, seat metrics, partner timeline, benchmark lab | PASS with caveats | No grip blend; static partner offset |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

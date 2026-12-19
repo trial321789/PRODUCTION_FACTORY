@@ -126,6 +126,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - Multiple queues in the batch controller.
 - Audio license cross-check in the asset validator.
 
+## V3.8 - Animation Intelligence (2026-12-19)
+
+- Arm IK with pole control; the hand reaches its target and the elbow follows.
+- Measured seat contact and foot height.
+- Partner director with timeline acting, mirroring and listening nods.
+- Visual benchmark lab with baseline regression detection.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

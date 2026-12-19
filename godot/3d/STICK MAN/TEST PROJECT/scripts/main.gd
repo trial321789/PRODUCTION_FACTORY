@@ -15,6 +15,7 @@ const Composition = preload("res://scripts/composition.gd")
 const VFX = preload("res://scripts/vfx.gd")
 const Spatial = preload("res://scripts/spatial_orientation.gd")
 const Acting = preload("res://scripts/performance.gd")
+const PartnerDirector = preload("res://scripts/partner_director.gd")
 const Lighting = preload("res://scripts/lighting_director.gd")
 
 const DEFAULT_SCENE := "res://data/scenes/phone_trap_20s.json"
@@ -63,6 +64,7 @@ var _move_velocity := 0.0
 var _dip_length := 0.18
 var _partner: Stickman
 var _partner_cfg := {}
+var _current_emotion := "neutral"
 var _reaction_pulse := 0.0
 var _prop_velocity := {}
 var _world_env: Environment
@@ -408,6 +410,7 @@ func _process(delta: float) -> void:
 	var emotion_keys: Array = scene.get("emotion_keys", [])
 	if not emotion_keys.is_empty():
 		emotion = Acting.emotion_at(emotion_keys, _scene_time, emotion)
+	_current_emotion = emotion
 	stick.set_expression(emotion)
 	stick.update(time, delta)
 
@@ -507,12 +510,10 @@ func _setup_partner(scene: Dictionary) -> void:
 func _update_partner(delta: float) -> void:
 	if _partner == null:
 		return
-	var action := str(_partner_cfg.get("action", "idle"))
-	var emotion := str(_partner_cfg.get("emotion", "neutral"))
-	var at := float(_partner_cfg.get("at", -1.0))
-	if at >= 0.0 and _scene_time >= at:
-		action = str(_partner_cfg.get("reaction_action", action))
-		emotion = str(_partner_cfg.get("reaction_emotion", emotion))
+	# Timeline acting, optional mirroring, legacy reaction cue.
+	var resolved: Dictionary = PartnerDirector.resolve(_partner_cfg, _scene_time, _current_emotion)
+	var action := str(resolved["action"])
+	var emotion := str(resolved["emotion"])
 
 	var states := Actions.sample(action, _scene_time)
 	for key in states:
@@ -603,6 +604,7 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 
 	# Every prop with a root participates: phone, cup, book, computer...
 	stick.grip_amount = 0.0 if grips.is_empty() else 1.0
+	stick.arm_target = Vector3.ZERO
 
 	for prop in stage.get_prop_names():
 		var node: Node3D = stage.get_prop(prop)
@@ -632,6 +634,8 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 			vel *= exp(-10.0 * delta)
 			node.global_transform = Transform3D(basis, node.global_position + vel * delta)
 			_prop_velocity[prop] = vel
+			# The hand solves toward the prop - the elbow follows the interaction.
+			stick.arm_target = grip_pos
 		else:
 			node.position = _prop_home[prop]
 			node.rotation = Vector3.ZERO

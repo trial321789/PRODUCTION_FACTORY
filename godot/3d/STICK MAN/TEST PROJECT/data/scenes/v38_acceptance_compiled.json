@@ -1,0 +1,253 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "wave_hello",
+      "auto_camera": false,
+      "beat": "hook",
+      "camera": "two_shot",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Meet the new performer.",
+      "duration": 2.21,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.96,
+        "natural_s": 1.5
+      },
+      "partner": {
+        "action": "idle",
+        "emotion": "happy",
+        "offset": [
+          -1.4,
+          0.0,
+          0.4
+        ],
+        "timeline": [
+          [
+            1.0,
+            "nod",
+            "thinking"
+          ],
+          [
+            2.0,
+            "laugh",
+            "happy"
+          ]
+        ]
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "desk",
+        "chair"
+      ],
+      "retention": "open_loop",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    },
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "beat": "behavior",
+      "camera": "side",
+      "camera_after": "reaction",
+      "camera_cut_at": 2.63,
+      "camera_move": "static",
+      "caption": "Sit on the seat, not near it.",
+      "duration": 4.77,
+      "emotion": "thinking",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "sit_down",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 2.89,
+        "natural_s": 3.4
+      },
+      "partner": {
+        "action": "idle",
+        "emotion": "neutral",
+        "mirror": true,
+        "offset": [
+          -1.4,
+          0.0,
+          0.4
+        ]
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "retention": "pattern_interrupt",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    },
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "beat": "hidden_cause",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "The elbow follows the cup.",
+      "duration": 3.13,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "sip_seated",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 2.3,
+        "natural_s": 2.8
+      },
+      "partner": {},
+      "prop_anchor": {
+        "cup": "mouth"
+      },
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "cup",
+        "chair"
+      ],
+      "retention": "pattern_interrupt",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    },
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "beat": "pattern",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "And stand with intent.",
+      "duration": 2.99,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "stand_up",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 2.16,
+        "natural_s": 2.6
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "chair"
+      ],
+      "retention": "escalation",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    },
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "beat": "payoff",
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "That is the whole upgrade.",
+      "duration": 4.04,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "studio",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "celebrate",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.12,
+        "natural_s": 2.4
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [],
+      "retention": "payoff",
+      "sfx": [],
+      "technique": "punchline",
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "confetti"
+        }
+      ],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    }
+  ],
+  "title": "V3.8 Acceptance - Contact and Acting"
+}

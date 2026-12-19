@@ -27,6 +27,7 @@ func _init() -> void:
 	_check("exact plan", Content.beat_plan(treatment, 3) == ["setup", "turn", "payoff"])
 	_check("scaled plan starts at setup", Content.beat_plan(treatment, 6)[0] == "setup")
 	_check("scaled plan ends at payoff", Content.beat_plan(treatment, 6)[5] == "payoff")
+	_check("scarce scenes still reach payoff", Content.beat_plan(treatment, 2)[1] == "payoff")
 	_check("empty treatment", Content.beat_plan([], 4).is_empty())
 
 	# Progression.

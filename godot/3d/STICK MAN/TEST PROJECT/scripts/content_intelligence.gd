@@ -25,7 +25,11 @@ static func beat_plan(treatment: Array, scene_count: int) -> Array:
 	if treatment.is_empty() or scene_count <= 0:
 		return out
 	for i in scene_count:
-		out.append(str(treatment[int(float(i) * treatment.size() / float(scene_count))]))
+		var index := int(float(i) * treatment.size() / float(scene_count))
+		# The last scene always carries the payoff, even when scenes are scarce.
+		if i == scene_count - 1:
+			index = treatment.size() - 1
+		out.append(str(treatment[index]))
 	return out
 
 # Structural problems: no payoff, wrong opening, a beat stuck on repeat.
