@@ -48,7 +48,7 @@ const INTENTS := {
 	},
 	"hold_phone": {
 		"duration": 3.0,
-		"beats": [["scroll", 0.0, 3.0, 1.0]],
+		"beats": [["view_phone", 0.0, 3.0, 1.0]],
 		"grips": [{ "prop": "phone", "start": 0.0, "end": 3.0 }],
 		"marks": [{ "mark": "phone_front", "start": 0.0, "end": 3.0 }]
 	},
@@ -56,6 +56,23 @@ const INTENTS := {
 		"duration": 2.8,
 		"beats": [["walk", 0.0, 2.2, 1.0], ["idle", 2.0, 2.8, 1.0]],
 		"marks": [{ "mark": "home", "start": 0.0, "end": 2.8 }]
+	},
+	"drink": {
+		"duration": 2.6,
+		"beats": [["reach", 0.0, 1.2, 1.0], ["hold", 1.0, 1.9, 0.8], ["idle", 1.9, 2.6, 1.0]],
+		"grips": [{ "prop": "cup", "start": 0.7, "end": 1.9 }],
+		"marks": [{ "mark": "cup_front", "start": 0.0, "end": 2.6 }]
+	},
+	"sip_seated": {
+		# Stays on the chair: the sit channel holds while the arm acts.
+		"duration": 2.8,
+		"beats": [
+			["sit", 0.0, 2.8, 1.0],
+			["reach", 0.0, 1.0, 1.0],
+			["sip", 0.8, 2.2, 1.0],
+			["idle", 2.2, 2.8, 1.0]
+		],
+		"grips": [{ "prop": "cup", "start": 0.7, "end": 2.1 }]
 	},
 	"answer_phone": {
 		"duration": 2.8,

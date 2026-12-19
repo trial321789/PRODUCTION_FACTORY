@@ -93,11 +93,27 @@ const PROPS := [
 
 # Blocking marks: where the body stands to use a prop.
 const MARKS := {
-	"chair_seat": Vector3(-1.3, 0.0, -0.05),
+	"chair_seat": Vector3(-1.3, 0.0, -0.10),
 	"desk_front": Vector3(0.75, 0.0, 0.25),
 	"phone_front": Vector3(0.95, 0.0, -0.10),
+	"cup_front": Vector3(-0.90, 0.0, 0.10),
 	"home": Vector3(0.0, 0.0, 0.80)
 }
+
+# Which local axis is the "front" of a prop: flat props face up,
+# screens face forward.
+const PROP_NORMALS := {
+	"phone": "up",
+	"cup": "up",
+	"book": "up",
+	"computer": "forward"
+}
+
+func get_prop_normal(name: String) -> String:
+	return str(PROP_NORMALS.get(name, "up"))
+
+func get_prop_names() -> Array:
+	return _prop_nodes.keys()
 
 # Plane, not just a point: the body must sit ON the chair.
 func get_seat_height() -> float:
@@ -281,8 +297,12 @@ func _build_prop(name: String) -> void:
 				box.visible = false
 				_task_boxes.append(box)
 		"book":
-			_box(self, Vector3(0.3, 0.04, 0.22), Vector3(1.7, 0.78, -0.6), Gfx.standard(Color(0.5, 0.15, 0.15), 0.8), Vector3(0, 0.2, 0))
-			_box(self, Vector3(0.28, 0.03, 0.2), Vector3(1.7, 0.81, -0.6), Gfx.standard(Color(0.9, 0.88, 0.8), 0.8), Vector3(0, 0.15, 0))
+			var book_root := Node3D.new()
+			book_root.position = Vector3(1.7, 0.78, -0.6)
+			add_child(book_root)
+			_prop_nodes["book"] = book_root
+			_box(book_root, Vector3(0.3, 0.04, 0.22), Vector3.ZERO, Gfx.standard(Color(0.5, 0.15, 0.15), 0.8), Vector3(0, 0.2, 0))
+			_box(book_root, Vector3(0.28, 0.03, 0.2), Vector3(0, 0.03, 0), Gfx.standard(Color(0.9, 0.88, 0.8), 0.8), Vector3(0, 0.15, 0))
 		"bed":
 			_box(self, Vector3(1.7, 0.35, 1.0), Vector3(-1.7, 0.18, -1.35), Gfx.standard(Color(0.35, 0.25, 0.18), 0.9))
 			_box(self, Vector3(1.6, 0.18, 0.9), Vector3(-1.7, 0.44, -1.35), Gfx.standard(Color(0.35, 0.2, 0.3), 0.9))
@@ -295,10 +315,14 @@ func _build_prop(name: String) -> void:
 				for dz in [-0.2, 0.2]:
 					_box(self, Vector3(0.05, 0.45, 0.05), Vector3(-1.3 + dx, 0.225, -0.3 + dz), chair_wood)
 		"computer":
-			_box(self, Vector3(0.6, 0.38, 0.05), Vector3(1.5, 0.95, -0.6), Gfx.standard(Color(0.05, 0.05, 0.06), 0.4))
-			_box(self, Vector3(0.54, 0.32, 0.01), Vector3(1.5, 0.95, -0.57), Gfx.standard(Color(0.06, 0.1, 0.14), 0.2, Color(0.2, 0.6, 1.0), 1.0))
-			_box(self, Vector3(0.1, 0.2, 0.08), Vector3(1.5, 0.66, -0.6), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
-			_box(self, Vector3(0.5, 0.04, 0.25), Vector3(1.5, 0.55, -0.45), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
+			var pc_root := Node3D.new()
+			pc_root.position = Vector3(1.5, 0.95, -0.6)
+			add_child(pc_root)
+			_prop_nodes["computer"] = pc_root
+			_box(pc_root, Vector3(0.6, 0.38, 0.05), Vector3.ZERO, Gfx.standard(Color(0.05, 0.05, 0.06), 0.4))
+			_box(pc_root, Vector3(0.54, 0.32, 0.01), Vector3(0, 0, 0.03), Gfx.standard(Color(0.06, 0.1, 0.14), 0.2, Color(0.2, 0.6, 1.0), 1.0))
+			_box(pc_root, Vector3(0.1, 0.2, 0.08), Vector3(0, -0.29, 0), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
+			_box(pc_root, Vector3(0.5, 0.04, 0.25), Vector3(0, -0.40, 0.15), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
 		"money":
 			var gold := Gfx.standard(Color(0.9, 0.7, 0.15), 0.4)
 			for i in 4:
@@ -333,15 +357,18 @@ func _build_prop(name: String) -> void:
 			_box(self, Vector3(0.06, 0.5, 0.06), Vector3(1.6, 0.35, -0.4), steel, Vector3(0, 0, 0.6))
 			_box(self, Vector3(0.18, 0.1, 0.08), Vector3(1.72, 0.56, -0.4), steel)
 		"cup":
+			var cup_root := Node3D.new()
+			cup_root.position = Vector3(-1.2, 0.09, -0.2)
+			add_child(cup_root)
+			_prop_nodes["cup"] = cup_root
 			var cup := MeshInstance3D.new()
 			var cup_mesh := CylinderMesh.new()
 			cup_mesh.top_radius = 0.09
 			cup_mesh.bottom_radius = 0.07
 			cup_mesh.height = 0.18
 			cup.mesh = cup_mesh
-			cup.position = Vector3(-1.2, 0.09, -0.2)
 			cup.material_override = Gfx.standard(Color(0.9, 0.9, 0.92), 0.5)
-			add_child(cup)
+			cup_root.add_child(cup)
 		"ball":
 			_sphere(Vector3(1.1, 0.16, 0.3), Vector3(0.16, 0.16, 0.16), Gfx.standard(Color(0.85, 0.6, 0.1), 0.6))
 

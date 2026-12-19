@@ -11,7 +11,7 @@ extends RefCounted
 const ACTIONS := [
 	"idle", "notice_right", "reach", "surprise", "shrug", "laugh",
 	"point", "jump", "walk", "scroll", "clock_check", "overwhelmed",
-	"sit", "think", "run"
+	"sit", "think", "run", "view_phone", "sip"
 ]
 
 # The beat length each action was designed around (seconds).
@@ -31,7 +31,9 @@ const NATURAL_LENGTH := {
 	"overwhelmed": 2.0,
 	"sit": 2.8,
 	"think": 2.0,
-	"run": 2.4
+	"run": 2.4,
+	"view_phone": 3.0,
+	"sip": 1.6
 }
 
 static func defaults() -> Dictionary:
@@ -52,7 +54,8 @@ static func defaults() -> Dictionary:
 		"reach": 0.0,
 		"jump": 0.0,
 		"hold": 0.0,
-		"sit": 0.0
+		"sit": 0.0,
+		"view": 0.0
 	}
 
 static func _ease(u: float, mode: String) -> float:
@@ -147,5 +150,18 @@ static func sample(action: String, t: float) -> Dictionary:
 			s.walk = 1.0
 			s.lean = _track(t, [[0.0, 0.0, "out"], [0.3, 0.18], [2.0, 0.18, "smooth"], [2.4, 0.0]])
 			s.bounce = 0.6
+		"sip":
+			# Raises a cup to the mouth and tilts the head slightly back.
+			s.view = _track(t, [[0.0, 0.0, "out"], [0.4, 0.85], [1.2, 0.85, "smooth"], [1.5, 0.0]])
+			s.hold = _track(t, [[0.0, 0.0, "out"], [0.4, 0.5], [1.2, 0.5, "smooth"], [1.5, 0.0]])
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.3, -0.35], [1.2, -0.35, "smooth"], [1.5, 0.0]])
+			s.lean = _track(t, [[0.0, 0.0, "out"], [0.5, -0.05], [1.2, -0.05, "smooth"], [1.5, 0.0]])
+		"view_phone":
+			# Raises the phone to reading height; the eyes drop to the screen.
+			s.view = _track(t, [[0.0, 0.0, "out"], [0.5, 1.0], [2.6, 1.0, "smooth"], [3.0, 0.0]])
+			s.hold = _track(t, [[0.0, 0.0, "out"], [0.5, 0.6], [2.6, 0.6, "smooth"], [3.0, 0.0]])
+			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.4, -0.55], [2.6, -0.55, "smooth"], [3.0, 0.0]])
+			s.look_y = _track(t, [[0.0, 0.0, "out"], [0.4, -0.18], [2.6, -0.18, "smooth"], [3.0, 0.0]])
+			s.twist = _track(t, [[0.0, 0.0, "out"], [0.5, 0.04], [2.6, 0.04, "smooth"], [3.0, 0.0]])
 
 	return s

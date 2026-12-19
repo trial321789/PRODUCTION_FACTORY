@@ -39,6 +39,18 @@ static func align_up(normal: Vector3, hint := Vector3.FORWARD) -> Basis:
 	var z := x.cross(y).normalized()
 	return Basis(x, y, z)
 
+# Basis whose local +Z points along `normal` - for screens and monitors.
+static func align_forward(normal: Vector3, up_hint := Vector3.UP) -> Basis:
+	if normal.length() < 0.001:
+		return Basis.IDENTITY
+	var z := normal.normalized()
+	var x := up_hint.cross(z)
+	if x.length() < 0.001:
+		x = Vector3.RIGHT.cross(z)
+	x = x.normalized()
+	var y := z.cross(x).normalized()
+	return Basis(x, y, z)
+
 # Where the prop's front should point, per mode. Each mode reads only
 # what it needs - that is what makes them independent.
 static func resolve_normal(mode: int, prop_pos: Vector3, character_pos: Vector3, camera_pos: Vector3, anchor_pos: Vector3) -> Vector3:

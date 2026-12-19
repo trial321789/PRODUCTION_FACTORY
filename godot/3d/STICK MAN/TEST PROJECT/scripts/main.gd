@@ -438,8 +438,10 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 		grips = Motion.grips(intent, _scene_time)
 
 	var modes: Dictionary = scene.get("prop_orientation", {})
+	var anchors: Dictionary = scene.get("prop_anchor", {})
 
-	for prop in ["phone"]:
+	# Every prop with a root participates: phone, cup, book, computer...
+	for prop in stage.get_prop_names():
 		var node: Node3D = stage.get_prop(prop)
 		if node == null:
 			continue
@@ -447,11 +449,21 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 			_prop_home[prop] = node.position
 		if grips.has(prop):
 			var hand: Node3D = stick.grip_point()
+			# The interaction anchor decides where the prop is held:
+			# hand by default, mouth for a sip, eyes for a closer look.
+			var anchor := str(anchors.get(prop, "hand"))
 			var grip_pos := hand.global_position + Vector3(0, -0.04, 0.05)
+			if anchor == "mouth":
+				grip_pos = stick.mouth_point() + Vector3(0.0, -0.02, 0.12)
+			elif anchor == "eyes":
+				grip_pos = stick.eye_point() + Vector3(0.0, -0.18, 0.28)
 			# Character-facing by default; the camera never silently owns it.
 			var mode := Spatial.mode_from_string(str(modes.get(prop, "character")))
 			var normal := Spatial.resolve_normal(mode, grip_pos, stick.eye_point(), camera.position, hand.global_position)
-			node.global_transform = Transform3D(Spatial.align_up(normal), grip_pos)
+			var basis := Spatial.align_up(normal)
+			if stage.get_prop_normal(prop) == "forward":
+				basis = Spatial.align_forward(normal)
+			node.global_transform = Transform3D(basis, grip_pos)
 		else:
 			node.position = _prop_home[prop]
 			node.rotation = Vector3.ZERO

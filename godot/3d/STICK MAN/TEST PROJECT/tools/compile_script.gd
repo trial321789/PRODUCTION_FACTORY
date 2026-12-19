@@ -108,8 +108,14 @@ func _init() -> void:
 			var cue_type := str(cue) if typeof(cue) != TYPE_DICTIONARY else str(cue.get("type", ""))
 			if not VFX.TYPES.has(cue_type):
 				errors.append("segment %d: unknown vfx '%s'" % [index, cue_type])
+		var prop_anchors: Dictionary = seg.get("prop_anchor", {})
+		for prop in prop_anchors:
+			if not str(prop_anchors[prop]) in ["hand", "mouth", "eyes"]:
+				errors.append("segment %d: unknown anchor '%s' for '%s'" % [index, str(prop_anchors[prop]), str(prop)])
 		var orientations: Dictionary = seg.get("prop_orientation", {})
 		for prop in orientations:
+			if not Stage.PROPS.has(str(prop)):
+				errors.append("segment %d: orientation for unknown prop '%s'" % [index, str(prop)])
 			if not str(orientations[prop]) in ["character", "camera", "world", "interaction"]:
 				errors.append("segment %d: unknown orientation '%s' for '%s'" % [index, str(orientations[prop]), str(prop)])
 		if bool(seg.get("duration_lock", false)) and float(seg.get("duration", 0.0)) <= 0.0:
@@ -145,6 +151,7 @@ func _init() -> void:
 			"environment": env,
 			"props": props,
 			"prop_orientation": seg.get("prop_orientation", {}),
+			"prop_anchor": seg.get("prop_anchor", {}),
 			"sfx": seg.get("sfx", []),
 			"vfx": seg.get("vfx", []),
 			"voice": str(seg.get("voice", "")),

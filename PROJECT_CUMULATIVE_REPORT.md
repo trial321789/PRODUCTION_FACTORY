@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V2.1 - Spatial Animation Intelligence**.
+- Current version: **V2.2 - Seated Interaction** (V2.1 pushed; V2.2 awaiting approval).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,15 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V2.1)
+## G. RECENT CHANGES (V2.2)
+
+- Seat constraint - hips land on the seat plane; feet forward; torso settles back.
+- Handheld viewing pose - `view_phone` raises the phone to face height.
+- Generic prop interaction - cup/book/computer roots with up or forward front axes.
+- Interaction anchors - hand, mouth (sip), eyes (closer look).
+- `sip_seated` intent - stays seated while the arm acts.
+
+## PREVIOUS CHANGES (V2.1)
 
 - `gait.gd` - distance-driven walk cycle; stance foot cancels body travel exactly.
 - `spatial_orientation.gd` - four independent prop orientations.
@@ -100,11 +108,12 @@ Suspected:
 | v21-test-c | 11.23 s | 720x1280 | 30 | Sitting and standing | PASS with caveats | Seat contact |
 | v21-test-d | 12.94 s | 720x1280 | 30 | Front/side/three-quarter consistency | PASS | Side void |
 | v21-acceptance | 28.10 s | 720x1280 | 30 | Continuous spatial interaction | PASS with caveats | See QC V21 |
+| v22-acceptance | 24.23 s | 720x1280 | 30 | Seated phone, sip, generic grips | PASS with caveats | Arm does not follow the cup; side void |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 
 - **V2.1** - spatial animation intelligence: walking, prop orientation, contacts, camera. (Current, awaiting approval.)
-- **V2.2** - advanced object interactions and body mechanics (seat constraint, handheld viewing pose, more props).
+- **V2.2** - advanced object interactions and body mechanics (seat constraint, handheld viewing pose, more props). (Current, implemented, awaiting approval.)
 - **V2.3** - cinematic acting and emotional performance.
 - **V2.4** - adaptive storytelling and scene pacing.
 - **V2.5** - advanced lighting, environments and visual effects.

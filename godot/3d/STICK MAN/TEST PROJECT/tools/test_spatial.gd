@@ -6,6 +6,7 @@ extends SceneTree
 # =====================================================
 
 const Spatial = preload("res://scripts/spatial_orientation.gd")
+const Stage = preload("res://scripts/stage.gd")
 
 var _pass := 0
 var _fail := 0
@@ -17,6 +18,21 @@ func _init() -> void:
 		_check("Y follows normal " + str(n), b.y.dot(n.normalized()) > 0.999)
 		_check("orthonormal " + str(n), absf(b.x.dot(b.y)) < 0.001 and absf(b.y.dot(b.z)) < 0.001 and absf(b.x.length() - 1.0) < 0.001)
 	_check("degenerate normal is identity", Spatial.align_up(Vector3.ZERO) == Basis.IDENTITY)
+
+	# Forward-aligned basis for screens.
+	for n in [Vector3.FORWARD, Vector3(0.4, 0.1, 0.9), Vector3.RIGHT]:
+		var f := Spatial.align_forward(n)
+		_check("Z follows normal " + str(n), f.z.dot(n.normalized()) > 0.999)
+		_check("forward basis orthonormal " + str(n), absf(f.x.dot(f.z)) < 0.001 and absf(f.x.length() - 1.0) < 0.001)
+
+	# Props own roots and declared front axes.
+	var stage = Stage.new()
+	stage.setup({ "environment": "office", "props": ["phone", "cup", "book", "computer"] })
+	for p in ["phone", "cup", "book", "computer"]:
+		_check("prop root exists: " + p, stage.get_prop(p) != null)
+	_check("flat prop faces up", stage.get_prop_normal("phone") == "up")
+	_check("screen prop faces forward", stage.get_prop_normal("computer") == "forward")
+	stage.free()
 
 	var prop := Vector3.ZERO
 	var character := Vector3(0, 1.7, 0.4)   # eyes in front

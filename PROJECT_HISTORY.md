@@ -60,6 +60,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - **Phase 17** - batch queue, project validator, project template, production history and automatic backups.
 - 188 headless checks across 6 suites.
 
+## V2.2 - Seated Interaction (2026-12-19)
+
+- Seat constraint: hips land on the chair plane, feet forward, torso settles back.
+- Handheld viewing pose: the phone is raised to face height while staying eye-aligned.
+- Generic prop interaction: cup / book / computer roots, front-axis aware (up vs forward).
+- Interaction anchors: hand, mouth, eyes.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.
