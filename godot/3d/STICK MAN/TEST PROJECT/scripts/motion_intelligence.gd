@@ -28,7 +28,34 @@ const INTENTS := {
 			["reach", 0.55, 2.2, 1.0],
 			["scroll", 1.9, 3.2, 0.9]
 		],
-		"grips": [{ "prop": "phone", "start": 1.5, "end": 2.7 }]
+		"grips": [{ "prop": "phone", "start": 1.5, "end": 2.7 }],
+		"marks": [{ "mark": "phone_front", "start": 0.0, "end": 3.2 }]
+	},
+	"put_down_phone": {
+		"duration": 2.6,
+		"beats": [
+			["reach", 0.0, 1.0, 1.0],
+			["scroll", 0.1, 0.8, 0.5],
+			["idle", 0.9, 2.6, 1.0]
+		],
+		"grips": [{ "prop": "phone", "start": 0.0, "end": 0.9 }],
+		"marks": [{ "mark": "phone_front", "start": 0.0, "end": 2.6 }]
+	},
+	"turn_to_phone": {
+		"duration": 1.4,
+		"beats": [["notice_right", 0.0, 1.4, 1.0]],
+		"marks": [{ "mark": "phone_front", "start": 0.0, "end": 1.4 }]
+	},
+	"hold_phone": {
+		"duration": 3.0,
+		"beats": [["scroll", 0.0, 3.0, 1.0]],
+		"grips": [{ "prop": "phone", "start": 0.0, "end": 3.0 }],
+		"marks": [{ "mark": "phone_front", "start": 0.0, "end": 3.0 }]
+	},
+	"walk_home": {
+		"duration": 2.8,
+		"beats": [["walk", 0.0, 2.2, 1.0], ["idle", 2.0, 2.8, 1.0]],
+		"marks": [{ "mark": "home", "start": 0.0, "end": 2.8 }]
 	},
 	"answer_phone": {
 		"duration": 2.8,
@@ -139,6 +166,33 @@ static func marks(name: String, t: float) -> Array:
 		if t >= float(mark["start"]) and t <= float(mark["end"]):
 			out.append(str(mark["mark"]))
 	return out
+
+# Named stage of the interaction, for QC and captions:
+# look -> anticipate/reach -> grip -> release -> recover.
+static func phase(name: String, t: float) -> String:
+	if not INTENTS.has(name):
+		return "none"
+	var data: Dictionary = INTENTS[name]
+	var grips: Array = data.get("grips", [])
+	if grips.is_empty():
+		var d := float(data["duration"])
+		if t < d * 0.25:
+			return "look"
+		if t < d * 0.55:
+			return "anticipate"
+		return "action"
+
+	var g0 := float(grips[0]["start"])
+	var g1 := float(grips[0]["end"])
+	if t < g0 - 0.35:
+		return "look"
+	if t < g0:
+		return "reach"
+	if t <= g1:
+		return "grip"
+	if t < g1 + 0.4:
+		return "release"
+	return "recover"
 
 static func _envelope(t: float, start: float, end: float) -> float:
 	var fade_in := clampf((t - start) / FADE, 0.0, 1.0)

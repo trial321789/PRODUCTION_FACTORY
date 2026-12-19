@@ -13,6 +13,7 @@ const Actions = preload("res://scripts/action_library.gd")
 const Motion = preload("res://scripts/motion_intelligence.gd")
 const Composition = preload("res://scripts/composition.gd")
 const VFX = preload("res://scripts/vfx.gd")
+const Spatial = preload("res://scripts/spatial_orientation.gd")
 
 const DEFAULT_SCENE := "res://data/scenes/phone_trap_20s.json"
 const BLEND_TIME := 0.3
@@ -25,7 +26,12 @@ const CAMERAS := {
 	"ots": { "pos": Vector3(1.3, 1.8, 2.4), "look": Vector3(0, 1.5, 0) },
 	"phone": { "pos": Vector3(0.95, 1.2, 0.8), "look": Vector3(1.4, 0.9, -0.5) },
 	"clock": { "pos": Vector3(-0.4, 2.55, -1.2), "look": Vector3(-1.3, 2.7, -2.87) },
-	"tasks": { "pos": Vector3(0.4, 1.5, 2.6), "look": Vector3(0.9, 0.8, 0.7) }
+	"tasks": { "pos": Vector3(0.4, 1.5, 2.6), "look": Vector3(0.9, 0.8, 0.7) },
+	# Spatial views: the same interaction must survive a camera change.
+	"front": { "pos": Vector3(0, 1.7, 5.0), "look": Vector3(0, 1.25, 0) },
+	"side": { "pos": Vector3(4.8, 1.7, 0.15), "look": Vector3(0, 1.25, 0) },
+	"three_quarter": { "pos": Vector3(3.3, 1.8, 3.4), "look": Vector3(0, 1.3, 0) },
+	"insert": { "pos": Vector3(1.4, 1.5, 1.1), "look": Vector3(1.4, 0.8, -0.55) }
 }
 
 var time := 0.0
@@ -48,6 +54,7 @@ var _fade: ColorRect
 var _prop_home := {}
 var _vfx_layer: Node3D
 var _spawned_vfx := {}
+var _move_velocity := 0.0
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -251,6 +258,12 @@ func _apply_camera(scene: Dictionary) -> void:
 	var preset: Dictionary = CAMERAS.get(preset_name, CAMERAS["medium"])
 	var pos: Vector3 = preset.pos
 	var look: Vector3 = preset.look
+	# An insert shot is anchored to the prop, never to a fixed point.
+	if preset_name == "insert":
+		var target_prop: Node3D = stage.get_prop(str(scene.get("insert_prop", "phone")))
+		if target_prop:
+			pos = target_prop.global_position + Vector3(0.55, 0.65, 0.85)
+			look = target_prop.global_position
 
 	# Framing continuity: keep the character on the same side of the frame
 	# unless the scene explicitly motivates a change.
@@ -275,10 +288,10 @@ func _apply_camera(scene: Dictionary) -> void:
 		pos.y += sin(time * 1.7) * 0.015
 
 	# Character shots follow the subject when blocking has moved it;
-	# prop shots (phone, clock, tasks) stay aimed at the prop.
-	if preset_name in ["wide", "medium", "close", "reaction", "ots"]:
-		pos.x += stick.position.x
-		look.x += stick.position.x
+	# prop shots (phone, clock, tasks, insert) stay aimed at the prop.
+	if preset_name in ["wide", "medium", "close", "reaction", "ots", "front", "side", "three_quarter"]:
+		pos += stick.position
+		look += stick.position
 
 	camera.position = pos
 	camera.look_at(look)
@@ -352,18 +365,43 @@ func _sample_scene(scene: Dictionary, t: float) -> Dictionary:
 	return Actions.sample(str(scene.get("action", "idle")), t)
 
 # Blocking: walk the body to the mark that the prop interaction needs.
+# The body accelerates, brakes and turns; the gait follows the real distance.
 func _update_blocking(scene: Dictionary, delta: float) -> void:
 	var intent := str(scene.get("intent", ""))
-	if intent.is_empty() or not Motion.has(intent):
-		return
-	var marks := Motion.marks(intent, _scene_time)
-	if marks.is_empty():
-		return
-	var target: Vector3 = stage.get_mark(str(marks[0]))
-	if target == Vector3.ZERO:
-		return
-	var speed := 1.4 if intent.begins_with("walk") else 0.9
-	stick.position = stick.position.move_toward(target, speed * delta)
+	var walking := str(scene.get("action", "")) == "walk" or intent.begins_with("walk") or intent in ["sit_down", "stand_up"]
+	var before := stick.position
+	var target := Vector3.ZERO
+	var has_target := false
+
+	if not intent.is_empty() and Motion.has(intent):
+		var marks := Motion.marks(intent, _scene_time)
+		if not marks.is_empty():
+			target = stage.get_mark(str(marks[0]))
+			has_target = target != Vector3.ZERO
+
+	var desired := 0.0
+	if has_target and stick.position.distance_to(target) > 0.02:
+		desired = 1.1
+	_move_velocity = move_toward(_move_velocity, desired, 2.2 * delta)
+
+	if has_target:
+		stick.position = stick.position.move_toward(target, _move_velocity * delta)
+		# Face where you are going; sitting always faces the camera.
+		var face := stick.rotation.y
+		if intent in ["sit_down", "stand_up"]:
+			face = 0.0
+		else:
+			var dir := target - stick.position
+			if dir.length() > 0.1:
+				face = atan2(dir.x, dir.z)
+		stick.rotation.y = lerp_angle(stick.rotation.y, face, clampf(delta * 3.0, 0.0, 1.0))
+
+	# Gait distance = distance actually travelled, so a stance foot stays put.
+	var moved := before.distance_to(stick.position)
+	stick.travel += moved
+	if walking and moved < delta * 0.05:
+		# Walking in place still cycles at a nominal cadence.
+		stick.travel += delta * 0.9
 
 # VFX cues: [{ "type": "shockwave", "at": 0.4 }] spawn once per scene.
 func _update_vfx(scene: Dictionary) -> void:
@@ -399,6 +437,8 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 	if not intent.is_empty() and Motion.has(intent):
 		grips = Motion.grips(intent, _scene_time)
 
+	var modes: Dictionary = scene.get("prop_orientation", {})
+
 	for prop in ["phone"]:
 		var node: Node3D = stage.get_prop(prop)
 		if node == null:
@@ -407,7 +447,11 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 			_prop_home[prop] = node.position
 		if grips.has(prop):
 			var hand: Node3D = stick.grip_point()
-			node.global_position = hand.global_position + Vector3(0, -0.04, 0.05)
-			node.global_rotation = Vector3.ZERO
+			var grip_pos := hand.global_position + Vector3(0, -0.04, 0.05)
+			# Character-facing by default; the camera never silently owns it.
+			var mode := Spatial.mode_from_string(str(modes.get(prop, "character")))
+			var normal := Spatial.resolve_normal(mode, grip_pos, stick.eye_point(), camera.position, hand.global_position)
+			node.global_transform = Transform3D(Spatial.align_up(normal), grip_pos)
 		else:
 			node.position = _prop_home[prop]
+			node.rotation = Vector3.ZERO

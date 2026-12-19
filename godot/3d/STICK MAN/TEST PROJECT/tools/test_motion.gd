@@ -37,6 +37,17 @@ func _init() -> void:
 	_check("sit mark active", Motion.marks("sit_down", 1.5).has("chair_seat"))
 	_check("sit mark released", Motion.marks("sit_down", 3.5).is_empty())
 
+	# Interaction phases run in order.
+	var order := ["look", "reach", "grip", "release", "recover"]
+	var last := -1
+	for t in [0.2, 1.3, 1.8, 3.0, 3.15]:
+		var ph := Motion.phase("pick_up_phone", t)
+		var at := order.find(ph)
+		_check("phase %s @ %.1f is ordered" % [ph, t], at >= last)
+		last = at
+	_check("put-down intent exists", Motion.has("put_down_phone"))
+	_check("turn intent exists", Motion.has("turn_to_phone"))
+
 	# Determinism.
 	_check("deterministic", Motion.sample("celebrate", 1.1) == Motion.sample("celebrate", 1.1))
 

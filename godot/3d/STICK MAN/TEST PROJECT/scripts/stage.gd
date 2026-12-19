@@ -93,9 +93,15 @@ const PROPS := [
 
 # Blocking marks: where the body stands to use a prop.
 const MARKS := {
-	"chair_seat": Vector3(-1.3, 0.0, 0.05),
-	"desk_front": Vector3(0.75, 0.0, 0.25)
+	"chair_seat": Vector3(-1.3, 0.0, -0.05),
+	"desk_front": Vector3(0.75, 0.0, 0.25),
+	"phone_front": Vector3(0.95, 0.0, -0.10),
+	"home": Vector3(0.0, 0.0, 0.80)
 }
+
+# Plane, not just a point: the body must sit ON the chair.
+func get_seat_height() -> float:
+	return 0.48
 
 func get_prop(name: String) -> Node3D:
 	return _prop_nodes.get(name)

@@ -16,9 +16,11 @@ $failed = 0
 $tests = Get-ChildItem (Join-Path $ProjectDir "tools") -Filter "test_*.gd" | Sort-Object Name
 
 foreach ($test in $tests) {
-    $out = & $godot --headless --path $ProjectDir -s ("res://tools/" + $test.Name) 2>&1 | Out-String
+    # cmd /c keeps Godot's stderr from becoming a PowerShell error record.
+    $out = cmd /c "`"$godot`" --headless --path `"$ProjectDir`" -s res://tools/$($test.Name) 2>&1" | Out-String
+    $code = $LASTEXITCODE
     $summary = ($out -split "`n" | Where-Object { $_ -match "TESTS:" } | Select-Object -First 1)
-    if ($LASTEXITCODE -ne 0 -or -not $summary) {
+    if ($code -ne 0 -or -not $summary) {
         $failed++
         Write-Host ("FAIL  " + $test.Name)
         ($out -split "`n" | Where-Object { $_ -match "FAIL|ERROR" } | Select-Object -First 5) | ForEach-Object { Write-Host ("      " + $_.Trim()) }

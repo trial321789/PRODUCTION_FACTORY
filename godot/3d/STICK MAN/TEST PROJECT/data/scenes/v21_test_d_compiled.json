@@ -1,0 +1,121 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Setup.",
+      "duration": 2.7,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_desk",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.39,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "front",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Front.",
+      "duration": 3.2,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.33,
+        "natural_s": 3.2
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "side",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Side.",
+      "duration": 3.2,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.28,
+        "natural_s": 3.2
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Three quarter.",
+      "duration": 3.84,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.59,
+        "natural_s": 3.2
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.1 TEST D - Camera Orientation"
+}

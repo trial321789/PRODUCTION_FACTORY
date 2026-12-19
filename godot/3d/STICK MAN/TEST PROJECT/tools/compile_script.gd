@@ -18,6 +18,7 @@ const Pacing = preload("res://scripts/pacing.gd")
 const Motion = preload("res://scripts/motion_intelligence.gd")
 const VFX = preload("res://scripts/vfx.gd")
 const Formats = preload("res://scripts/format_library.gd")
+const Spatial = preload("res://scripts/spatial_orientation.gd")
 
 func _init() -> void:
 	var input := "res://data/scripts/phone_trap_script.json"
@@ -107,6 +108,10 @@ func _init() -> void:
 			var cue_type := str(cue) if typeof(cue) != TYPE_DICTIONARY else str(cue.get("type", ""))
 			if not VFX.TYPES.has(cue_type):
 				errors.append("segment %d: unknown vfx '%s'" % [index, cue_type])
+		var orientations: Dictionary = seg.get("prop_orientation", {})
+		for prop in orientations:
+			if not str(orientations[prop]) in ["character", "camera", "world", "interaction"]:
+				errors.append("segment %d: unknown orientation '%s' for '%s'" % [index, str(orientations[prop]), str(prop)])
 		if bool(seg.get("duration_lock", false)) and float(seg.get("duration", 0.0)) <= 0.0:
 			errors.append("segment %d: duration_lock needs duration > 0" % index)
 		if narration_s > duration - 0.2:
@@ -139,6 +144,7 @@ func _init() -> void:
 			"camera_after": camera_after,
 			"environment": env,
 			"props": props,
+			"prop_orientation": seg.get("prop_orientation", {}),
 			"sfx": seg.get("sfx", []),
 			"vfx": seg.get("vfx", []),
 			"voice": str(seg.get("voice", "")),

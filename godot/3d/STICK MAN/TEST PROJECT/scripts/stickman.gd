@@ -9,6 +9,7 @@ extends Node3D
 
 const Gfx = preload("res://scripts/gfx.gd")
 const LegIK = preload("res://scripts/leg_ik.gd")
+const Gait = preload("res://scripts/gait.gd")
 
 # Effective lengths: thigh to knee, shin to the sole of the foot.
 const THIGH_LEN := 0.48
@@ -83,6 +84,9 @@ var _expression := ""
 var _eye_factor := 1.0
 var _eye_target := 1.0
 var _walk_phase := 0.0
+# Distance travelled on the ground - set by the director. The gait phase
+# comes from this, so a planted foot never slides.
+var travel := 0.0
 
 # Life layer: everything below keeps the character alive and overlapped.
 var _head_yaw := 0.0
@@ -383,9 +387,12 @@ func set_expression(name: String) -> void:
 func update(time: float, delta: float) -> void:
 	var walk := clampf(state.walk, 0.0, 1.0)
 
-	_walk_phase += delta * 8.0 * walk
+	# Distance-driven cycle: no root motion, no gait change.
+	var gait_u := Gait.phase(travel)
+	_walk_phase = gait_u * TAU
+	var gait := Gait.pelvis(gait_u)
 
-	var bob := absf(sin(_walk_phase)) * 0.05 * walk
+	var bob: float = float(gait.bob) * walk
 
 	# --- always-alive layer: irregular, seeded, never a plain sine loop ---
 	var breath := sin(time * TAU / 3.4) * (0.8 + 0.2 * _noise(time * 0.13, 5.5))
@@ -418,15 +425,16 @@ func update(time: float, delta: float) -> void:
 	_emo_head = _damp(_emo_head, emo.head, 4.0, delta)
 
 	# --- root / weight (legs stay planted) ---
-	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02 + _emo_hip - state.sit * 0.45
+	_hips.position.y = 1.02 + bob + state.bounce * absf(sin(time * 5.0)) * 0.05 + breath * 0.007 - state.startle * 0.05 + state.jump * 0.24 + state.reach * 0.02 + _emo_hip - state.sit * 0.50
 	_hips.position.x = weight * 0.012
 	_hips.position.z = -state.sit * 0.2
-	_hips.rotation.z = sin(_walk_phase) * 0.04 * walk + weight * 0.015
+	_hips.rotation.z = gait.roll * walk + weight * 0.015
 	_hips.rotation.x = 0.0
-	_hips.rotation.y = weight * 0.01
+	_hips.rotation.y = gait.yaw * walk + weight * 0.01
 
 	# --- chest leads the body, head leads the chest ---
-	_chest.rotation.y = _damp(_chest.rotation.y, state.twist + state.look_x * 0.08, 5.0, delta)
+	# The chest counter-rotates against the pelvis - shoulders stay quiet.
+	_chest.rotation.y = _damp(_chest.rotation.y, state.twist + state.look_x * 0.08 - gait.yaw * 0.7 * walk, 5.0, delta)
 	_chest.rotation.x = _damp(_chest.rotation.x, state.lean - state.startle * 0.14 - state.laugh * 0.06 + _emo_chest, 7.0, delta)
 	_chest.rotation.z = _damp(_chest.rotation.z, weight * 0.015, 6.0, delta)
 	_chest.position.y = breath * 0.004
@@ -467,10 +475,13 @@ func update(time: float, delta: float) -> void:
 	# instead of swinging them by hand. A slight walk crouch keeps the
 	# stride reachable.
 	if walk > 0.01 or state.sit > 0.01:
-		_hips.position.y -= 0.05 * walk
+		# Drop the hips just enough that the stride stays inside the leg's reach.
+		var stride_max := Gait.STEP_LENGTH * Gait.STANCE_RATIO
+		var max_h := sqrt(maxf(0.01, (THIGH_LEN + SHIN_LEN) * (THIGH_LEN + SHIN_LEN) - stride_max * stride_max)) - 0.01
+		_hips.position.y = minf(_hips.position.y, max_h)
 		var hip_h := _hips.position.y
-		_plant_leg(_leg_l, _leg_l_shin, _foot_l, hip_h, _walk_phase, walk, state.sit)
-		_plant_leg(_leg_r, _leg_r_shin, _foot_r, hip_h, _walk_phase + PI, walk, state.sit)
+		_plant_leg(_leg_l, _leg_l_shin, _foot_l, hip_h, gait_u, -1, walk, state.sit)
+		_plant_leg(_leg_r, _leg_r_shin, _foot_r, hip_h, gait_u, 1, walk, state.sit)
 		# Weight shifts over the stance foot.
 		_hips.position.x += sin(_walk_phase) * 0.02 * walk
 	else:
@@ -485,14 +496,15 @@ func update(time: float, delta: float) -> void:
 	_leg_l.rotation.z = weight * 0.02
 	_leg_r.rotation.z = weight * 0.02
 
-	# --- arms: damped so they lag and settle ---
-	var swing := sin(_walk_phase) * 0.45 * walk
+	# --- arms: opposite the same-side leg, damped so they lag and settle ---
+	var swing_l := Gait.arm_swing(gait_u, -1) * walk
+	var swing_r := Gait.arm_swing(gait_u, 1) * walk
 
-	_arm_l.rotation.x = _damp(_arm_l.rotation.x, swing - state.laugh * 0.5 - state.startle * 0.15 - state.hold * 0.3, 12.0, delta)
+	_arm_l.rotation.x = _damp(_arm_l.rotation.x, swing_l - state.laugh * 0.5 - state.startle * 0.15 - state.hold * 0.3, 12.0, delta)
 	_arm_l.rotation.z = _damp(_arm_l.rotation.z, -0.12 - state.shrug * 0.5 - state.startle * 1.15 - _emo_arm - state.hold * 0.05 + _noise(time * 0.35, 11.0) * 0.03, 10.0, delta)
 	_arm_l_fore.rotation.z = _damp(_arm_l_fore.rotation.z, -state.shrug * 1.3 + state.laugh * 1.1 + state.startle * 1.4 - state.hold * 1.1, 9.0, delta)
 
-	_arm_r.rotation.x = _damp(_arm_r.rotation.x, -swing - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1 - state.hold * 0.35, 12.0, delta)
+	_arm_r.rotation.x = _damp(_arm_r.rotation.x, swing_r - state.point * 1.35 - state.wave * 0.3 - state.laugh * 0.5 - state.startle * 0.15 - state.reach * 0.1 - state.hold * 0.35, 12.0, delta)
 	_arm_r.rotation.z = _damp(_arm_r.rotation.z, 0.12 + state.wave * 2.3 + state.shrug * 0.5 + state.startle * 1.15 + state.reach * 2.9 - state.hold * 0.1 + _emo_arm + _noise(time * 0.4, 12.0) * 0.03, 10.0, delta)
 	_arm_r_fore.rotation.z = _damp(_arm_r_fore.rotation.z, state.wave * (0.3 + sin(time * 11.0) * 0.45) + state.shrug * 1.3 - state.laugh * 1.1 - state.startle * 1.4 - state.reach * 0.2 + state.hold * (1.45 + sin(time * 7.0) * 0.07), 9.0, delta)
 
@@ -575,17 +587,20 @@ func _emotion_targets(name: String) -> Dictionary:
 		_:
 			return { "chest": 0.0, "knee": 0.025, "hip": 0.0, "arm": 0.0, "head": 0.0 }
 
-# One planted leg: stride forward, lift during the swing, feet flat.
-func _plant_leg(leg: Node3D, shin: Node3D, foot: Node3D, hip_h: float, phase: float, walk: float, sit: float) -> void:
-	var stride := sin(phase) * 0.16 * walk
-	var lift := maxf(0.0, cos(phase)) * 0.07 * walk
-	var foot_z := stride + sit * 0.16
-	var foot_y := lift * (1.0 - sit)
+# One planted leg: the gait owns stride, lift and heel-toe.
+func _plant_leg(leg: Node3D, shin: Node3D, foot: Node3D, hip_h: float, u: float, side: int, walk: float, sit: float) -> void:
+	var target := Gait.foot_target(u, side)
+	var foot_z := float(target.z) * walk + sit * 0.16
+	var foot_y := float(target.y) * walk * (1.0 - sit)
 	var angles: Vector2 = LegIK.solve(hip_h, foot_y, foot_z, THIGH_LEN, SHIN_LEN)
 	leg.rotation.x = angles.x
 	shin.rotation.x = angles.y
-	foot.rotation.x = -(angles.x + angles.y)
+	foot.rotation.x = -(angles.x + angles.y) + float(target.roll) * walk
 
 # Where a held prop attaches.
 func grip_point() -> Node3D:
 	return _hand_r
+
+# Where the eyes are, in world space - the target a held screen should face.
+func eye_point() -> Vector3:
+	return _head.global_position + _head.global_basis * Vector3(0.0, 0.5, 0.395)

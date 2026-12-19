@@ -1,0 +1,146 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Walking to the desk.",
+      "duration": 2.7,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_desk",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.99,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Turning to the phone.",
+      "duration": 2.47,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "turn_to_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.87,
+        "natural_s": 1.4
+      },
+      "prop_orientation": {},
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "phone",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "push",
+      "caption": "Picking it up.",
+      "duration": 3.2,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.69,
+        "natural_s": 3.2
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Reading the screen.",
+      "duration": 3.0,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "hold_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.78,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Putting it down.",
+      "duration": 3.36,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "put_down_phone",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.8,
+        "natural_s": 2.6
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.1 TEST B - Phone Interaction"
+}
