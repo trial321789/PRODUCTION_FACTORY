@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.5 - Content Intelligence** (V3.4 pushed at `fb6fa8d`).
+- Current version: **V3.6 - Professional Audio** (V3.5 pushed at `a64ba25`).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,16 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.5)
+## G. RECENT CHANGES (V3.6)
+
+- Voice casting - roles map to voices with fallbacks.
+- Music beds - three original moods, selected per scene.
+- SFX library - six curated sounds.
+- Audio metadata - moods and licenses in one JSON.
+- Sentence-synced SRT - one cue per sentence, timed by length.
+- Automatic audio QC - every production is loudness/clipping/dead-air checked.
+
+## PREVIOUS CHANGES (V3.5)
 
 - Format treatments - each format has its own beat grammar.
 - Beat and retention labels - every compiled scene gets both.
@@ -200,6 +209,7 @@ Suspected:
 | v33-assets | 13.57 s | 720x1280 | 30 | New character, environments, props, gestures, registry | PASS with caveats | Counts below targets; some props unframed |
 | v34-storytelling | 17.03 s | 720x1280 | 30 | Metaphors, placements, insert cameras, object arcs, reaction cuts | PASS with caveats | Two-paths money hidden; insert crowding |
 | v35-content | 12.13 s | 720x1280 | 30 | Format treatments, beats, retention, hooks, originality | PASS with caveats | Beats are labels; similarity is lexical |
+| v36-audio | 11.37 s | 720x1280 | 30 | Voice roles, music beds, SFX, sentence SRT, auto QC | PASS with caveats | -15.99 LUFS at tolerance edge |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

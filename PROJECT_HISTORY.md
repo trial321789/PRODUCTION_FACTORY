@@ -112,6 +112,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - Beat and retention labels plus progression validation.
 - Hook variants, script fingerprints, similarity and duplicate detection.
 
+## V3.6 - Professional Audio (2026-12-19)
+
+- Voice casting by role with fallbacks.
+- Three music beds with per-scene selection and three new SFX.
+- Audio library metadata and licenses.
+- Sentence-synced subtitles and automatic audio QC in production.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

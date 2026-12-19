@@ -1,0 +1,7 @@
+{
+  "roles": {
+    "narrator": { "voice": "Microsoft David Desktop", "fallback": ["Microsoft Zira Desktop"] },
+    "warm": { "voice": "Microsoft Zira Desktop", "fallback": ["Microsoft David Desktop"] },
+    "character": { "voice": "Microsoft Zira Desktop", "fallback": ["Microsoft David Desktop"] }
+  }
+}

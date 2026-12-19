@@ -220,7 +220,10 @@ func _init() -> void:
 			"partner": seg.get("partner", {}),
 			"sfx": seg.get("sfx", []),
 			"vfx": scene_vfx,
+			"music": str(seg.get("music", "")),
 			"voice": str(seg.get("voice", "")),
+			"voice_role": str(seg.get("voice_role", "")),
+			"voice_name": str(seg.get("voice_name", "")),
 			"pacing": {
 				"category": plan["category"],
 				"narration_s": plan["narration_s"],

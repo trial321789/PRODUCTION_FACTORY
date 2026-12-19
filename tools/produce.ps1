@@ -171,6 +171,13 @@ function Invoke-Audio {
         }
         Add-History "done" ([double]$actual)
         Add-ScriptHistory
+
+        # Audio QC is part of production, not an afterthought.
+        $validator = Join-Path $projectDir "tools\validate_audio.ps1"
+        if (Test-Path $validator) {
+            & powershell -NoProfile -ExecutionPolicy Bypass -File $validator -InputFile $final
+            if ($LASTEXITCODE -ne 0) { Write-Warning "audio validation failed - review before publishing" }
+        }
         Write-Host ("== DONE: {0:N2}s -> {1}" -f [double]$actual, $final)
     }
 }

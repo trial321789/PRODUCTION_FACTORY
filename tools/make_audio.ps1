@@ -85,7 +85,19 @@ $tick = Join-Path $sfxDir "tick.wav"
 if (-not (Test-Path $tick)) {
     Invoke-FFmpeg @("-y", "-f", "lavfi", "-i", "sine=frequency=1200:duration=0.03", "-af", "volume=0.25", $tick)
 }
-$sfxMap = @{ "pop" = $pop; "whoosh" = $whoosh; "tick" = $tick }
+$ding = Join-Path $sfxDir "ding.wav"
+if (-not (Test-Path $ding)) {
+    Invoke-FFmpeg @("-y", "-f", "lavfi", "-i", "sine=frequency=880:duration=0.3", "-af", "afade=t=out:st=0.05:d=0.25,volume=0.3", $ding)
+}
+$impact = Join-Path $sfxDir "impact.wav"
+if (-not (Test-Path $impact)) {
+    Invoke-FFmpeg @("-y", "-f", "lavfi", "-i", "anoisesrc=d=0.25:c=brown:a=0.5", "-af", "lowpass=f=300,afade=t=out:st=0.02:d=0.23,volume=0.6", $impact)
+}
+$rise = Join-Path $sfxDir "rise.wav"
+if (-not (Test-Path $rise)) {
+    Invoke-FFmpeg @("-y", "-f", "lavfi", "-i", "aevalsrc=sin(2*PI*(200+700*t)*t):d=0.5:s=48000", "-af", "afade=t=out:st=0.1:d=0.4,volume=0.25", $rise)
+}
+$sfxMap = @{ "pop" = $pop; "whoosh" = $whoosh; "tick" = $tick; "ding" = $ding; "impact" = $impact; "rise" = $rise }
 
 # --- 2. Background music (gentle original pad, generated once) ---
 $musicDir = Join-Path $root "ASSETS_LIBRARY\audio\music"
@@ -103,11 +115,55 @@ if (-not $NoMusic -and -not (Test-Path $music)) {
     )
 }
 
+# Scene-specific beds: each scene can name its own mood from the library.
+$beds = @{ "soft-pad" = $music }
+foreach ($file in Get-ChildItem $musicDir -Filter "*.wav" -ErrorAction SilentlyContinue) {
+    $beds[$file.BaseName] = $file.FullName
+}
+$sceneBeds = @()
+$anySceneMusic = $false
+for ($i = 0; $i -lt $scenes.Count; $i++) {
+    $bedId = [string]$scenes[$i]["music"]
+    if (-not [string]::IsNullOrWhiteSpace($bedId) -and $beds.ContainsKey($bedId) -and (Test-Path $beds[$bedId])) {
+        $sceneBeds += $beds[$bedId]
+        $anySceneMusic = $true
+    } else {
+        $sceneBeds += $music
+    }
+}
+if ($anySceneMusic -and -not $NoMusic) {
+    # One bed per scene, faded, then joined into a single music track.
+    $musicParts = @()
+    for ($i = 0; $i -lt $scenes.Count; $i++) {
+        $duration = [double]$scenes[$i]["duration"]
+        $segment = Join-Path $tmp ("music_{0:D2}.wav" -f $i)
+        $fadeOut = [math]::Max(0.1, $duration - 0.45)
+        Invoke-FFmpeg @("-y", "-i", $sceneBeds[$i], "-t", "$duration", "-af", "afade=t=in:d=0.3,afade=t=out:st=$fadeOut`:d=0.4", $segment)
+        $musicParts += $segment
+    }
+    $musicList = Join-Path $tmp "music.txt"
+    Set-Content -LiteralPath $musicList -Value ($musicParts | ForEach-Object { "file '" + ($_ -replace '\\', '/') + "'" })
+    $musicTrack = Join-Path $tmp "music_track.wav"
+    Invoke-FFmpeg @("-y", "-f", "concat", "-safe", "0", "-i", $musicList, "-c", "copy", $musicTrack)
+    $music = $musicTrack
+}
+
 # --- 3. Narration per scene (TTS or recorded voice file) ---
 Add-Type -AssemblyName System.Speech
 $tts = New-Object System.Speech.Synthesis.SpeechSynthesizer
 try { $tts.SelectVoice($Voice) } catch { Write-Warning "Voice not found, using default." }
 $tts.Rate = 0
+
+# Voice casting: roles from data/voice_catalog.json.
+$voiceCatalog = @{}
+$catalogPath = Join-Path $root "godot\3d\STICK MAN\TEST PROJECT\data\voice_catalog.json"
+if (Test-Path $catalogPath) {
+    $catalogData = $serializer.DeserializeObject((Get-Content $catalogPath -Raw))
+    foreach ($role in $catalogData["roles"].Keys) {
+        $entry = $catalogData["roles"][$role]
+        $voiceCatalog[$role] = @([string]$entry["voice"]) + @($entry["fallback"])
+    }
+}
 
 $wavs = @()
 $starts = @()
@@ -126,8 +182,13 @@ for ($i = 0; $i -lt $scenes.Count; $i++) {
         $wav = Join-Path $tmp ("scene_{0:D2}.wav" -f $i)
         # Per-scene voice wins; otherwise the global voice.
         $sceneVoice = [string]$scenes[$i]["voice_name"]
+        $voiceRole = [string]$scenes[$i]["voice_role"]
         if (-not [string]::IsNullOrWhiteSpace($sceneVoice)) {
             try { $tts.SelectVoice($sceneVoice) } catch { Write-Warning "Voice not found: $sceneVoice" }
+        } elseif (-not [string]::IsNullOrWhiteSpace($voiceRole) -and $voiceCatalog.ContainsKey($voiceRole)) {
+            foreach ($candidate in $voiceCatalog[$voiceRole]) {
+                try { $tts.SelectVoice([string]$candidate); break } catch { }
+            }
         }
         $tts.SetOutputToWaveFile($wav)
         $text = [string]$scenes[$i]["caption"] -replace '\[[^\]]+\]', ''
@@ -217,15 +278,30 @@ function Format-Timecode([double]$seconds) {
 
 $srt = New-Object System.Text.StringBuilder
 $t = 0.0
+$cue = 1
 for ($i = 0; $i -lt $scenes.Count; $i++) {
     $start = $t
-    $end = $t + [double]$scenes[$i]["duration"]
-    $text = [string]$scenes[$i]["caption"] -replace '\[[^\]]+\]', ''
-    [void]$srt.AppendLine($i + 1)
-    [void]$srt.AppendLine("$(Format-Timecode $start) --> $(Format-Timecode $end)")
-    [void]$srt.AppendLine($text)
-    [void]$srt.AppendLine("")
-    $t = $end
+    $duration = [double]$scenes[$i]["duration"]
+    $text = ([string]$scenes[$i]["caption"] -replace '\[[^\]]+\]', '').Trim()
+
+    # One cue per sentence, timed by length - captions follow the line.
+    $sentences = @([regex]::Split($text, '(?<=[.!?])\s+') | Where-Object { $_.Trim() -ne '' })
+    if ($sentences.Count -eq 0) { $sentences = @($text) }
+    $chars = 0
+    foreach ($s in $sentences) { $chars += [math]::Max(1, $s.Length) }
+
+    $cursor = $start
+    foreach ($sentence in $sentences) {
+        $share = $duration * ([math]::Max(1, $sentence.Length) / [math]::Max(1, $chars))
+        $cueEnd = [math]::Min($start + $duration, $cursor + $share)
+        [void]$srt.AppendLine($cue)
+        [void]$srt.AppendLine("$(Format-Timecode $cursor) --> $(Format-Timecode $cueEnd)")
+        [void]$srt.AppendLine($sentence.Trim())
+        [void]$srt.AppendLine("")
+        $cue++
+        $cursor = $cueEnd
+    }
+    $t += $duration
 }
 $srtPath = [IO.Path]::ChangeExtension($outPath, ".srt")
 Set-Content -Path $srtPath -Value $srt.ToString() -Encoding UTF8
