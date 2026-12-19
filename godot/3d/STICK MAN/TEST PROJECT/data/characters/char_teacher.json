@@ -1,0 +1,20 @@
+﻿{
+    "overalls":  "#3f7a4d",
+    "id":  "char_teacher",
+    "hat_style":  "none",
+    "compatible":  [
+                       "school",
+                       "library"
+                   ],
+    "hat_enabled":  false,
+    "tags":  [
+                 "adult",
+                 "educator"
+             ],
+    "hat":  "#6b5a3a",
+    "name":  "Teacher",
+    "body":  "#1b1f1a",
+    "head_scale":  1.05,
+    "license":  "original",
+    "eye_scale":  1.05
+}

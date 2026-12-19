@@ -94,6 +94,12 @@ Started as separate folders in `PRODUCTION HUB`:
 - External-event body reaction from VFX cues.
 - Two-character staging with partner performer and conversation cameras.
 
+## V3.3 - Asset Production (2026-12-19)
+
+- Eight characters, fifteen environments, twenty-two props, five new gestures.
+- Machine-readable registry with metadata, licenses and compatibility.
+- Registry validator plus a 98-check in-project asset test.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

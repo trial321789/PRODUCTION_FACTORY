@@ -1,0 +1,404 @@
+﻿{
+    "version":  1,
+    "updated":  "2026-12-19",
+    "root":  "ASSETS_LIBRARY",
+    "license_note":  "All assets are original project work unless a row says otherwise. Audio assets are registered in ASSETS_LIBRARY/AUDIO_LICENSES.md.",
+    "characters":  [
+                       {
+                           "scale":  1,
+                           "id":  "worker_01",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/worker_01.json",
+                           "tags":  [
+                                        "human",
+                                        "casual"
+                                    ],
+                           "name":  "Worker",
+                           "compatible":  [
+                                              "office",
+                                              "studio"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "worker_02",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/worker_02.json",
+                           "tags":  [
+                                        "human",
+                                        "formal"
+                                    ],
+                           "name":  "Worker Top Hat",
+                           "compatible":  [
+                                              "studio",
+                                              "park"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "char_scientist",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_scientist.json",
+                           "tags":  [
+                                        "adult",
+                                        "professional"
+                                    ],
+                           "name":  "Scientist",
+                           "compatible":  [
+                                              "lab",
+                                              "office"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "char_executive",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_executive.json",
+                           "tags":  [
+                                        "adult",
+                                        "business"
+                                    ],
+                           "name":  "Executive",
+                           "compatible":  [
+                                              "office",
+                                              "cafe"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "char_kid",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_kid.json",
+                           "tags":  [
+                                        "child",
+                                        "playful"
+                                    ],
+                           "name":  "Kid",
+                           "compatible":  [
+                                              "park",
+                                              "school"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "char_artist",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_artist.json",
+                           "tags":  [
+                                        "adult",
+                                        "creative"
+                                    ],
+                           "name":  "Artist",
+                           "compatible":  [
+                                              "studio",
+                                              "cafe"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "char_mechanic",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_mechanic.json",
+                           "tags":  [
+                                        "adult",
+                                        "worker"
+                                    ],
+                           "name":  "Mechanic",
+                           "compatible":  [
+                                              "factory",
+                                              "shop"
+                                          ]
+                       },
+                       {
+                           "scale":  1,
+                           "id":  "char_teacher",
+                           "orientation":  "+Z",
+                           "license":  "original",
+                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_teacher.json",
+                           "tags":  [
+                                        "adult",
+                                        "educator"
+                                    ],
+                           "name":  "Teacher",
+                           "compatible":  [
+                                              "school",
+                                              "library"
+                                          ]
+                       }
+                   ],
+    "environments":  [
+                         {
+                             "mood":  "studio",
+                             "id":  "studio",
+                             "tags":  [
+                                          "neutral"
+                                      ]
+                         },
+                         {
+                             "mood":  "night",
+                             "id":  "bedroom",
+                             "tags":  [
+                                          "interior",
+                                          "home"
+                                      ]
+                         },
+                         {
+                             "mood":  "warm_room",
+                             "id":  "office",
+                             "tags":  [
+                                          "interior",
+                                          "work"
+                                      ]
+                         },
+                         {
+                             "mood":  "day",
+                             "id":  "school",
+                             "tags":  [
+                                          "interior"
+                                      ]
+                         },
+                         {
+                             "mood":  "cold_lab",
+                             "id":  "hospital",
+                             "tags":  [
+                                          "interior"
+                                      ]
+                         },
+                         {
+                             "mood":  "dusk",
+                             "id":  "street",
+                             "tags":  [
+                                          "exterior"
+                                      ]
+                         },
+                         {
+                             "mood":  "day",
+                             "id":  "park",
+                             "tags":  [
+                                          "exterior"
+                                      ]
+                         },
+                         {
+                             "mood":  "warm_room",
+                             "id":  "shop",
+                             "tags":  [
+                                          "interior"
+                                      ]
+                         },
+                         {
+                             "mood":  "dusk",
+                             "id":  "factory",
+                             "tags":  [
+                                          "interior"
+                                      ]
+                         },
+                         {
+                             "mood":  "cold_lab",
+                             "id":  "lab",
+                             "tags":  [
+                                          "interior"
+                                      ]
+                         },
+                         {
+                             "mood":  "studio",
+                             "id":  "abstract",
+                             "tags":  [
+                                          "stylized"
+                                      ]
+                         },
+                         {
+                             "mood":  "warm_room",
+                             "id":  "cafe",
+                             "tags":  [
+                                          "interior",
+                                          "social"
+                                      ]
+                         },
+                         {
+                             "mood":  "cold_lab",
+                             "id":  "gym",
+                             "tags":  [
+                                          "interior",
+                                          "sport"
+                                      ]
+                         },
+                         {
+                             "mood":  "warm_room",
+                             "id":  "library",
+                             "tags":  [
+                                          "interior",
+                                          "quiet"
+                                      ]
+                         },
+                         {
+                             "mood":  "night",
+                             "id":  "rooftop",
+                             "tags":  [
+                                          "exterior"
+                                      ]
+                         }
+                     ],
+    "props":  [
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "lamp"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "plant"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "crate"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "desk"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "phone"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "clock"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "book"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "bed"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "tasks"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "chair"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "forward",
+                      "id":  "computer"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "money"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "car"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "wrench"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "cup"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "ball"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "door"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "window"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "world",
+                      "id":  "sofa"
+                  },
+                  {
+                      "interactive":  false,
+                      "front":  "forward",
+                      "id":  "tv"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "bottle"
+                  },
+                  {
+                      "interactive":  true,
+                      "front":  "up",
+                      "id":  "backpack"
+                  }
+              ],
+    "actions":  [
+                    "idle",
+                    "notice_right",
+                    "reach",
+                    "surprise",
+                    "shrug",
+                    "laugh",
+                    "point",
+                    "jump",
+                    "walk",
+                    "scroll",
+                    "clock_check",
+                    "overwhelmed",
+                    "sit",
+                    "think",
+                    "run",
+                    "view_phone",
+                    "sip",
+                    "stand",
+                    "wave_hello",
+                    "thumbs_up",
+                    "facepalm",
+                    "nod",
+                    "shake_head"
+                ],
+    "vfx":  [
+                "speed_lines",
+                "shockwave",
+                "dust",
+                "sparks",
+                "highlight",
+                "arrow",
+                "notification",
+                "confetti",
+                "smoke"
+            ],
+    "lighting":  [
+                     "studio",
+                     "day",
+                     "dusk",
+                     "night",
+                     "warm_room",
+                     "cold_lab"
+                 ]
+}

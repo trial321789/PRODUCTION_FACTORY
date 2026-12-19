@@ -56,7 +56,8 @@ const ENVIRONMENT_PRESET := {
 	"studio": "studio", "bedroom": "night", "office": "warm_room",
 	"school": "day", "hospital": "cold_lab", "street": "dusk",
 	"park": "day", "shop": "warm_room", "factory": "dusk",
-	"lab": "cold_lab", "abstract": "studio"
+	"lab": "cold_lab", "abstract": "studio",
+	"cafe": "warm_room", "gym": "cold_lab", "library": "warm_room", "rooftop": "night"
 }
 
 static func names() -> Array:

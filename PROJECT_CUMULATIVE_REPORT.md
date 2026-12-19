@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.2 - Advanced Performance** (V3.1 pushed at `514bdd6`).
+- Current version: **V3.3 - Asset Production** (V3.2 pushed at `4d59ec9`; V3.3 awaiting approval).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,17 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.2)
+## G. RECENT CHANGES (V3.3)
+
+- Six new characters - scientist, executive, kid, artist, mechanic, teacher.
+- Four new environments - cafe, gym, library, rooftop.
+- Six new props - door, window, sofa, TV, bottle, backpack.
+- Five new gestures - wave hello, thumbs up, facepalm, nod, shake head.
+- Asset registry - metadata, licenses, compatibility in one JSON.
+- Registry validator - cross-checks the registry against the engine sources.
+- Asset self-test - 98 checks over characters, actions, environments and moods.
+
+## PREVIOUS CHANGES (V3.2)
 
 - Walking variation - seeded stride/lift per step.
 - Finger articulation - staggered curl driven by grip.
@@ -168,6 +178,7 @@ Suspected:
 | v30-showreel | 34.42 s | 720x1280 | 30 | Multi-format batch + concat | PASS with caveats | Repeated base script; short dip |
 | v31-showreel | 32.19 s | 720x1280 | 30 | Distinct scripts, safe zones, anchors, micro-expression | PASS with caveats | Seat contact; sip arm |
 | v32-two-char | 9.37 s | 720x1280 | 30 | Partner staging, reaction, head-lead gaze, finger grip | PASS with caveats | Static partner; one-cue reaction |
+| v33-assets | 13.57 s | 720x1280 | 30 | New character, environments, props, gestures, registry | PASS with caveats | Counts below targets; some props unframed |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

@@ -1,0 +1,146 @@
+{
+  "character": "res://data/characters/char_artist.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "wave_hello",
+      "auto_camera": false,
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "New face, new room.",
+      "duration": 2.71,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "cafe",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 2.46,
+        "natural_s": 1.5
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "sofa",
+        "tv",
+        "bottle"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "nod",
+      "auto_camera": false,
+      "camera": "medium",
+      "camera_after": "reaction",
+      "camera_cut_at": 2.41,
+      "camera_move": "static",
+      "caption": "Same library, new scene.",
+      "duration": 4.38,
+      "emotion": "thinking",
+      "emotion_keys": [],
+      "environment": "library",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 2.86,
+        "natural_s": 0.8
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "book",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "thumbs_up",
+      "auto_camera": false,
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Nothing rebuilt by hand.",
+      "duration": 2.83,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "rooftop",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 2.23,
+        "natural_s": 1.2
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "backpack"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "confetti"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "laugh",
+      "auto_camera": false,
+      "camera": "front",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "And it ships itself.",
+      "duration": 3.62,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "studio",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.02,
+        "natural_s": 1.8
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "notification"
+        }
+      ],
+      "voice": ""
+    }
+  ],
+  "title": "V3.3 Acceptance - Asset Reuse"
+}

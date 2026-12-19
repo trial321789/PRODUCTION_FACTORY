@@ -75,6 +75,30 @@ const ENVIRONMENTS := {
 		"floor": Color(0.2, 0.16, 0.3),
 		"rug": Color(0.3, 0.2, 0.4),
 		"stripe": Color(0.6, 0.3, 0.6)
+	},
+	"cafe": {
+		"wall": Color(0.16, 0.12, 0.10),
+		"floor": Color(0.42, 0.29, 0.20),
+		"rug": Color(0.23, 0.16, 0.13),
+		"stripe": Color(0.54, 0.35, 0.23)
+	},
+	"gym": {
+		"wall": Color(0.10, 0.13, 0.15),
+		"floor": Color(0.23, 0.25, 0.27),
+		"rug": Color(0.13, 0.19, 0.23),
+		"stripe": Color(0.29, 0.42, 0.48)
+	},
+	"library": {
+		"wall": Color(0.14, 0.11, 0.09),
+		"floor": Color(0.35, 0.27, 0.20),
+		"rug": Color(0.18, 0.14, 0.09),
+		"stripe": Color(0.48, 0.35, 0.23)
+	},
+	"rooftop": {
+		"wall": Color(0.08, 0.10, 0.14),
+		"floor": Color(0.23, 0.25, 0.28),
+		"rug": Color(0.13, 0.14, 0.17),
+		"stripe": Color(0.29, 0.35, 0.42)
 	}
 }
 
@@ -88,7 +112,8 @@ var _parallax := []
 
 const PROPS := [
 	"lamp", "plant", "crate", "desk", "phone", "clock", "book", "bed",
-	"tasks", "chair", "computer", "money", "car", "wrench", "cup", "ball"
+	"tasks", "chair", "computer", "money", "car", "wrench", "cup", "ball",
+	"door", "window", "sofa", "tv", "bottle", "backpack"
 ]
 
 # Blocking marks: where the body stands to use a prop.
@@ -390,6 +415,43 @@ func _build_prop(name: String) -> void:
 			cup_root.add_child(cup)
 		"ball":
 			_sphere(Vector3(1.1, 0.16, 0.3), Vector3(0.16, 0.16, 0.16), Gfx.standard(Color(0.85, 0.6, 0.1), 0.6))
+		"door":
+			var wood := Gfx.standard(Color(0.42, 0.26, 0.14), 0.9)
+			_box(self, Vector3(0.9, 2.0, 0.08), Vector3(-2.6, 1.0, -2.85), wood)
+			_sphere(Vector3(-2.2, 1.0, -2.76), Vector3(0.04, 0.04, 0.04), Gfx.standard(Color(0.9, 0.75, 0.3), 0.3))
+		"window":
+			var frame := Gfx.standard(Color(0.55, 0.45, 0.32), 0.9)
+			_box(self, Vector3(1.4, 1.1, 0.06), Vector3(2.4, 2.2, -2.86), frame)
+			_box(self, Vector3(1.3, 1.0, 0.02), Vector3(2.4, 2.2, -2.80), Gfx.standard(Color(0.35, 0.55, 0.8), 0.2, Color(0.3, 0.5, 0.9), 0.8))
+			_box(self, Vector3(0.04, 1.0, 0.03), Vector3(2.4, 2.2, -2.79), frame)
+			_box(self, Vector3(1.3, 0.04, 0.03), Vector3(2.4, 2.2, -2.79), frame)
+		"sofa":
+			var fabric := Gfx.standard(Color(0.30, 0.32, 0.42), 1.0)
+			_box(self, Vector3(1.6, 0.35, 0.6), Vector3(-1.6, 0.18, 0.9), fabric)
+			_box(self, Vector3(1.6, 0.6, 0.15), Vector3(-1.6, 0.5, 1.15), fabric)
+			_box(self, Vector3(0.15, 0.5, 0.6), Vector3(-2.35, 0.3, 0.9), fabric)
+			_box(self, Vector3(0.15, 0.5, 0.6), Vector3(-0.85, 0.3, 0.9), fabric)
+		"tv":
+			_box(self, Vector3(0.7, 0.5, 0.06), Vector3(2.0, 1.15, -2.6), Gfx.standard(Color(0.05, 0.05, 0.06), 0.4))
+			_box(self, Vector3(0.62, 0.42, 0.02), Vector3(2.0, 1.15, -2.56), Gfx.standard(Color(0.08, 0.12, 0.18), 0.2, Color(0.3, 0.6, 1.0), 0.9))
+			_box(self, Vector3(0.3, 0.05, 0.2), Vector3(2.0, 0.88, -2.55), Gfx.standard(Color(0.1, 0.1, 0.12), 0.5))
+		"bottle":
+			var glass := Gfx.standard(Color(0.35, 0.6, 0.45), 0.3)
+			var body := MeshInstance3D.new()
+			var body_mesh := CylinderMesh.new()
+			body_mesh.top_radius = 0.05
+			body_mesh.bottom_radius = 0.06
+			body_mesh.height = 0.24
+			body.mesh = body_mesh
+			body.position = Vector3(0.5, 0.12, 0.5)
+			body.material_override = glass
+			add_child(body)
+			_box(self, Vector3(0.03, 0.08, 0.03), Vector3(0.5, 0.28, 0.5), glass)
+		"backpack":
+			var bag := Gfx.standard(Color(0.45, 0.22, 0.18), 1.0)
+			_box(self, Vector3(0.35, 0.45, 0.18), Vector3(-2.2, 0.22, 0.6), bag)
+			_box(self, Vector3(0.06, 0.4, 0.04), Vector3(-2.3, 0.22, 0.7), bag)
+			_box(self, Vector3(0.06, 0.4, 0.04), Vector3(-2.1, 0.22, 0.7), bag)
 
 # Props that act: clock hands, phone notifications, piling tasks.
 func animate(scene_time: float, story_time: float) -> void:

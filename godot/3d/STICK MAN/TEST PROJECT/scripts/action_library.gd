@@ -11,7 +11,8 @@ extends RefCounted
 const ACTIONS := [
 	"idle", "notice_right", "reach", "surprise", "shrug", "laugh",
 	"point", "jump", "walk", "scroll", "clock_check", "overwhelmed",
-	"sit", "think", "run", "view_phone", "sip", "stand"
+	"sit", "think", "run", "view_phone", "sip", "stand",
+	"wave_hello", "thumbs_up", "facepalm", "nod", "shake_head"
 ]
 
 # The beat length each action was designed around (seconds).
@@ -34,7 +35,12 @@ const NATURAL_LENGTH := {
 	"run": 2.4,
 	"view_phone": 3.0,
 	"sip": 1.6,
-	"stand": 1.6
+	"stand": 1.6,
+	"wave_hello": 1.5,
+	"thumbs_up": 1.2,
+	"facepalm": 1.2,
+	"nod": 0.8,
+	"shake_head": 0.8
 }
 
 static func defaults() -> Dictionary:
@@ -147,6 +153,21 @@ static func sample(action: String, t: float) -> Dictionary:
 			s.eye_y = _track(t, [[0.0, 0.0, "snap"], [0.2, 0.7], [1.6, 0.7, "smooth"], [2.0, 0.0]])
 			s.hold = _track(t, [[0.3, 0.0, "out"], [0.7, 0.5], [1.6, 0.5, "smooth"], [2.0, 0.0]])
 			s.twist = _track(t, [[0.3, 0.0, "out"], [0.9, 0.08], [1.6, 0.08, "smooth"], [2.0, 0.0]])
+		"wave_hello":
+			s.wave = _track(t, [[0.0, 0.0, "out"], [0.3, 1.0], [1.2, 1.0, "smooth"], [1.5, 0.0]])
+			s.twist = _track(t, [[0.0, 0.0, "out"], [0.4, 0.06], [1.2, 0.06, "smooth"], [1.5, 0.0]])
+		"thumbs_up":
+			s.hold = _track(t, [[0.0, 0.0, "out"], [0.25, 1.0], [1.0, 1.0, "smooth"], [1.2, 0.0]])
+			s.wave = _track(t, [[0.1, 0.0, "out"], [0.3, 0.35], [1.0, 0.35, "smooth"], [1.2, 0.0]])
+			s.lean = _track(t, [[0.0, 0.0, "out"], [0.3, 0.04], [1.0, 0.04, "smooth"], [1.2, 0.0]])
+		"facepalm":
+			s.hold = _track(t, [[0.0, 0.0, "out"], [0.25, 1.0], [0.9, 1.0, "smooth"], [1.2, 0.0]])
+			s.lean = _track(t, [[0.0, 0.0, "out"], [0.3, 0.16], [0.9, 0.16, "smooth"], [1.2, 0.0]])
+			s.look_y = _track(t, [[0.0, 0.0], [0.3, -0.25], [0.9, -0.25, "smooth"], [1.2, 0.0]])
+		"nod":
+			s.look_y = _track(t, [[0.0, 0.0, "out"], [0.2, 0.3], [0.4, 0.0], [0.6, 0.3], [0.8, 0.0]])
+		"shake_head":
+			s.look_x = _track(t, [[0.0, 0.0, "out"], [0.2, -0.4], [0.4, 0.4], [0.6, -0.4], [0.8, 0.0]])
 		"run":
 			s.walk = 1.0
 			s.lean = _track(t, [[0.0, 0.0, "out"], [0.3, 0.18], [2.0, 0.18, "smooth"], [2.4, 0.0]])
