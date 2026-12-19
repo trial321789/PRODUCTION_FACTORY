@@ -22,6 +22,15 @@ static func cycle_length() -> float:
 static func phase(distance: float) -> float:
 	return fposmod(distance / cycle_length(), 1.0)
 
+# No two steps are identical: a seeded +/-6% on stride and lift.
+# Same distance always gives the same variation (deterministic).
+static func step_scale(distance: float) -> float:
+	var step := floorf(distance / STEP_LENGTH)
+	return 0.94 + 0.12 * _hash(step)
+
+static func _hash(n: float) -> float:
+	return fmod(absf(sin(n * 12.9898) * 43758.5453), 1.0)
+
 # Foot target for one leg. side: -1 left, +1 right.
 # Returns {y, z, roll, stance}.
 static func foot_target(u: float, side: int) -> Dictionary:

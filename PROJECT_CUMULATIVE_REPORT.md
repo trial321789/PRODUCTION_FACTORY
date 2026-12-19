@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.1 - Production Quality** (in progress; V3.0 pushed at `3113309`).
+- Current version: **V3.2 - Advanced Performance** (V3.1 pushed at `514bdd6`).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,17 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.1)
+## G. RECENT CHANGES (V3.2)
+
+- Walking variation - seeded stride/lift per step.
+- Finger articulation - staggered curl driven by grip.
+- Head follows gaze - eyes lead, head supports.
+- Stand action - weight forward, push, straighten.
+- Prop weight - held props lag the hand with a spring.
+- External-event reaction - VFX cues can shake the body.
+- Two-character staging - partner performer and conversation cameras.
+
+## PREVIOUS CHANGES (V3.1)
 
 - Version reconciliation - git state, approvals and roadmap corrected in this report.
 - Caption safe zones - tight shots keep captions off the feet.
@@ -157,6 +167,7 @@ Suspected:
 | v25-acceptance | 15.27 s | 720x1280 | 30 | Six lighting moods, new VFX | PASS with caveats | Smoke colour (fixed in code); effect origin |
 | v30-showreel | 34.42 s | 720x1280 | 30 | Multi-format batch + concat | PASS with caveats | Repeated base script; short dip |
 | v31-showreel | 32.19 s | 720x1280 | 30 | Distinct scripts, safe zones, anchors, micro-expression | PASS with caveats | Seat contact; sip arm |
+| v32-two-char | 9.37 s | 720x1280 | 30 | Partner staging, reaction, head-lead gaze, finger grip | PASS with caveats | Static partner; one-cue reaction |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

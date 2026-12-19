@@ -116,12 +116,18 @@ func _init() -> void:
 			if typeof(key) != TYPE_ARRAY or key.size() < 2 or float(key[0]) < 0.0:
 				errors.append("segment %d: bad emotion key %s" % [index, str(key)])
 		var gaze := str(seg.get("gaze", ""))
-		if not gaze.is_empty() and gaze != "camera" and not Stage.PROPS.has(gaze):
+		if not gaze.is_empty() and not gaze in ["camera", "partner"] and not Stage.PROPS.has(gaze):
 			errors.append("segment %d: unknown gaze target '%s'" % [index, gaze])
 		var lighting := str(seg.get("lighting", ""))
 		if not lighting.is_empty():
 			for problem in Lighting.validate(lighting):
 				errors.append("segment %d: %s" % [index, str(problem)])
+
+		var partner: Dictionary = seg.get("partner", {})
+		for key in ["action", "reaction_action"]:
+			var partner_action := str(partner.get(key, ""))
+			if not partner_action.is_empty() and not Actions.ACTIONS.has(partner_action):
+				errors.append("segment %d: unknown partner action '%s'" % [index, partner_action])
 
 		var prop_anchors: Dictionary = seg.get("prop_anchor", {})
 		for prop in prop_anchors:
@@ -172,6 +178,7 @@ func _init() -> void:
 			"emotion_keys": seg.get("emotion_keys", []),
 			"gaze": str(seg.get("gaze", "")),
 			"lighting": str(seg.get("lighting", "")),
+			"partner": seg.get("partner", {}),
 			"sfx": seg.get("sfx", []),
 			"vfx": seg.get("vfx", []),
 			"voice": str(seg.get("voice", "")),

@@ -46,6 +46,12 @@ func _init() -> void:
 	_check("micro is bounded", absf(m1.x) <= 0.02 and absf(m1.y) <= 0.04)
 	_check("micro varies", Acting.micro_offsets(3.7) != Acting.micro_offsets(9.1))
 
+	# Finger articulation: staggered, bounded, grip-driven.
+	_check("fingers open when released", Acting.finger_curl(0.0, 0, 1) < 0.2)
+	_check("fingers close on grip", Acting.finger_curl(1.0, 0, 1) > 0.9)
+	_check("fingers are staggered", Acting.finger_curl(1.0, 2, 1) > Acting.finger_curl(1.0, 0, 1))
+	_check("fingers are bounded", Acting.finger_curl(2.0, 5, 1) <= 1.4)
+
 	print("PERFORMANCE TESTS: %d passed, %d failed" % [_pass, _fail])
 	quit(1 if _fail > 0 else 0)
 

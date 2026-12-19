@@ -36,6 +36,13 @@ static func reaction_blink_delay(expression: String) -> float:
 		_:
 			return -1.0
 
+# Finger curl for one finger: staggered so the hand closes
+# like a hand, not like a clamp.
+static func finger_curl(grip: float, index: int, side: int) -> float:
+	var base := lerpf(0.12, 1.05, clampf(grip, 0.0, 1.0))
+	var stagger := float(index) * 0.06
+	return clampf(base + stagger * (1.0 if side > 0 else 0.9), 0.0, 1.4)
+
 # Tiny seeded face offsets so a hold is never frozen.
 # x = brow lift, y = mouth scale.
 static func micro_offsets(seed: float) -> Vector2:

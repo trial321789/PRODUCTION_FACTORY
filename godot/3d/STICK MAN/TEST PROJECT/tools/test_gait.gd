@@ -58,6 +58,13 @@ func _init() -> void:
 	# Arms oppose the same-side leg.
 	_check("arms opposite", Gait.arm_swing(0.0, -1) > 0.0 and Gait.arm_swing(0.0, 1) < 0.0)
 
+	# Step variation: deterministic, bounded, different per step.
+	var s0 := Gait.step_scale(0.0)
+	var s1 := Gait.step_scale(Gait.STEP_LENGTH * 1.2)
+	_check("step scale is deterministic", is_equal_approx(s0, Gait.step_scale(0.0)))
+	_check("step scale is bounded", s0 >= 0.94 and s0 <= 1.06)
+	_check("steps differ", not is_equal_approx(s0, s1))
+
 	# Pelvis is symmetric over a full cycle.
 	_check("pelvis symmetric", is_equal_approx(Gait.pelvis(0.0).yaw, Gait.pelvis(0.5).yaw))
 	_check("pelvis bobs", Gait.pelvis(0.25).bob > Gait.pelvis(0.0).bob)

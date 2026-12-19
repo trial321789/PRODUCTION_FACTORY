@@ -483,7 +483,14 @@ func update(time: float, delta: float) -> void:
 	# --- head: slowest to settle, always micro-moving ---
 	var pitch_target: float = -state.look_y * 0.25 - state.laugh * 0.25 - state.startle * 0.1 + _emo_head
 	pitch_target += _noise(time * 0.7, 7.7) * 0.02 + _noise(time * 1.5, 2.2) * 0.01 - breath * 0.008
-	_head_yaw = _damp(_head_yaw, state.look_x, 8.0, delta)
+
+	# Eyes lead, head follows part of the way.
+	var gaze_local := Vector3.ZERO
+	if gaze_target != Vector3.ZERO:
+		gaze_local = _head.global_basis.inverse() * (gaze_target - eye_point())
+		pitch_target += clampf(-gaze_local.y * 0.30, -0.30, 0.30)
+	var yaw_target: float = float(state.look_x) + clampf(gaze_local.x * 0.45, -0.45, 0.45)
+	_head_yaw = _damp(_head_yaw, yaw_target, 8.0, delta)
 	_head_pitch = _damp(_head_pitch, pitch_target, 10.0, delta)
 	_head.rotation.y = _head_yaw + _noise(time * 0.45, 4.4) * 0.015
 	_head.rotation.x = _head_pitch
@@ -562,11 +569,11 @@ func update(time: float, delta: float) -> void:
 	_hand_l.rotation.z = _damp(_hand_l.rotation.z, -_arm_l_fore.rotation.z * 0.45, 8.0, delta)
 	_hand_r.rotation.z = _damp(_hand_r.rotation.z, -_arm_r_fore.rotation.z * 0.45 + state.hold * 0.3, 8.0, delta)
 
-	# Fingers curl toward the palm while something is held.
-	var curl := lerpf(0.12, 1.05, clampf(grip_amount, 0.0, 1.0))
+	# Fingers curl toward the palm while something is held - staggered,
+	# so the hand closes like a hand.
 	for f in _fingers:
 		var node: Node3D = f.node
-		node.rotation.z = -float(f.side) * curl
+		node.rotation.z = -float(f.side) * Acting.finger_curl(grip_amount, int(f.index), int(f.side))
 
 	# --- face: asymmetric brows, delayed mouth, blink ---
 	var brow_rate := float(_timing.get("brow", 8.0))
@@ -649,9 +656,10 @@ func _emotion_targets(name: String) -> Dictionary:
 # One planted leg: the gait owns stride, lift and heel-toe.
 func _plant_leg(leg: Node3D, shin: Node3D, foot: Node3D, hip_h: float, u: float, side: int, walk: float, sit: float) -> void:
 	var target := Gait.foot_target(u, side)
+	var variation := Gait.step_scale(travel)
 	# Seated: feet well forward so the thighs read as horizontal.
-	var foot_z := float(target.z) * walk + sit * 0.32
-	var foot_y := float(target.y) * walk * (1.0 - sit)
+	var foot_z := float(target.z) * variation * walk + sit * 0.32
+	var foot_y := float(target.y) * variation * walk * (1.0 - sit)
 	var angles: Vector2 = LegIK.solve(hip_h, foot_y, foot_z, THIGH_LEN, SHIN_LEN)
 	leg.rotation.x = angles.x
 	shin.rotation.x = angles.y

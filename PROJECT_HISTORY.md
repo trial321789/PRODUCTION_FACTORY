@@ -87,6 +87,13 @@ Started as separate folders in `PRODUCTION HUB`:
 - Queue-driven production of one script through three formats.
 - Showreel assembly with FFmpeg concatenation.
 
+## V3.2 - Advanced Performance (2026-12-19)
+
+- Step variation, staggered finger curl, head-follows-gaze.
+- Stand action and prop-weight spring.
+- External-event body reaction from VFX cues.
+- Two-character staging with partner performer and conversation cameras.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

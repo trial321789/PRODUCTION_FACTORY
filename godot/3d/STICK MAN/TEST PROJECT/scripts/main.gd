@@ -33,7 +33,10 @@ const CAMERAS := {
 	"front": { "pos": Vector3(0, 1.7, 5.0), "look": Vector3(0, 1.25, 0) },
 	"side": { "pos": Vector3(4.8, 1.7, 0.15), "look": Vector3(0, 1.25, 0) },
 	"three_quarter": { "pos": Vector3(3.3, 1.8, 3.4), "look": Vector3(0, 1.3, 0) },
-	"insert": { "pos": Vector3(1.4, 1.5, 1.1), "look": Vector3(1.4, 0.8, -0.55) }
+	"insert": { "pos": Vector3(1.4, 1.5, 1.1), "look": Vector3(1.4, 0.8, -0.55) },
+	# Conversation staging: both performers must fit with headroom.
+	"two_shot": { "pos": Vector3(0.0, 2.2, 7.2), "look": Vector3(-0.35, 1.55, 0) },
+	"over_shoulder": { "pos": Vector3(-1.5, 2.1, 4.2), "look": Vector3(0.8, 1.7, 0.2) }
 }
 
 var time := 0.0
@@ -58,6 +61,10 @@ var _vfx_layer: Node3D
 var _spawned_vfx := {}
 var _move_velocity := 0.0
 var _dip_length := 0.18
+var _partner: Stickman
+var _partner_cfg := {}
+var _reaction_pulse := 0.0
+var _prop_velocity := {}
 var _world_env: Environment
 var _key_light: DirectionalLight3D
 var _fill_light: OmniLight3D
@@ -357,7 +364,9 @@ func _process(delta: float) -> void:
 		_active_index = _index
 		stage.setup(scene)
 		_apply_lighting(scene)
+		_setup_partner(scene)
 		_prop_home = {}
+		_prop_velocity = {}
 		_spawned_vfx = {}
 		for child in _vfx_layer.get_children():
 			child.queue_free()
@@ -382,6 +391,11 @@ func _process(delta: float) -> void:
 		for key in states:
 			states[key] = lerpf(float(_prev_states.get(key, 0.0)), float(states[key]), k)
 
+	# External events shake the body, not just the face.
+	if _reaction_pulse > 0.0:
+		states["startle"] = maxf(float(states.get("startle", 0.0)), _reaction_pulse)
+		_reaction_pulse = maxf(0.0, _reaction_pulse - delta * 4.0)
+
 	for key in states:
 		stick.state[key] = states[key]
 
@@ -398,6 +412,7 @@ func _process(delta: float) -> void:
 
 	_update_blocking(scene, delta)
 	_update_contacts(scene, delta)
+	_update_partner(delta)
 	_update_vfx(scene)
 	stage.animate(_scene_time, time)
 
@@ -459,6 +474,43 @@ func _update_blocking(scene: Dictionary, delta: float) -> void:
 		# Walking in place still cycles at a nominal cadence.
 		stick.travel += delta * 0.9
 
+# A second performer for conversations.
+func _setup_partner(scene: Dictionary) -> void:
+	if _partner:
+		_partner.queue_free()
+		_partner = null
+	_partner_cfg = scene.get("partner", {})
+	if _partner_cfg.is_empty():
+		return
+
+	_partner = Stickman.new()
+	_partner.config = stick.config.duplicate(true)
+	var offset: Array = _partner_cfg.get("offset", [-1.4, 0, 0.4])
+	_partner.position = stick.position + Vector3(float(offset[0]), float(offset[1]), float(offset[2]))
+	add_child(_partner)
+
+	# Stage them facing each other.
+	var to_main := stick.position - _partner.position
+	_partner.rotation.y = atan2(to_main.x, to_main.z)
+	stick.rotation.y = atan2(-to_main.x, -to_main.z)
+
+func _update_partner(delta: float) -> void:
+	if _partner == null:
+		return
+	var action := str(_partner_cfg.get("action", "idle"))
+	var emotion := str(_partner_cfg.get("emotion", "neutral"))
+	var at := float(_partner_cfg.get("at", -1.0))
+	if at >= 0.0 and _scene_time >= at:
+		action = str(_partner_cfg.get("reaction_action", action))
+		emotion = str(_partner_cfg.get("reaction_emotion", emotion))
+
+	var states := Actions.sample(action, _scene_time)
+	for key in states:
+		_partner.state[key] = states[key]
+	_partner.gaze_target = stick.eye_point()
+	_partner.set_expression(emotion)
+	_partner.update(time, delta)
+
 # Gaze: eyes find the held prop first, then an explicit target.
 func _update_gaze(scene: Dictionary) -> void:
 	var intent := str(scene.get("intent", ""))
@@ -472,7 +524,9 @@ func _update_gaze(scene: Dictionary) -> void:
 			return
 
 	var gaze := str(scene.get("gaze", ""))
-	if gaze == "camera":
+	if gaze == "partner" and _partner:
+		stick.gaze_target = _partner.eye_point()
+	elif gaze == "camera":
 		stick.gaze_target = camera.global_position
 	elif not gaze.is_empty() and stage.get_prop(gaze) != null:
 		stick.gaze_target = stage.get_prop(gaze).global_position
@@ -501,6 +555,8 @@ func _update_vfx(scene: Dictionary) -> void:
 		if _scene_time < at:
 			continue
 		_spawned_vfx[i] = true
+		if typeof(cue) == TYPE_DICTIONARY and bool(cue.get("reaction", false)):
+			_reaction_pulse = 1.0
 		var fx := VFX.new()
 		fx.setup(type, color)
 		fx.position = _vfx_origin(cue)
@@ -560,7 +616,13 @@ func _update_contacts(scene: Dictionary, delta: float) -> void:
 			var basis := Spatial.align_up(normal)
 			if stage.get_prop_normal(prop) == "forward":
 				basis = Spatial.align_forward(normal)
-			node.global_transform = Transform3D(basis, grip_pos)
+			# Weight: the prop lags the hand with a damped spring.
+			var vel: Vector3 = _prop_velocity.get(prop, Vector3.ZERO)
+			vel += (grip_pos - node.global_position) * 40.0 * delta
+			vel *= exp(-10.0 * delta)
+			node.global_transform = Transform3D(basis, node.global_position + vel * delta)
+			_prop_velocity[prop] = vel
 		else:
 			node.position = _prop_home[prop]
 			node.rotation = Vector3.ZERO
+			_prop_velocity.erase(prop)

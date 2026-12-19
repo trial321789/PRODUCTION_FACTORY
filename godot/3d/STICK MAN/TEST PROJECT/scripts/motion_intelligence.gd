@@ -94,9 +94,9 @@ const INTENTS := {
 	"stand_up": {
 		"duration": 2.6,
 		"beats": [
-			["sit", 0.0, 0.6, 1.0],
-			["reach", 0.4, 1.1, 0.6],
-			["idle", 0.9, 2.6, 1.0]
+			["sit", 0.0, 0.5, 1.0],
+			["stand", 0.2, 1.7, 1.0],
+			["idle", 1.6, 2.6, 1.0]
 		]
 	},
 	"walk_to_desk": {

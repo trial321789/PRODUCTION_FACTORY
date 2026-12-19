@@ -11,7 +11,7 @@ extends RefCounted
 const ACTIONS := [
 	"idle", "notice_right", "reach", "surprise", "shrug", "laugh",
 	"point", "jump", "walk", "scroll", "clock_check", "overwhelmed",
-	"sit", "think", "run", "view_phone", "sip"
+	"sit", "think", "run", "view_phone", "sip", "stand"
 ]
 
 # The beat length each action was designed around (seconds).
@@ -33,7 +33,8 @@ const NATURAL_LENGTH := {
 	"think": 2.0,
 	"run": 2.4,
 	"view_phone": 3.0,
-	"sip": 1.6
+	"sip": 1.6,
+	"stand": 1.6
 }
 
 static func defaults() -> Dictionary:
@@ -150,6 +151,11 @@ static func sample(action: String, t: float) -> Dictionary:
 			s.walk = 1.0
 			s.lean = _track(t, [[0.0, 0.0, "out"], [0.3, 0.18], [2.0, 0.18, "smooth"], [2.4, 0.0]])
 			s.bounce = 0.6
+		"stand":
+			# Weight comes forward, then the legs push and straighten.
+			s.sit = _track(t, [[0.0, 1.0, "out"], [0.5, 0.35], [0.9, 0.0]])
+			s.lean = _track(t, [[0.0, 0.0], [0.35, 0.10, "out"], [0.9, 0.0]])
+			s.reach = _track(t, [[0.15, 0.0, "out"], [0.45, 0.45], [0.8, 0.0]])
 		"sip":
 			# Raises a cup to the mouth and tilts the head slightly back.
 			s.view = _track(t, [[0.0, 0.0, "out"], [0.4, 0.85], [1.2, 0.85, "smooth"], [1.5, 0.0]])
