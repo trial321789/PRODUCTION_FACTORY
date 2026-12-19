@@ -1,0 +1,4 @@
+"id","script","scenes","render","format","status"
+"reel_psychology","res://data/scripts/reel_base.json","res://data/scenes/reel_psychology.json","res://renders/v30-psychology","psychology","done"
+"reel_comedy","res://data/scripts/reel_base.json","res://data/scenes/reel_comedy.json","res://renders/v30-comedy","comedy","done"
+"reel_science","res://data/scripts/reel_base.json","res://data/scenes/reel_science.json","res://renders/v30-science","science","done"

@@ -52,6 +52,33 @@ static func check_scene_count(data: Dictionary, scene_count: int) -> Array:
 		warnings.append("format wants at most %d scenes, got %d" % [int(data["max_scenes"]), scene_count])
 	return warnings
 
+# Applies a format's grammar to compiled scenes:
+# - camera habit where the compiler had to guess
+# - one palette VFX on the payoff if it has none
+# Returns how many scenes were changed.
+static func apply_scenes(scenes: Array, format: Dictionary) -> Dictionary:
+	var applied := { "camera": 0, "vfx": 0 }
+	if format.is_empty():
+		return applied
+
+	var camera_style := str(format.get("camera_style", ""))
+	var palette: Array = format.get("vfx_palette", [])
+	var payoff := -1
+	for i in scenes.size():
+		var category := str((scenes[i].get("pacing", {}) as Dictionary).get("category", ""))
+		if category == "payoff" and payoff < 0:
+			payoff = i  # the first payoff owns the palette accent
+
+	for i in scenes.size():
+		var scene: Dictionary = scenes[i]
+		if camera_style != "" and bool(scene.get("auto_camera", false)):
+			scene["camera"] = camera_style
+			applied["camera"] += 1
+		if i == payoff and not palette.is_empty() and (scene.get("vfx", []) as Array).is_empty():
+			scene["vfx"] = [{ "type": str(palette[0]), "at": 0.3 }]
+			applied["vfx"] += 1
+	return applied
+
 static func _read(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:

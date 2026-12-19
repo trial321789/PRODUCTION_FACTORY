@@ -81,6 +81,12 @@ Started as separate folders in `PRODUCTION HUB`:
 - Rim light separates the character from the backdrop.
 - Confetti and smoke VFX added.
 
+## V3.0 - Multi-Format Production (2026-12-19)
+
+- Formats shape compiled scenes: camera habit + payoff palette.
+- Queue-driven production of one script through three formats.
+- Showreel assembly with FFmpeg concatenation.
+
 ## Known limits
 
 - Uniform 3.5 s scene pacing.

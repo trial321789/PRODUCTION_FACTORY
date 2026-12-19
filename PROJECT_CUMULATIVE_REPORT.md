@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V2.5 - Lighting and Mood** (V2.4 pushed; V2.5 awaiting approval).
+- Current version: **V3.0 - Multi-Format Production** (V2.5 pushed; V3.0 awaiting approval).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,13 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V2.5)
+## G. RECENT CHANGES (V3.0)
+
+- Format grammar applied to scenes - camera habit + payoff palette.
+- Multi-format queue - one script produced through three formats.
+- Showreel assembly - finished clips concatenated in queue order.
+
+## PREVIOUS CHANGES (V2.5)
 
 - Lighting director - six moods: key/fill/rim, ambient, fog, background.
 - Environment-to-mood mapping with per-scene override.
@@ -129,6 +135,7 @@ Suspected:
 | v22-acceptance | 24.23 s | 720x1280 | 30 | Seated phone, sip, generic grips | PASS with caveats | Arm does not follow the cup; side void |
 | v23-acceptance | 23.27 s | 720x1280 | 30 | Emotion arcs, gaze, reaction, inserts | PASS with caveats | Gaze one frame late; tight insert |
 | v25-acceptance | 15.27 s | 720x1280 | 30 | Six lighting moods, new VFX | PASS with caveats | Smoke colour (fixed in code); effect origin |
+| v30-showreel | 34.42 s | 720x1280 | 30 | Multi-format batch + concat | PASS with caveats | Repeated base script; short dip |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 

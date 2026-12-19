@@ -33,6 +33,20 @@ func _init() -> void:
 	_check("scene budget warns", Formats.check_scene_count(Formats.get_format("explainer"), 1).size() > 0)
 	_check("scene budget is quiet inside range", Formats.check_scene_count(Formats.get_format("explainer"), 8).is_empty())
 
+	# Format grammar applied to compiled scenes.
+	var scenes := [
+		{ "camera": "medium", "auto_camera": true, "pacing": { "category": "hook" }, "vfx": [] },
+		{ "camera": "close", "auto_camera": false, "pacing": { "category": "payoff" }, "vfx": [] },
+		{ "camera": "medium", "auto_camera": true, "pacing": { "category": "payoff" }, "vfx": [{ "type": "arrow" }] }
+	]
+	var applied := Formats.apply_scenes(scenes, Formats.get_format("psychology"))
+	_check("auto camera takes the format habit", scenes[0].camera == "reaction")
+	_check("an explicit camera is kept", scenes[1].camera == "close")
+	_check("the payoff gets a palette effect", scenes[1].vfx.size() == 1)
+	_check("existing vfx is kept", scenes[2].vfx.size() == 1 and scenes[2].vfx[0].type == "arrow")
+	_check("changes are counted", int(applied["camera"]) == 2 and int(applied["vfx"]) == 1)
+	_check("an empty format changes nothing", Formats.apply_scenes(scenes, {}).camera == 0)
+
 	print("FORMAT TESTS: %d passed, %d failed" % [_pass, _fail])
 	quit(1 if _fail > 0 else 0)
 

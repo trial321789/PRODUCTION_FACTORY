@@ -139,7 +139,8 @@ func _init() -> void:
 			warnings.append("segment %d: narration %.2fs may overflow the scene %.2fs" % [index, narration_s, duration])
 
 		var camera := str(seg.get("camera", ""))
-		if camera.is_empty():
+		var auto_camera := camera.is_empty()
+		if auto_camera:
 			camera = _pick_camera(index, action, emotion, props, intent)
 
 		var move := str(seg.get("camera_move", ""))
@@ -160,6 +161,7 @@ func _init() -> void:
 			"emotion": emotion,
 			"caption": str(seg.get("narration", "")),
 			"camera": camera,
+			"auto_camera": auto_camera,
 			"camera_move": move,
 			"camera_cut_at": cut_at,
 			"camera_after": camera_after,
@@ -184,6 +186,11 @@ func _init() -> void:
 
 	if total < 5.0:
 		warnings.append("total duration is only %.1f s" % total)
+
+	# The format's grammar owns camera habit and payoff palette.
+	var format_applied := { "camera": 0, "vfx": 0 }
+	if not format.is_empty():
+		format_applied = Formats.apply_scenes(scenes, format)
 	for problem in Formats.check_scene_count(format, scenes.size()):
 		warnings.append(str(problem))
 	var story: Dictionary = Story.analyze(scenes)
@@ -224,6 +231,8 @@ func _init() -> void:
 	if not format.is_empty():
 		print("  format: %s (pacing x%.2f)" % [str(format.get("name", "")), format_scale])
 	print("  story: %s (%d scenes, %.2f s)" % ["arc ok" if story["pass"] else "needs work", story["scenes"], story["total"]])
+	if not format.is_empty():
+		print("  format applied: camera x%d, vfx x%d" % [int(format_applied["camera"]), int(format_applied["vfx"])])
 	for w in warnings:
 		print("  warning: ", w)
 	quit(0)
