@@ -40,6 +40,12 @@ func _init() -> void:
 	_check("unknown uses defaults", unknown["eye"] == Acting.DEFAULT_TIMING["eye"] and unknown["mouth"] == Acting.DEFAULT_TIMING["mouth"])
 	_check("timing is complete", fast.has("eye") and fast.has("brow") and fast.has("mouth"))
 
+	# Micro-expressions: deterministic, bounded, varied.
+	var m1 := Acting.micro_offsets(3.7)
+	_check("micro is deterministic", m1 == Acting.micro_offsets(3.7))
+	_check("micro is bounded", absf(m1.x) <= 0.02 and absf(m1.y) <= 0.04)
+	_check("micro varies", Acting.micro_offsets(3.7) != Acting.micro_offsets(9.1))
+
 	print("PERFORMANCE TESTS: %d passed, %d failed" % [_pass, _fail])
 	quit(1 if _fail > 0 else 0)
 

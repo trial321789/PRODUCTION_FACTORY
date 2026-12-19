@@ -1,0 +1,108 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "notice_right",
+      "auto_camera": false,
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "You go for the high five.",
+      "duration": 2.39,
+      "emotion": "excited",
+      "emotion_keys": [],
+      "environment": "studio",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 2.14,
+        "natural_s": 1.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "reach",
+      "auto_camera": false,
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "They leave you hanging.",
+      "duration": 2.33,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "studio",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.93,
+        "natural_s": 1.9
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [],
+      "sfx": [],
+      "vfx": [
+        {
+          "anchor": "head",
+          "at": 0.3,
+          "type": "speed_lines"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "shrug",
+      "auto_camera": false,
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Commit anyway.",
+      "duration": 2.89,
+      "emotion": "confused",
+      "emotion_keys": [],
+      "environment": "park",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.68,
+        "natural_s": 1.5
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "ball"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.5,
+          "type": "confetti"
+        }
+      ],
+      "voice": ""
+    }
+  ],
+  "title": "The Missed High Five"
+}

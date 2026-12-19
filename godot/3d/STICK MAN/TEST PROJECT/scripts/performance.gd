@@ -36,6 +36,13 @@ static func reaction_blink_delay(expression: String) -> float:
 		_:
 			return -1.0
 
+# Tiny seeded face offsets so a hold is never frozen.
+# x = brow lift, y = mouth scale.
+static func micro_offsets(seed: float) -> Vector2:
+	var a := fmod(absf(sin(seed * 12.9898) * 43758.5453), 1.0)
+	var b := fmod(absf(sin(seed * 78.233) * 43758.5453), 1.0)
+	return Vector2((a - 0.5) * 0.02, (b - 0.5) * 0.04)
+
 # How fast the face moves for each expression.
 # eye/brow = damping rate, mouth = delay before the mouth changes.
 const DEFAULT_TIMING := { "eye": 14.0, "brow": 8.0, "mouth": 0.10 }

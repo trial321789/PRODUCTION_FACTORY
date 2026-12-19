@@ -99,6 +99,8 @@ var travel := 0.0
 var gaze_target := Vector3.ZERO
 var _reaction_blink := -1.0
 var _timing := { "eye": 14.0, "brow": 8.0, "mouth": 0.10 }
+var _micro_timer := 1.5
+var _micro := Vector2.ZERO
 
 # Life layer: everything below keeps the character alive and overlapped.
 var _head_yaw := 0.0
@@ -572,12 +574,19 @@ func update(time: float, delta: float) -> void:
 	_brow_r = _damp(_brow_r, _brow_target_angle * 1.15, brow_rate * 1.35, delta)
 	_brow_lift = _damp(_brow_lift, _brow_target_lift, brow_rate, delta)
 
+	# Micro-expressions: seeded, damped, never frozen.
+	_micro_timer -= delta
+	if _micro_timer <= 0.0:
+		_micro_timer = 1.6 + _rand01() * 2.4
+		_micro = Acting.micro_offsets(_rand01() * 100.0)
+	_micro = _micro.lerp(Vector2.ZERO, 1.0 - exp(-3.0 * delta))
+
 	for brow in _brows:
 		var node: Node3D = brow.node
 		var side: int = brow.side
 		var angle: float = _brow_l if side < 0 else _brow_r
 		node.rotation.z = side * -angle
-		node.position.y = 0.66 + _brow_lift + (0.005 if side > 0 else 0.0)
+		node.position.y = 0.66 + _brow_lift + _micro.x + (0.005 if side > 0 else 0.0)
 
 	_mouth_timer -= delta
 	if _mouth_timer <= 0.0 and _mouth_current != _mouth_target:
@@ -589,7 +598,7 @@ func update(time: float, delta: float) -> void:
 	var mouth_node := _mouths.get(_mouth_current) as MeshInstance3D
 	if mouth_node:
 		var base: Vector3 = _mouth_base.get(_mouth_current, Vector3.ONE)
-		mouth_node.scale = base * _mouth_scale
+		mouth_node.scale = base * (_mouth_scale + _micro.y)
 
 	var eye_open := _eye_factor * (1.0 - blink * 0.92)
 

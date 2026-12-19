@@ -3,7 +3,7 @@
 ## A. PROJECT IDENTITY
 
 - Repository: `PRODUCTION_FACTORY` (github.com/trial321789/PRODUCTION_FACTORY).
-- Current version: **V3.0 - Multi-Format Production** (V2.5 pushed; V3.0 awaiting approval).
+- Current version: **V3.1 - Production Quality** (in progress; V3.0 pushed at `3113309`).
 - Main objective: deterministic, automated animated short-form video production.
 - Technology stack: Godot 4.8 (GDScript, GL Compatibility), browser HTML/CSS/JS (Canvas, Three.js, PixiJS, GSAP), FFmpeg, PowerShell, Windows SAPI TTS.
 - Hardware constraints: Intel i5-12400, 8 GB RAM, Intel UHD 730, Windows 10.
@@ -67,7 +67,17 @@
 - Audio: SAPI TTS or recorded voice, SFX, ducked music bed, loudness normalization.
 - Rendering: Godot Movie Maker -> AVI -> FFmpeg H.264/AAC.
 
-## G. RECENT CHANGES (V3.0)
+## G. RECENT CHANGES (V3.1)
+
+- Version reconciliation - git state, approvals and roadmap corrected in this report.
+- Caption safe zones - tight shots keep captions off the feet.
+- Beat-aware dip length - transitions scale with scene duration and emotion.
+- Wider prop inserts - composition-aware framing.
+- VFX anchors - effects attach to head, mouth, feet or a named prop.
+- Micro-expressions - seeded brow/mouth offsets keep holds alive.
+- Distinct format content - three different scripts instead of one repeated.
+
+## PREVIOUS CHANGES (V3.0)
 
 - Format grammar applied to scenes - camera habit + payoff palette.
 - Multi-format queue - one script produced through three formats.
@@ -111,12 +121,22 @@
 
 ## H. CURRENT DEFECTS
 
-Confirmed:
-- Sitting contact is approximate; the body reads as hovering at the chair.
-- Side camera shows empty void: the set has one wall.
-- Held phone remains at hip height; the viewing pose is not readable.
-- Captions can overlap the feet.
-- Prop orientation exists for the phone only.
+Confirmed (V3.1 audit):
+- Sitting contact is stylized: the seat plane is a mark, not a constraint.
+- Cup sip anchors the prop to the mouth but the elbow does not follow.
+- Captions can still overlap the feet on some shots (safe zones added in V3.1).
+- VFX default to the character position (anchors added in V3.1).
+- Confetti is single-coloured per burst.
+- Lighting snaps on hard cuts.
+- Format scene budgets warn on very short scripts.
+
+Fixed since V2.1:
+- Side-view void (curved lit backdrop).
+- Phone viewing height (view_phone + grip orientation).
+- Gaze one frame late (resolved before the pose).
+- Smoke colour (per-effect defaults).
+- Insert obstruction (camera placed opposite the character).
+- Godot exit-code false failures (output validation).
 
 Suspected:
 - Short stride caused by hip-to-leg proportions.
@@ -136,17 +156,18 @@ Suspected:
 | v23-acceptance | 23.27 s | 720x1280 | 30 | Emotion arcs, gaze, reaction, inserts | PASS with caveats | Gaze one frame late; tight insert |
 | v25-acceptance | 15.27 s | 720x1280 | 30 | Six lighting moods, new VFX | PASS with caveats | Smoke colour (fixed in code); effect origin |
 | v30-showreel | 34.42 s | 720x1280 | 30 | Multi-format batch + concat | PASS with caveats | Repeated base script; short dip |
+| v31-showreel | 32.19 s | 720x1280 | 30 | Distinct scripts, safe zones, anchors, micro-expression | PASS with caveats | Seat contact; sip arm |
 
 ## J. NEXT DEVELOPMENT ROADMAP
 
-- **V2.1** - spatial animation intelligence: walking, prop orientation, contacts, camera. (Current, awaiting approval.)
-- **V2.2** - advanced object interactions and body mechanics (seat constraint, handheld viewing pose, more props). (Current, implemented, awaiting approval.)
-- **V2.3** - cinematic acting and emotional performance.
-- **V2.4** - adaptive storytelling and scene pacing.
-- **V2.5** - advanced lighting, environments and visual effects.
-- **V3.0** - multi-format automated content production.
-
-Completed: V2 phases 10-17. In progress: V2.1. Pending: V2.2-V3.0.
+- **V2.1-V2.5, V3.0** - completed, pushed (latest `3113309`).
+- **V3.1** - production quality: defect stabilization, micro-expressions, caption safe zones, VFX anchors, distinct format content. (In progress.)
+- **V3.2** - advanced animation and acting (remaining).
+- **V3.3** - asset production studio.
+- **V3.4** - cinematic storytelling director.
+- **V3.5** - content intelligence and originality.
+- **V3.6** - professional audio and editing.
+- **V3.7** - commercial production factory.
 
 ## K. IMPORTANT FILES
 

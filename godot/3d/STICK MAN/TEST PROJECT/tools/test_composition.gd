@@ -27,6 +27,17 @@ func _init() -> void:
 	_check("payoff dips", Comp.transition_for("payoff") == "dip")
 	_check("hook cuts", Comp.transition_for("hook") == "cut")
 
+	# Caption safe zones: tight shots keep the caption off the feet.
+	_check("close caption is at the top", Comp.caption_position("close") == Comp.CAPTION_TOP)
+	_check("reaction caption is at the top", Comp.caption_position("reaction") == Comp.CAPTION_TOP)
+	_check("wide caption is at the bottom", Comp.caption_position("wide") == Comp.CAPTION_BOTTOM)
+	_check("medium caption is at the bottom", Comp.caption_position("medium") == Comp.CAPTION_BOTTOM)
+
+	# Dip length scales with the scene and the beat.
+	_check("long scene dips longer", Comp.dip_seconds(4.0, "action") > Comp.dip_seconds(2.0, "action"))
+	_check("payoff dips longer than action", Comp.dip_seconds(3.0, "payoff") > Comp.dip_seconds(3.0, "action"))
+	_check("dip is bounded", Comp.dip_seconds(60.0, "payoff") <= 0.43 and Comp.dip_seconds(0.1, "action") >= 0.12)
+
 	_check("rug moves most", Comp.parallax_factor("rug") > Comp.parallax_factor("wall"))
 	_check("floor moves least", Comp.parallax_factor("floor") < Comp.parallax_factor("wall"))
 

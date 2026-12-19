@@ -1,0 +1,9 @@
+{
+  "title": "The Scroll Loop",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "notice_right", "emotion": "surprised", "narration": "You open the phone for one minute.", "environment": "bedroom", "props": ["phone", "desk"], "camera": "three_quarter", "vfx": [{ "type": "notification", "at": 0.4, "anchor": "prop:phone" }] },
+    { "action": "scroll", "emotion": "happy", "narration": "Two hours later, the task is still waiting.", "environment": "bedroom", "props": ["phone", "tasks"], "camera": "close" },
+    { "intent": "react_bad_news", "emotion": "sad", "narration": "That is not laziness. It is a loop.", "environment": "office", "props": ["phone"], "camera": "reaction", "vfx": [{ "type": "shockwave", "at": 0.5, "anchor": "head" }] }
+  ]
+}

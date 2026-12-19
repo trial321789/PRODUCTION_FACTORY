@@ -44,6 +44,23 @@ static func transition_for(category: String) -> String:
 		_:
 			return "cut"
 
+const CAPTION_BOTTOM := Vector2(60, 980)
+const CAPTION_TOP := Vector2(60, 80)
+
+# Tight shots push the caption to the top so it never covers the feet.
+static func caption_position(preset: String) -> Vector2:
+	if preset in ["close", "reaction", "phone", "insert", "clock", "tasks"]:
+		return CAPTION_TOP
+	return CAPTION_BOTTOM
+
+# A dip's length follows the scene: longer beats and emotional payoffs
+# get a slower fade, quick cuts stay quick.
+static func dip_seconds(scene_duration: float, category: String) -> float:
+	var seconds := clampf(scene_duration * 0.08, 0.12, 0.35)
+	if category in ["payoff", "emotional"]:
+		seconds += 0.08
+	return snappedf(seconds, 0.01)
+
 # Depth factor per layer: how far a layer moves against the camera.
 static func parallax_factor(layer: String) -> float:
 	match layer:

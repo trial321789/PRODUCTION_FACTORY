@@ -57,6 +57,7 @@ var _prop_home := {}
 var _vfx_layer: Node3D
 var _spawned_vfx := {}
 var _move_velocity := 0.0
+var _dip_length := 0.18
 var _world_env: Environment
 var _key_light: DirectionalLight3D
 var _fill_light: OmniLight3D
@@ -299,8 +300,8 @@ func _apply_camera(scene: Dictionary) -> void:
 			away.y = 0.0
 			if away.length() < 0.01:
 				away = Vector3.BACK
-			pos = anchor - away.normalized() * 1.1 + Vector3(0, 0.55, 0)
-			look = anchor
+			pos = anchor - away.normalized() * 1.6 + Vector3(0, 0.70, 0)
+			look = anchor + Vector3(0, 0.08, 0)
 
 	# Framing continuity: keep the character on the same side of the frame
 	# unless the scene explicitly motivates a change.
@@ -329,6 +330,10 @@ func _apply_camera(scene: Dictionary) -> void:
 	if preset_name in ["wide", "medium", "close", "reaction", "ots", "front", "side", "three_quarter"]:
 		pos += stick.position
 		look += stick.position
+
+	# Caption safe zone follows the shot size.
+	if caption:
+		caption.position = Composition.caption_position(preset_name)
 
 	camera.position = pos
 	camera.look_at(look)
@@ -362,9 +367,11 @@ func _process(delta: float) -> void:
 			var pacing: Dictionary = scene.get("pacing", {})
 			transition = Composition.transition_for(str(pacing.get("category", "action")))
 		if transition == "dip":
+			var pacing: Dictionary = scene.get("pacing", {})
+			_dip_length = Composition.dip_seconds(float(scene.duration), str(pacing.get("category", "action")))
 			_dip = 1.0
 
-	_dip = maxf(0.0, _dip - delta / 0.18)
+	_dip = maxf(0.0, _dip - delta / maxf(0.05, _dip_length))
 	_fade.color.a = _dip
 
 	_blend = maxf(0.0, _blend - delta)
@@ -496,8 +503,27 @@ func _update_vfx(scene: Dictionary) -> void:
 		_spawned_vfx[i] = true
 		var fx := VFX.new()
 		fx.setup(type, color)
-		fx.position = Vector3(stick.position.x, 1.0, stick.position.z)
+		fx.position = _vfx_origin(cue)
 		_vfx_layer.add_child(fx)
+
+# Effects belong to the event, not always to the character's chest.
+func _vfx_origin(cue) -> Vector3:
+	var anchor := "character"
+	if typeof(cue) == TYPE_DICTIONARY:
+		anchor = str(cue.get("anchor", "character"))
+	match anchor:
+		"feet":
+			return stick.position + Vector3(0, 0.1, 0)
+		"mouth":
+			return stick.mouth_point()
+		"head":
+			return stick.eye_point()
+		_:
+			if anchor.begins_with("prop:"):
+				var node: Node3D = stage.get_prop(anchor.substr(5))
+				if node:
+					return node.global_position
+			return Vector3(stick.position.x, 1.0, stick.position.z)
 
 # Contacts: a gripped prop follows the hand, then returns home.
 func _update_contacts(scene: Dictionary, delta: float) -> void:
