@@ -9,7 +9,7 @@ from recipes.character import make_character, walk_frames
 from recipes.house import make_house
 from recipes.tree import make_tree
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "OUTPUT")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ASSETS")
 SCALE = 4
 
 

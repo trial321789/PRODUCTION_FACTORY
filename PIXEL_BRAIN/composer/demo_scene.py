@@ -12,7 +12,7 @@ from recipes.character import walk_frames
 from recipes.house import make_house
 from recipes.tree import make_tree
 
-OUT = os.path.join(ROOT, "OUTPUT", "scene_frames")
+OUT = os.path.join(ROOT, "FRAMES", "scene_frames")
 W, H = 180, 320
 
 
