@@ -1,7 +1,7 @@
 extends Node2D
 
 # =====================================================
-# KEYPOSE 2D RIG
+# KEYPOSE 2D RIG - "THE BANANA PEEL" (Format 08)
 # A real bone hierarchy posed frame by frame:
 #   hip -> torso -> neck -> head
 #   shoulder -> upper arm -> forearm -> hand
@@ -9,6 +9,7 @@ extends Node2D
 # Animation = key poses at times, interpolated with
 # per-segment easing (the way an animator works).
 # Angles in degrees: 0 = down, 90 = right, -90 = left.
+# Silent gag: no words.
 # =====================================================
 
 const INK := Color(0.08, 0.07, 0.09)
@@ -21,20 +22,33 @@ const BASE_POSE := {
 	"hipX": 0.0, "hipY": 0.0
 }
 
-# Slip-on-a-banana gag: notice, step, slip, fall, get up, shrug, laugh.
+const DURATION := 14.0
+
+# 0 eat -> toss -> slip (catch) -> relief -> slip again -> fall -> dizzy -> peel on head -> shrug
 const CLIP := [
 	{ "t": 0.0, "ease": "inOut", "pose": {} },
-	{ "t": 0.8, "ease": "inOut", "pose": { "H": 18.0, "T": 6.0, "uaL": -20.0, "uaR": 20.0 } },
-	{ "t": 1.2, "ease": "out", "pose": { "T": 12.0, "H": 22.0, "thL": 34.0, "shL": -14.0, "uaL": -28.0, "uaR": 28.0 } },
-	{ "t": 1.6, "ease": "snap", "pose": { "T": -24.0, "H": -8.0, "thL": 68.0, "shL": -28.0, "uaL": -140.0, "uaR": 140.0, "hipY": -20.0 } },
-	{ "t": 2.0, "ease": "out", "pose": { "T": -46.0, "H": -18.0, "thL": 88.0, "shL": -38.0, "uaL": -158.0, "uaR": 158.0, "hipY": -70.0, "hipX": -18.0 } },
-	{ "t": 2.6, "ease": "in", "pose": { "T": -68.0, "H": -8.0, "thL": 78.0, "shL": -18.0, "uaL": -120.0, "uaR": 120.0, "hipY": -96.0, "hipX": -26.0 } },
-	{ "t": 3.4, "ease": "inOut", "pose": { "T": -18.0, "H": 8.0, "thL": 38.0, "shL": 18.0, "uaL": -58.0, "uaR": 58.0, "hipY": -70.0, "hipX": -20.0 } },
-	{ "t": 4.2, "ease": "inOut", "pose": { "T": 4.0, "H": 0.0, "uaL": -14.0, "uaR": 14.0 } },
-	{ "t": 5.0, "ease": "back", "pose": { "T": 0.0, "H": -8.0, "uaL": -88.0, "uaR": 88.0, "faL": -38.0, "faR": 38.0 } },
-	{ "t": 6.4, "ease": "inOut", "pose": { "T": 0.0, "H": -12.0, "uaL": -112.0, "uaR": 112.0, "faL": -52.0, "faR": 52.0 } },
-	{ "t": 7.2, "ease": "inOut", "pose": {} },
-	{ "t": 8.0, "ease": "inOut", "pose": {} }
+	{ "t": 0.8, "ease": "out", "pose": { "H": -8.0, "uaR": 150.0, "faR": -70.0, "T": 2.0 } },
+	{ "t": 1.3, "ease": "inOut", "pose": { "H": -12.0, "uaR": 158.0, "faR": -84.0, "T": 3.0 } },
+	{ "t": 1.8, "ease": "inOut", "pose": { "H": -4.0, "uaR": 150.0, "faR": -66.0, "T": 1.0 } },
+	{ "t": 2.3, "ease": "inOut", "pose": { "H": -12.0, "uaR": 158.0, "faR": -84.0, "T": 3.0 } },
+	{ "t": 2.8, "ease": "snap", "pose": { "T": 10.0, "H": 6.0, "uaR": 96.0, "faR": 20.0 } },
+	{ "t": 3.3, "ease": "inOut", "pose": { "T": 0.0, "H": 0.0, "uaL": -40.0, "uaR": 40.0, "faL": -20.0, "faR": 20.0 } },
+	{ "t": 4.0, "ease": "inOut", "pose": { "hipX": 40.0, "thL": 22.0, "shL": -8.0, "thR": -16.0, "shR": 12.0, "uaL": -24.0, "uaR": 24.0 } },
+	{ "t": 4.6, "ease": "snap", "pose": { "T": -24.0, "H": -8.0, "thL": 68.0, "shL": -28.0, "uaL": -140.0, "uaR": 140.0, "hipY": -20.0, "hipX": 40.0 } },
+	{ "t": 5.0, "ease": "out", "pose": { "T": -34.0, "H": -14.0, "thL": 82.0, "shL": -34.0, "uaL": -156.0, "uaR": 156.0, "hipY": -52.0, "hipX": 44.0 } },
+	{ "t": 5.4, "ease": "inOut", "pose": { "T": -10.0, "H": 4.0, "thL": 10.0, "shL": 6.0, "thR": -8.0, "uaL": -120.0, "uaR": 120.0, "hipY": -14.0, "hipX": 48.0 } },
+	{ "t": 6.0, "ease": "inOut", "pose": { "T": 3.0, "H": -6.0, "uaL": -30.0, "uaR": 150.0, "faR": -70.0, "hipX": 48.0 } },
+	{ "t": 6.8, "ease": "inOut", "pose": { "T": 0.0, "H": 0.0, "uaL": -14.0, "uaR": 14.0, "hipX": 48.0 } },
+	{ "t": 7.6, "ease": "inOut", "pose": { "T": 6.0, "H": 6.0, "thL": 24.0, "shL": -8.0, "uaL": -30.0, "uaR": 30.0, "hipX": 56.0 } },
+	{ "t": 8.1, "ease": "snap", "pose": { "T": -30.0, "H": -12.0, "thL": 78.0, "shL": -32.0, "uaL": -150.0, "uaR": 150.0, "hipY": -34.0, "hipX": 58.0 } },
+	{ "t": 8.6, "ease": "out", "pose": { "T": -62.0, "H": -20.0, "thL": 96.0, "shL": -42.0, "uaL": -166.0, "uaR": 166.0, "hipY": -104.0, "hipX": 62.0 } },
+	{ "t": 9.3, "ease": "in", "pose": { "T": -76.0, "H": -10.0, "thL": 84.0, "shL": -20.0, "uaL": -128.0, "uaR": 128.0, "hipY": -120.0, "hipX": 64.0 } },
+	{ "t": 10.0, "ease": "inOut", "pose": { "T": -30.0, "H": 10.0, "thL": 44.0, "shL": 20.0, "uaL": -64.0, "uaR": 64.0, "hipY": -92.0, "hipX": 62.0 } },
+	{ "t": 10.8, "ease": "inOut", "pose": { "T": -6.0, "H": 14.0, "thL": 18.0, "shL": 8.0, "uaL": -40.0, "uaR": 40.0, "hipY": -60.0, "hipX": 60.0 } },
+	{ "t": 11.4, "ease": "snap", "pose": { "T": -4.0, "H": -16.0, "uaL": -26.0, "uaR": 26.0, "hipY": -58.0, "hipX": 60.0 } },
+	{ "t": 12.2, "ease": "inOut", "pose": { "T": 0.0, "H": 8.0, "uaR": 150.0, "faR": -80.0, "hipY": -58.0, "hipX": 60.0 } },
+	{ "t": 13.0, "ease": "back", "pose": { "T": 0.0, "H": -8.0, "uaL": -88.0, "uaR": 88.0, "faL": -38.0, "faR": 38.0, "hipY": -58.0, "hipX": 60.0 } },
+	{ "t": 14.0, "ease": "inOut", "pose": { "T": 0.0, "H": 0.0, "uaL": -60.0, "uaR": 60.0, "faL": -30.0, "faR": 30.0, "hipY": -58.0, "hipX": 60.0 } }
 ]
 
 var time := 0.0
@@ -42,7 +56,7 @@ var _pose := BASE_POSE.duplicate()
 
 func _process(delta: float) -> void:
 	time += delta
-	var clip_time: float = fmod(time, 8.0)
+	var clip_time: float = fmod(time, DURATION)
 	_pose = _sample(clip_time)
 	queue_redraw()
 
@@ -61,15 +75,15 @@ func _ease(u: float, mode: String) -> float:
 			return u * u * (3.0 - 2.0 * u)
 
 func _sample(t: float) -> Dictionary:
-	if t <= CLIP[0].t:
+	if t <= float(CLIP[0].t):
 		return _merged(CLIP[0].pose)
 
 	for i in range(1, CLIP.size()):
-		if t <= CLIP[i].t:
+		if t <= float(CLIP[i].t):
 			var a: Dictionary = CLIP[i - 1]
 			var b: Dictionary = CLIP[i]
-			var u: float = (t - a.t) / maxf(0.0001, b.t - a.t)
-			u = _ease(u, a.ease)
+			var u: float = (t - float(a.t)) / maxf(0.0001, float(b.t) - float(a.t))
+			u = _ease(u, str(a.ease))
 
 			var pa := _merged(a.pose)
 			var pb := _merged(b.pose)
@@ -90,23 +104,43 @@ func _dir(deg: float) -> Vector2:
 	var a := deg_to_rad(deg)
 	return Vector2(sin(a), cos(a))
 
-func _bone(from: Vector2, deg: float, length: float, width: float) -> Vector2:
-	var to := from + _dir(deg) * length
-	draw_line(from, to, INK, width, true)
-	draw_circle(to, width * 0.5, INK)
-	return to
+func _banana(pos: Vector2, rot: float) -> void:
+	draw_set_transform(pos, rot, Vector2.ONE)
+	draw_colored_polygon(PackedVector2Array([Vector2(-18, 0), Vector2(-6, -10), Vector2(10, -12), Vector2(20, -4), Vector2(10, 2), Vector2(-6, 6)]), Color(0.98, 0.86, 0.25))
+	draw_line(Vector2(-18, 0), Vector2(-24, -4), Color(0.4, 0.3, 0.12), 4.0)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+func _peel(pos: Vector2) -> void:
+	draw_set_transform(pos, 0.0, Vector2.ONE)
+	draw_colored_polygon(PackedVector2Array([Vector2(-24, 0), Vector2(0, -16), Vector2(6, 0)]), Color(0.95, 0.85, 0.3))
+	draw_colored_polygon(PackedVector2Array([Vector2(-2, 0), Vector2(16, -14), Vector2(26, 0)]), Color(0.9, 0.8, 0.25))
+	draw_colored_polygon(PackedVector2Array([Vector2(8, 0), Vector2(30, -8), Vector2(34, 4)]), Color(0.98, 0.9, 0.35))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _draw() -> void:
-	# Ground and a banana peel.
-	draw_rect(Rect2(0, 980, 720, 300), Color(0.82, 0.68, 0.5))
-	draw_line(Vector2(0, 980), Vector2(720, 980), Color(0.35, 0.26, 0.18), 6.0)
-	draw_set_transform(Vector2(300, 972), 0.2, Vector2.ONE)
-	draw_colored_polygon(PackedVector2Array([Vector2(-26, 0), Vector2(0, -16), Vector2(8, 0)]), Color(0.95, 0.85, 0.3))
-	draw_colored_polygon(PackedVector2Array([Vector2(6, 0), Vector2(26, -12), Vector2(30, 2)]), Color(0.9, 0.8, 0.25))
+	# ---- room ----
+	draw_rect(Rect2(0, 0, 720, 900), Color(0.52, 0.43, 0.58))
+	draw_rect(Rect2(0, 900, 720, 380), Color(0.82, 0.68, 0.5))
+	draw_rect(Rect2(0, 890, 720, 16), Color(0.4, 0.3, 0.24))
+
+	draw_rect(Rect2(100, 220, 140, 100), Color(0.35, 0.26, 0.2))
+	draw_rect(Rect2(110, 230, 120, 80), Color(0.82, 0.88, 0.78))
+
+	# Rug.
+	draw_set_transform(Vector2(380, 1130), 0.0, Vector2(2.8, 0.7))
+	draw_circle(Vector2.ZERO, 130, Color(0.62, 0.3, 0.28))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	# Plant.
+	draw_rect(Rect2(600, 830, 50, 70), Color(0.6, 0.34, 0.2))
+	for i in 5:
+		draw_set_transform(Vector2(625, 830), (i - 2) * 0.25, Vector2.ONE)
+		draw_colored_polygon(PackedVector2Array([Vector2(-10, 0), Vector2(10, 0), Vector2(0, -70)]), Color(0.22, 0.42, 0.26))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	var p := _pose
-	var hip := Vector2(390 + float(p.hipX), 900 + float(p.hipY))
+	var clip_time: float = fmod(time, DURATION)
+	var hip := Vector2(300 + float(p.hipX), 900 + float(p.hipY))
 	var torso := float(p.T)
 	var head_ang := torso + float(p.H)
 
@@ -114,7 +148,7 @@ func _draw() -> void:
 	var shoulder := hip + _dir(torso) * -120.0
 	var head := neck + _dir(head_ang) * -66.0
 
-	# Legs.
+	# ---- legs ----
 	var knee_l := hip + _dir(float(p.thL)) * 90.0
 	var foot_l := knee_l + _dir(float(p.thL) + float(p.shL)) * 88.0
 	var knee_r := hip + _dir(float(p.thR)) * 90.0
@@ -132,14 +166,16 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 9.0, INK)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	# Torso.
+	# ---- torso ----
 	draw_line(hip, neck, Color(0.95, 0.75, 0.15), 20.0, true)
+	draw_line(hip, neck, INK, 4.0, true)
 
-	# Arms.
+	# ---- arms ----
 	var elbow_l := shoulder + _dir(float(p.uaL)) * 78.0
 	var hand_l := elbow_l + _dir(float(p.uaL) + float(p.faL)) * 74.0
 	var elbow_r := shoulder + _dir(float(p.uaR)) * 78.0
 	var hand_r := elbow_r + _dir(float(p.uaR) + float(p.faR)) * 74.0
+
 	draw_line(shoulder, elbow_l, INK, 8.0, true)
 	draw_line(elbow_l, hand_l, INK, 8.0, true)
 	draw_line(shoulder, elbow_r, INK, 8.0, true)
@@ -147,12 +183,22 @@ func _draw() -> void:
 	draw_circle(hand_l, 7.0, PAPER)
 	draw_circle(hand_r, 7.0, PAPER)
 
-	# Head and face.
+	# ---- props ----
+	if clip_time < 2.9:
+		_banana(hand_r, -0.4)
+	elif clip_time < 11.4:
+		_peel(Vector2(300, 972))
+	elif clip_time < 12.2:
+		_peel(Vector2(head.x, head.y - 52))
+	elif clip_time < 13.0:
+		_peel(hand_r)
+
+	# ---- head ----
 	draw_circle(head, 56.0, PAPER)
 	draw_arc(head, 56.0, 0.0, TAU, 40, INK, 5.0, true)
 
 	var look := Vector2(clampf(head_ang / 45.0, -1.0, 1.0) * 10.0, 0.0)
-	var dizzy: float = 1.0 if float(p.hipY) < -60.0 else 0.0
+	var dizzy: float = 1.0 if float(p.hipY) < -70.0 else 0.0
 
 	for side in [-1, 1]:
 		var ex: Vector2 = head + Vector2(side * 20.0 + look.x, -10.0)
@@ -170,5 +216,8 @@ func _draw() -> void:
 
 	if dizzy > 0.5:
 		draw_arc(head + Vector2(0, 38), 12.0, 0.0, TAU, 20, INK, 4.0, true)
+		for i in 3:
+			var a: float = time * 5.0 + i * TAU / 3.0
+			draw_circle(head + Vector2(cos(a), sin(a)) * 84.0 + Vector2(0, -10), 5.0, Color(0.98, 0.86, 0.25))
 	else:
 		draw_arc(head + Vector2(0, 26), 14.0, 0.18 * PI, 0.82 * PI, 20, INK, 4.0, true)

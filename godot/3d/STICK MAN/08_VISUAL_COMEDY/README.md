@@ -27,8 +27,27 @@ A funny story told with zero narration: body language, props and timing only.
 - [x] Scene (`story_mop.json`)
 - [x] Render (`visual_comedy_mop.mp4` in this folder)
 
+## Keypose version - "The Banana Peel" (V1 rig)
+
+The fully rigged version: a bone hierarchy posed frame by frame
+(`TEST PROJECT/scripts/keypose_2d.gd`, scene `keypose_2d.tscn`).
+
+Story (14 s, silent):
+1. Eats a banana.
+2. Tosses the peel.
+3. Walks, slips - catches himself.
+4. Relief.
+5. Steps again, slips on the same peel, falls.
+6. Dizzy on the floor, peel lands on his head.
+7. Holds the peel, shrugs.
+
+Render: `TEST PROJECT/renders/08_visual_comedy/banana-slip-14s.mp4`
+(+ one collage JPEG in the same folder).
+
 ## Honest notes
 
 - The mop is thin and hard to read at small sizes.
 - The gag relies on the mess shrinking and returning; a clearer cause-effect
   (mop stuck to foot) would make it funnier.
+- In the keypose version the "lying" pose reads more like a deep crouch, and
+  the banana is a small blob at the mouth. Both are fixable in the pose data.
