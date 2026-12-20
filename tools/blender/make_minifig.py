@@ -1,8 +1,6 @@
-"""Headless Blender: cute LEGO-minifig-style voxel boy.
+"""Headless Blender: KUBINOS-style minifig.
 
-Big square head, tiny block body, stubby limbs, exaggerated bouncy walk.
-Same part names and clip names as the presentation expects.
-
+ONE main block (head + body), TWO arms, TWO legs, hair and a face.
 Run:
   blender --background --python tools/blender/make_minifig.py
 """
@@ -36,29 +34,26 @@ HAIR = mat("Hair", (0.32, 0.17, 0.08))
 PUPIL = mat("Pupil", (0.05, 0.03, 0.03))
 WHITE = mat("EyeWhite", (0.99, 0.98, 0.96))
 HOODIE = mat("Hoodie", (0.78, 0.1, 0.12))
-SHIRT = mat("Shirt", (0.96, 0.95, 0.93))
 JEANS = mat("Jeans", (0.18, 0.3, 0.52))
 SHOE = mat("Shoe", (0.8, 0.1, 0.12))
 SOLE = mat("Sole", (0.96, 0.95, 0.93))
 MOUTH = mat("Mouth", (0.42, 0.12, 0.12))
 BROW = mat("Brow", (0.24, 0.13, 0.06))
 
-# Minifig proportions: big head, tiny body. Total ~1.0.
+# One main block + arms + legs.
 J = {
-    "hips": (0, 0, 0.36), "spine": (0, 0, 0.44), "chest": (0, 0, 0.52),
-    "neck": (0, 0, 0.58), "head": (0, 0, 0.62), "head_top": (0, 0, 1.04),
+    "body": (0, 0, 0.28),
+    "body_top": (0, 0, 0.88),
+    "arm.L": (0.24, 0, 0.62),
+    "arm_end.L": (0.24, 0, 0.34),
+    "arm.R": (-0.24, 0, 0.62),
+    "arm_end.R": (-0.24, 0, 0.34),
+    "leg.L": (0.09, 0, 0.3),
+    "leg_end.L": (0.09, 0, 0.04),
+    "leg.R": (-0.09, 0, 0.3),
+    "leg_end.R": (-0.09, 0, 0.04),
 }
-for s, sign in (("L", -1), ("R", 1)):
-    J[f"shoulder.{s}"] = (sign * 0.17, 0, 0.54)
-    J[f"elbow.{s}"] = (sign * 0.23, 0, 0.42)
-    J[f"wrist.{s}"] = (sign * 0.25, 0, 0.32)
-    J[f"hand.{s}"] = (sign * 0.25, 0, 0.26)
-    J[f"thigh.{s}"] = (sign * 0.075, 0, 0.36)
-    J[f"knee.{s}"] = (sign * 0.075, 0, 0.2)
-    J[f"ankle.{s}"] = (sign * 0.075, 0, 0.08)
-    J[f"foot.{s}"] = (sign * 0.075, -0.09, 0.04)
 
-# ---------------------------------------------------------------- armature
 arm_data = bpy.data.armatures.new("MiniRig")
 arm = bpy.data.objects.new("MiniRig", arm_data)
 bpy.context.collection.objects.link(arm)
@@ -76,22 +71,13 @@ def bone(name, head, tail, parent=None):
     return b
 
 
-bone("root", (0, 0, 0), (0, 0, 0.15))
-bone("hips", J["hips"], J["spine"], "root")
-bone("spine", J["spine"], J["chest"], "hips")
-bone("chest", J["chest"], J["neck"], "spine")
-bone("neck", J["neck"], J["head"], "chest")
-bone("head", J["head"], J["head_top"], "neck")
+bone("root", (0, 0, 0), (0, 0, 0.12))
+bone("body", J["body"], J["body_top"], "root")
 for s in ("L", "R"):
-    bone(f"upper_arm.{s}", J[f"shoulder.{s}"], J[f"elbow.{s}"], "chest")
-    bone(f"forearm.{s}", J[f"elbow.{s}"], J[f"wrist.{s}"], f"upper_arm.{s}")
-    bone(f"hand.{s}", J[f"wrist.{s}"], J[f"hand.{s}"], f"forearm.{s}")
-    bone(f"thigh.{s}", J[f"thigh.{s}"], J[f"knee.{s}"], "hips")
-    bone(f"shin.{s}", J[f"knee.{s}"], J[f"ankle.{s}"], f"thigh.{s}")
-    bone(f"foot.{s}", J[f"ankle.{s}"], J[f"foot.{s}"], f"shin.{s}")
+    bone(f"arm.{s}", J[f"arm.{s}"], J[f"arm_end.{s}"], "body")
+    bone(f"leg.{s}", J[f"leg.{s}"], J[f"leg_end.{s}"], "body")
 bpy.ops.object.mode_set(mode="OBJECT")
 
-# ---------------------------------------------------------------- parts
 parts = []
 
 
@@ -109,35 +95,29 @@ def block(name, pos, size, bone_name, material):
     return ob
 
 
-# Head + face (huge).
-block("Head", (0, 0, 0.84), (0.46, 0.4, 0.4), "head", SKIN)
-block("Neck", (0, 0, 0.6), (0.1, 0.1, 0.06), "neck", SKIN)
-block("Hair", (0, 0.01, 1.06), (0.5, 0.44, 0.1), "head", HAIR)
-block("HairBack", (0, 0.2, 0.88), (0.48, 0.06, 0.42), "head", HAIR)
-block("HairFringe.L", (-0.13, -0.2, 0.99), (0.2, 0.05, 0.08), "head", HAIR)
-block("HairFringe.R", (0.13, -0.2, 0.99), (0.2, 0.05, 0.08), "head", HAIR)
-block("HairTuft", (0.05, -0.16, 1.1), (0.16, 0.12, 0.08), "head", HAIR)
+# ONE main block: head + body together.
+block("MainBlock", (0, 0, 0.58), (0.46, 0.42, 0.6), "body", SKIN)
+block("HoodiePanel", (0, -0.212, 0.42), (0.42, 0.02, 0.28), "body", HOODIE)
+block("HoodieSide.L", (-0.212, 0, 0.42), (0.02, 0.36, 0.28), "body", HOODIE)
+block("HoodieSide.R", (0.212, 0, 0.42), (0.02, 0.36, 0.28), "body", HOODIE)
+block("Hair", (0, 0, 0.9), (0.5, 0.46, 0.08), "body", HAIR)
+block("HairBack", (0, 0.22, 0.78), (0.48, 0.04, 0.26), "body", HAIR)
+block("HairFringe.L", (-0.12, -0.215, 0.85), (0.2, 0.03, 0.06), "body", HAIR)
+block("HairFringe.R", (0.12, -0.215, 0.85), (0.2, 0.03, 0.06), "body", HAIR)
 
 for s, sign in (("L", -1), ("R", 1)):
-    block(f"Eye.{s}", (sign * 0.1, -0.205, 0.86), (0.12, 0.02, 0.1), "head", WHITE)
-    block(f"Pupil.{s}", (sign * 0.1, -0.212, 0.86), (0.05, 0.02, 0.06), "head", PUPIL)
-    block(f"Brow.{s}", (sign * 0.1, -0.208, 0.95), (0.13, 0.02, 0.03), "head", BROW)
+    block(f"Eye.{s}", (sign * 0.11, -0.215, 0.66), (0.13, 0.02, 0.1), "body", WHITE)
+    block(f"Pupil.{s}", (sign * 0.11, -0.222, 0.66), (0.055, 0.02, 0.065), "body", PUPIL)
+    block(f"Brow.{s}", (sign * 0.11, -0.218, 0.76), (0.14, 0.02, 0.03), "body", BROW)
 
-block("Nose", (0, -0.21, 0.8), (0.04, 0.03, 0.03), "head", SKIN)
-block("Mouth", (0, -0.21, 0.73), (0.12, 0.02, 0.03), "head", MOUTH)
-
-# Tiny body - one single block.
-block("Hoodie", (0, 0, 0.47), (0.3, 0.2, 0.22), "chest", HOODIE)
+block("Nose", (0, -0.218, 0.6), (0.05, 0.03, 0.03), "body", SKIN)
+block("Mouth", (0, -0.218, 0.5), (0.14, 0.02, 0.03), "body", MOUTH)
 
 for s, sign in (("L", -1), ("R", 1)):
-    block(f"Arm.{s}", (sign * 0.22, 0, 0.4), (0.09, 0.1, 0.26), f"upper_arm.{s}", HOODIE)
-    block(f"Hand.{s}", (sign * 0.22, 0, 0.24), (0.1, 0.1, 0.1), f"hand.{s}", SKIN)
-
-block("Jeans.Waist", (0, 0, 0.34), (0.3, 0.18, 0.12), "hips", JEANS)
-for s, sign in (("L", -1), ("R", 1)):
-    block(f"Leg.{s}", (sign * 0.075, 0, 0.22), (0.11, 0.12, 0.3), f"thigh.{s}", JEANS)
-    block(f"Shoe.{s}", (sign * 0.075, -0.03, 0.05), (0.13, 0.22, 0.1), f"foot.{s}", SHOE)
-    block(f"Sole.{s}", (sign * 0.075, -0.03, 0.01), (0.135, 0.23, 0.03), f"foot.{s}", SOLE)
+    block(f"Arm.{s}", (sign * 0.24, 0, 0.48), (0.1, 0.12, 0.3), f"arm.{s}", HOODIE)
+    block(f"Leg.{s}", (sign * 0.09, 0, 0.17), (0.13, 0.14, 0.3), f"leg.{s}", JEANS)
+    block(f"Shoe.{s}", (sign * 0.09, -0.03, 0.05), (0.14, 0.24, 0.1), f"leg.{s}", SHOE)
+    block(f"Sole.{s}", (sign * 0.09, -0.03, 0.01), (0.145, 0.25, 0.03), f"leg.{s}", SOLE)
 
 # ---------------------------------------------------------------- shape keys
 def add_keys(ob, keys):
@@ -192,58 +172,48 @@ def make_action(name, keys):
 
 
 idle = make_action("Idle", [
-    (1, {"spine": (0.02, 0, 0), "head": (0, 0, 0), "upper_arm.L": (0, 0, 0.1), "upper_arm.R": (0, 0, -0.1)}),
-    (20, {"spine": (0.05, 0, 0.02), "head": (-0.05, 0.06, 0.04), "upper_arm.L": (0.05, 0, 0.12), "upper_arm.R": (-0.05, 0, -0.12)}),
-    (40, {"spine": (0.02, 0, 0), "head": (0, 0, 0), "upper_arm.L": (0, 0, 0.1), "upper_arm.R": (0, 0, -0.1)}),
+    (1, {"body": (0.02, 0, 0), "arm.L": (0, 0, 0.1), "arm.R": (0, 0, -0.1), "root": {"l": (0, 0, 0)}}),
+    (20, {"body": (0.04, 0.04, 0.02), "arm.L": (0.06, 0, 0.14), "arm.R": (-0.06, 0, -0.14), "root": {"l": (0, 0, 0.015)}}),
+    (40, {"body": (0.02, 0, 0), "arm.L": (0, 0, 0.1), "arm.R": (0, 0, -0.1), "root": {"l": (0, 0, 0)}}),
 ])
 
-# Big cute strides: long stretch front and back.
+# Cute minifig walk: long straight-leg stretch front and back, body bob.
 walk = make_action("Walk", [
-    (1, {"thigh.L": (0.9, 0, 0), "shin.L": (-0.25, 0, 0), "thigh.R": (-0.9, 0, 0), "shin.R": (0.35, 0, 0),
-         "upper_arm.L": (-0.8, 0, 0.1), "upper_arm.R": (0.8, 0, -0.1), "spine": (0.06, 0, 0), "root": {"l": (0, 0, 0.03)}}),
-    (8, {"thigh.L": (0.1, 0, 0), "shin.L": (-0.9, 0, 0), "thigh.R": (-0.1, 0, 0), "shin.R": (0.1, 0, 0),
-         "upper_arm.L": (0, 0, 0.1), "upper_arm.R": (0, 0, -0.1), "spine": (0.1, 0, 0), "root": {"l": (0, 0, 0.08)}}),
-    (15, {"thigh.L": (-0.9, 0, 0), "shin.L": (0.35, 0, 0), "thigh.R": (0.9, 0, 0), "shin.R": (-0.25, 0, 0),
-          "upper_arm.L": (0.8, 0, 0.1), "upper_arm.R": (-0.8, 0, -0.1), "spine": (0.06, 0, 0), "root": {"l": (0, 0, 0.03)}}),
-    (22, {"thigh.L": (-0.1, 0, 0), "shin.L": (0.1, 0, 0), "thigh.R": (0.1, 0, 0), "shin.R": (-0.9, 0, 0),
-          "upper_arm.L": (0, 0, 0.1), "upper_arm.R": (0, 0, -0.1), "spine": (0.1, 0, 0), "root": {"l": (0, 0, 0.08)}}),
-    (30, {"thigh.L": (0.9, 0, 0), "shin.L": (-0.25, 0, 0), "thigh.R": (-0.9, 0, 0), "shin.R": (0.35, 0, 0),
-          "upper_arm.L": (-0.8, 0, 0.1), "upper_arm.R": (0.8, 0, -0.1), "spine": (0.06, 0, 0), "root": {"l": (0, 0, 0.03)}}),
+    (1, {"leg.L": (0.85, 0, 0), "leg.R": (-0.85, 0, 0), "arm.L": (-0.7, 0, 0.1), "arm.R": (0.7, 0, -0.1), "body": (0.05, 0, 0.04), "root": {"l": (0, 0, 0.02)}}),
+    (8, {"leg.L": (0.0, 0, 0), "leg.R": (0.0, 0, 0), "arm.L": (0, 0, 0.1), "arm.R": (0, 0, -0.1), "body": (0.03, 0, 0), "root": {"l": (0, 0, 0.07)}}),
+    (15, {"leg.L": (-0.85, 0, 0), "leg.R": (0.85, 0, 0), "arm.L": (0.7, 0, 0.1), "arm.R": (-0.7, 0, -0.1), "body": (0.05, 0, -0.04), "root": {"l": (0, 0, 0.02)}}),
+    (22, {"leg.L": (0.0, 0, 0), "leg.R": (0.0, 0, 0), "arm.L": (0, 0, 0.1), "arm.R": (0, 0, -0.1), "body": (0.03, 0, 0), "root": {"l": (0, 0, 0.07)}}),
+    (30, {"leg.L": (0.85, 0, 0), "leg.R": (-0.85, 0, 0), "arm.L": (-0.7, 0, 0.1), "arm.R": (0.7, 0, -0.1), "body": (0.05, 0, 0.04), "root": {"l": (0, 0, 0.02)}}),
 ])
 
 run = make_action("Run", [
-    (1, {"thigh.L": (1.2, 0, 0), "shin.L": (-0.8, 0, 0), "thigh.R": (-1.0, 0, 0), "shin.R": (0.4, 0, 0),
-         "upper_arm.L": (-1.1, 0, 0.1), "upper_arm.R": (1.1, 0, -0.1), "spine": (0.18, 0, 0), "root": {"l": (0, 0, 0.1)}}),
-    (6, {"thigh.L": (0.1, 0, 0), "shin.L": (-1.2, 0, 0), "thigh.R": (0.2, 0, 0), "shin.R": (0, 0, 0),
-         "upper_arm.L": (0, 0, 0.1), "upper_arm.R": (0, 0, -0.1), "spine": (0.22, 0, 0), "root": {"l": (0, 0, 0.18)}}),
-    (11, {"thigh.L": (-1.0, 0, 0), "shin.L": (0.4, 0, 0), "thigh.R": (1.2, 0, 0), "shin.R": (-0.8, 0, 0),
-          "upper_arm.L": (1.1, 0, 0.1), "upper_arm.R": (-1.1, 0, -0.1), "spine": (0.18, 0, 0), "root": {"l": (0, 0, 0.1)}}),
-    (16, {"thigh.L": (0.2, 0, 0), "shin.L": (0, 0, 0), "thigh.R": (0.1, 0, 0), "shin.R": (-1.2, 0, 0),
-          "upper_arm.L": (0, 0, 0.1), "upper_arm.R": (0, 0, -0.1), "spine": (0.22, 0, 0), "root": {"l": (0, 0, 0.18)}}),
-    (20, {"thigh.L": (1.2, 0, 0), "shin.L": (-0.8, 0, 0), "thigh.R": (-1.0, 0, 0), "shin.R": (0.4, 0, 0),
-          "upper_arm.L": (-1.1, 0, 0.1), "upper_arm.R": (1.1, 0, -0.1), "spine": (0.18, 0, 0), "root": {"l": (0, 0, 0.1)}}),
+    (1, {"leg.L": (1.2, 0, 0), "leg.R": (-1.1, 0, 0), "arm.L": (-1.2, 0, 0.1), "arm.R": (1.2, 0, -0.1), "body": (0.2, 0, 0.06), "root": {"l": (0, 0, 0.06)}}),
+    (6, {"leg.L": (0.0, 0, 0), "leg.R": (0.2, 0, 0), "arm.L": (0, 0, 0.1), "arm.R": (0, 0, -0.1), "body": (0.24, 0, 0), "root": {"l": (0, 0, 0.16)}}),
+    (11, {"leg.L": (-1.1, 0, 0), "leg.R": (1.2, 0, 0), "arm.L": (1.2, 0, 0.1), "arm.R": (-1.2, 0, -0.1), "body": (0.2, 0, -0.06), "root": {"l": (0, 0, 0.06)}}),
+    (16, {"leg.L": (0.2, 0, 0), "leg.R": (0.0, 0, 0), "arm.L": (0, 0, 0.1), "arm.R": (0, 0, -0.1), "body": (0.24, 0, 0), "root": {"l": (0, 0, 0.16)}}),
+    (20, {"leg.L": (1.2, 0, 0), "leg.R": (-1.1, 0, 0), "arm.L": (-1.2, 0, 0.1), "arm.R": (1.2, 0, -0.1), "body": (0.2, 0, 0.06), "root": {"l": (0, 0, 0.06)}}),
 ])
 
 jump = make_action("Jump", [
-    (1, {"root": {"l": (0, 0, 0)}, "thigh.L": (0, 0, 0), "thigh.R": (0, 0, 0)}),
-    (4, {"root": {"l": (0, 0, -0.1)}, "thigh.L": (0.7, 0, 0), "thigh.R": (0.7, 0, 0), "shin.L": (-1.0, 0, 0), "shin.R": (-1.0, 0, 0), "spine": (0.22, 0, 0)}),
-    (8, {"root": {"l": (0, 0, 0.3)}, "thigh.L": (-0.3, 0, 0), "thigh.R": (-0.3, 0, 0), "spine": (-0.12, 0, 0), "upper_arm.L": (-1.6, 0, 0.6), "upper_arm.R": (-1.6, 0, -0.6)}),
-    (14, {"root": {"l": (0, 0, 0.12)}, "thigh.L": (0.3, 0, 0), "thigh.R": (0.3, 0, 0), "shin.L": (-0.4, 0, 0), "shin.R": (-0.4, 0, 0)}),
-    (17, {"root": {"l": (0, 0, -0.07)}, "thigh.L": (0.8, 0, 0), "thigh.R": (0.8, 0, 0), "shin.L": (-1.1, 0, 0), "shin.R": (-1.1, 0, 0), "spine": (0.24, 0, 0)}),
-    (24, {"root": {"l": (0, 0, 0)}, "thigh.L": (0, 0, 0), "thigh.R": (0, 0, 0), "shin.L": (0, 0, 0), "shin.R": (0, 0, 0), "spine": (0.02, 0, 0)}),
+    (1, {"root": {"l": (0, 0, 0)}, "leg.L": (0, 0, 0), "leg.R": (0, 0, 0), "body": (0, 0, 0)}),
+    (4, {"root": {"l": (0, 0, -0.08)}, "leg.L": (0.5, 0, 0), "leg.R": (0.5, 0, 0), "body": (0.15, 0, 0)}),
+    (8, {"root": {"l": (0, 0, 0.35)}, "leg.L": (-0.3, 0, 0), "leg.R": (-0.3, 0, 0), "body": (-0.1, 0, 0), "arm.L": (-1.6, 0, 0.5), "arm.R": (-1.6, 0, -0.5)}),
+    (14, {"root": {"l": (0, 0, 0.15)}, "leg.L": (0.3, 0, 0), "leg.R": (0.3, 0, 0), "body": (0.05, 0, 0)}),
+    (17, {"root": {"l": (0, 0, -0.06)}, "leg.L": (0.6, 0, 0), "leg.R": (0.6, 0, 0), "body": (0.18, 0, 0)}),
+    (24, {"root": {"l": (0, 0, 0)}, "leg.L": (0, 0, 0), "leg.R": (0, 0, 0), "body": (0.02, 0, 0)}),
 ])
 
 sit = make_action("Sit", [
-    (1, {"root": {"l": (0, 0, 0)}, "thigh.L": (0, 0, 0), "thigh.R": (0, 0, 0)}),
-    (10, {"root": {"l": (0, 0.1, -0.22)}, "thigh.L": (1.5, 0, 0), "thigh.R": (1.5, 0, 0), "shin.L": (-1.5, 0, 0), "shin.R": (-1.5, 0, 0), "spine": (0.15, 0, 0)}),
-    (30, {"root": {"l": (0, 0.1, -0.22)}, "thigh.L": (1.5, 0, 0), "thigh.R": (1.5, 0, 0), "shin.L": (-1.5, 0, 0), "shin.R": (-1.5, 0, 0), "spine": (0.15, 0, 0)}),
+    (1, {"root": {"l": (0, 0, 0)}, "leg.L": (0, 0, 0), "leg.R": (0, 0, 0)}),
+    (10, {"root": {"l": (0, 0.08, -0.2)}, "leg.L": (1.5, 0, 0), "leg.R": (1.5, 0, 0), "body": (0.12, 0, 0)}),
+    (30, {"root": {"l": (0, 0.08, -0.2)}, "leg.L": (1.5, 0, 0), "leg.R": (1.5, 0, 0), "body": (0.12, 0, 0)}),
 ])
 
 turn = make_action("Turn", [
-    (1, {"hips": (0, 0, 0), "spine": (0, 0, 0), "head": (0, 0, 0)}),
-    (10, {"hips": (0, 0.6, 0), "spine": (0, 0.3, 0), "head": (0, 0.4, 0)}),
-    (20, {"hips": (0, 1.0, 0), "spine": (0, 0.15, 0), "head": (0, -0.1, 0)}),
-    (30, {"hips": (0, 1.0, 0), "spine": (0, 0, 0), "head": (0, 0, 0)}),
+    (1, {"body": (0, 0, 0)}),
+    (10, {"body": (0, 0.5, 0)}),
+    (20, {"body": (0, 1.0, 0)}),
+    (30, {"body": (0, 1.0, 0)}),
 ])
 
 arm.animation_data.action = None
