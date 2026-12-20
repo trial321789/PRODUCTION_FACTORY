@@ -27,6 +27,7 @@ const ACTION_CLIPS := {
 
 var player: AnimationPlayer
 var current := ""
+var clip_map := {}
 
 func setup(model_path: String) -> Node3D:
 	var packed = load(model_path)
@@ -44,7 +45,8 @@ func play_action(action: String, blend := 0.3) -> void:
 	if player == null:
 		return
 
-	var clip: String = ACTION_CLIPS.get(action, "Idle")
+	var table: Dictionary = clip_map if not clip_map.is_empty() else ACTION_CLIPS
+	var clip: String = table.get(action, "Idle")
 	if not player.has_animation(clip):
 		return
 	if clip == current:

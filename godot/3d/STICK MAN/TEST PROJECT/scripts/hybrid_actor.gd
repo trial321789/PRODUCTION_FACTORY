@@ -32,6 +32,10 @@ var state := {
 
 var config := {}
 
+# Model and clip mapping are data-driven per project.
+var model_path := "res://assets/characters/RobotExpressive.glb"
+var clip_map := {}
+
 # Director interface (same surface as the stickman rig).
 var travel := 0.0
 var gaze_target := Vector3.ZERO
@@ -45,9 +49,10 @@ var _head_bone := -1
 
 func _ready() -> void:
 	_actor = ClipActor.new()
+	_actor.clip_map = clip_map
 	add_child(_actor)
 
-	var body = _actor.setup("res://assets/characters/RobotExpressive.glb")
+	var body = _actor.setup(model_path)
 	if body:
 		_fit_character(body, 2.0)
 
@@ -104,32 +109,27 @@ func _pick_action() -> String:
 	return "idle"
 
 func _fit_character(inst: Node3D, target_height: float) -> void:
-	var meshes: Array = []
-	_collect_meshes(inst, meshes)
+	var skeleton := _find_skeleton(inst)
+	if skeleton == null:
+		return
 
-	var box := AABB()
-	var first := true
-	for mi in meshes:
-		var mesh: MeshInstance3D = mi
-		var b: AABB = mesh.global_transform * mesh.get_aabb()
-		if first:
-			box = b
-			first = false
-		else:
-			box = box.merge(b)
+	var min_y := INF
+	var max_y := -INF
+	var min_x := INF
+	var max_x := -INF
+	for i in skeleton.get_bone_count():
+		var p: Vector3 = skeleton.global_transform * skeleton.get_bone_global_pose(i).origin
+		min_y = minf(min_y, p.y)
+		max_y = maxf(max_y, p.y)
+		min_x = minf(min_x, p.x)
+		max_x = maxf(max_x, p.x)
 
-	var h := box.size.y
+	var h := max_y - min_y
 	if h > 0.01:
 		var s := target_height / h
-		inst.scale = Vector3.ONE * s
-		inst.position.y = -box.position.y * s
-		inst.position.x = -box.get_center().x * s
-
-func _collect_meshes(node: Node, out: Array) -> void:
-	if node is MeshInstance3D:
-		out.append(node)
-	for child in node.get_children():
-		_collect_meshes(child, out)
+		inst.scale *= s
+		inst.position.y = -min_y * s
+		inst.position.x = -(min_x + max_x) * 0.5 * s
 
 func _find_skeleton(node: Node) -> Skeleton3D:
 	if node == null:
@@ -143,7 +143,13 @@ func _find_skeleton(node: Node) -> Skeleton3D:
 	return null
 
 func _find_bone(skeleton: Skeleton3D, wanted: String) -> int:
+	var contains := -1
 	for i in skeleton.get_bone_count():
-		if skeleton.get_bone_name(i).to_lower() == wanted.to_lower():
+		var n := skeleton.get_bone_name(i).to_lower()
+		if n == wanted.to_lower():
 			return i
+		if contains < 0 and n.contains(wanted.to_lower()):
+			contains = i
+	if contains >= 0:
+		return contains
 	return skeleton.get_bone_count() - 1

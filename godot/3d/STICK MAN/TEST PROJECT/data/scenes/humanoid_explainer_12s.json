@@ -1,0 +1,31 @@
+{
+  "title": "Why You Delay - humanoid explainer",
+  "actor": "hybrid",
+  "model": "res://assets/characters/Xbot.glb",
+  "clip_map": {
+    "idle": "idle",
+    "walk": "walk",
+    "run": "run",
+    "notice_right": "agree",
+    "reach": "agree",
+    "point": "agree",
+    "surprise": "headShake",
+    "shrug": "headShake",
+    "think": "sad_pose",
+    "overwhelmed": "sad_pose",
+    "laugh": "sneak_pose",
+    "sit": "sad_pose"
+  },
+  "fps": 30,
+  "resolution": [720, 1280],
+  "scenes": [
+    { "duration": 1.5, "action": "idle", "emotion": "neutral", "caption": "One task today.", "camera": "wide", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 1.5, "action": "notice_right", "emotion": "neutral", "caption": "Just one quick check.", "camera": "medium", "environment": "bedroom", "props": ["phone", "desk"] },
+    { "duration": 1.5, "action": "laugh", "emotion": "happy", "caption": "Five minutes later...", "camera": "close", "environment": "bedroom", "props": ["phone"] },
+    { "duration": 1.5, "action": "surprise", "emotion": "surprised", "caption": "Two hours gone.", "camera": "auto", "environment": "office", "props": ["clock"] },
+    { "duration": 1.5, "action": "think", "emotion": "thinking", "caption": "This is not laziness.", "camera": "auto", "environment": "abstract", "props": [] },
+    { "duration": 1.5, "action": "point", "emotion": "frustrated", "caption": "Your brain wants now.", "camera": "auto", "environment": "lab", "props": ["computer"] },
+    { "duration": 1.5, "action": "reach", "emotion": "happy", "caption": "Start with five minutes.", "camera": "auto", "environment": "office", "props": ["desk"] },
+    { "duration": 1.5, "action": "laugh", "emotion": "excited", "caption": "Motion creates motivation.", "camera": "wide", "environment": "park", "props": ["plant", "ball"] }
+  ]
+}
