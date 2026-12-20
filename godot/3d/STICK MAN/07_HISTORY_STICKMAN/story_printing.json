@@ -1,0 +1,15 @@
+{
+  "title": "The Printing Press",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "total_duration": 14.0,
+  "beats": [
+    { "duration": 2.0, "action": "idle", "emotion": "neutral", "caption": "Before 1440, one book took months.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.0, "room": "workshop", "shot": "wide" },
+    { "duration": 2.0, "action": "think", "emotion": "thinking", "caption": "Monks copied every page by hand.", "shout": "", "move_x": -20, "prop": "quill", "mess": 0.0, "room": "workshop", "shot": "close" },
+    { "duration": 2.0, "action": "surprise", "emotion": "surprised", "caption": "Then Gutenberg had an idea.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.0, "room": "workshop", "shot": "reaction" },
+    { "duration": 2.0, "action": "thumbs_up", "emotion": "happy", "caption": "Reusable letters. A press.", "shout": "", "move_x": 60, "prop": "none", "mess": 0.0, "room": "workshop", "shot": "medium" },
+    { "duration": 2.0, "action": "point", "emotion": "excited", "caption": "Hundreds of books at once.", "shout": "", "move_x": 90, "prop": "book", "mess": 0.0, "room": "workshop", "shot": "wide" },
+    { "duration": 2.0, "action": "laugh", "emotion": "happy", "caption": "Ideas spread faster than ever.", "shout": "", "move_x": 120, "prop": "none", "mess": 0.0, "room": "workshop", "shot": "medium" },
+    { "duration": 2.0, "action": "idle", "emotion": "happy", "caption": "That changed history.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.0, "room": "workshop", "shot": "wide" }
+  ]
+}

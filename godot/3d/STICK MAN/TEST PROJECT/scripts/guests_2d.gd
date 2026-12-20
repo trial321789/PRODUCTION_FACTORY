@@ -240,6 +240,38 @@ func _draw_room() -> void:
 		draw_rect(Rect2(60, 940, 120, 20), Color(0.4, 0.3, 0.2))
 		return
 
+	if _room == "workshop":
+		draw_rect(Rect2(0, 0, 720, 985), Color(0.52, 0.4, 0.28))
+		draw_rect(Rect2(0, 985, 720, 295), Color(0.42, 0.32, 0.22))
+		draw_rect(Rect2(0, 972, 720, 14), Color(0.3, 0.22, 0.15))
+
+		# Window.
+		draw_rect(Rect2(80, 180, 180, 140), Color(0.3, 0.22, 0.14))
+		draw_rect(Rect2(92, 192, 156, 116), Color(0.75, 0.85, 0.95))
+		draw_line(Vector2(170, 192), Vector2(170, 308), Color(0.3, 0.22, 0.14), 6.0)
+		draw_line(Vector2(92, 250), Vector2(248, 250), Color(0.3, 0.22, 0.14), 6.0)
+
+		# Shelf of books.
+		draw_rect(Rect2(420, 300, 230, 14), Color(0.35, 0.25, 0.15))
+		var book_cols := [Color(0.6, 0.25, 0.2), Color(0.25, 0.4, 0.55), Color(0.3, 0.5, 0.3), Color(0.7, 0.55, 0.2)]
+		for i in 7:
+			draw_rect(Rect2(432 + i * 30, 252 + (i % 2) * 8, 22, 48 - (i % 2) * 8), book_cols[i % 4])
+
+		# Printing press.
+		draw_rect(Rect2(540, 620, 140, 340), Color(0.3, 0.2, 0.12))
+		draw_rect(Rect2(560, 650, 100, 80), Color(0.2, 0.15, 0.1))
+		draw_rect(Rect2(590, 560, 40, 90), Color(0.4, 0.28, 0.15))
+		draw_rect(Rect2(600, 520, 20, 50), Color(0.5, 0.35, 0.2))
+		draw_rect(Rect2(556, 590, 108, 12), Color(0.45, 0.3, 0.18))
+
+		# Table with pages.
+		draw_rect(Rect2(60, 800, 280, 16), Color(0.45, 0.3, 0.16))
+		draw_rect(Rect2(76, 816, 10, 80), Color(0.35, 0.22, 0.12))
+		draw_rect(Rect2(314, 816, 10, 80), Color(0.35, 0.22, 0.12))
+		draw_rect(Rect2(110, 770, 64, 30), Color(0.95, 0.92, 0.85))
+		draw_rect(Rect2(220, 772, 52, 28), Color(0.9, 0.87, 0.8))
+		return
+
 	draw_rect(Rect2(0, 0, 720, 985), WALL)
 	draw_rect(Rect2(0, 985, 720, 295), FLOOR)
 	draw_rect(Rect2(0, 972, 720, 14), Color(0.95, 0.95, 0.92))
@@ -435,6 +467,13 @@ func _draw() -> void:
 		draw_circle(mid_hand + Vector2(-16, 0), 20, Color(0.35, 0.5, 0.85))
 		draw_circle(mid_hand + Vector2(16, -6), 18, Color(0.95, 0.6, 0.6))
 		draw_circle(mid_hand + Vector2(0, -18), 17, Color(0.95, 0.85, 0.35))
+	elif prop == "book":
+		draw_rect(Rect2(hand_r + Vector2(-18, -12), Vector2(36, 24)), Color(0.55, 0.22, 0.18))
+		draw_rect(Rect2(hand_r + Vector2(-14, -8), Vector2(28, 16)), Color(0.96, 0.93, 0.86))
+		draw_line(hand_r + Vector2(0, -8), hand_r + Vector2(0, 8), Color(0.55, 0.22, 0.18), 2.0)
+	elif prop == "quill":
+		draw_line(hand_r, hand_r + Vector2(14, -18), Color(0.95, 0.95, 0.9), 3.0)
+		draw_colored_polygon(PackedVector2Array([hand_r + Vector2(14, -18), hand_r + Vector2(26, -44), hand_r + Vector2(18, -16)]), Color(0.9, 0.6, 0.2))
 
 	# Sweat drops while panicking / cleaning.
 	if action in ["panic", "clean_wipe", "run_clean"]:
