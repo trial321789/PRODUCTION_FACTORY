@@ -92,27 +92,23 @@ func _draw() -> void:
 	for band in 22:
 		draw_rect(Rect2(0, 440.0 + band * 9.0, W, 1), Color(0.1, 0.05, 0.12, 0.45))
 
-	# Moon reflection: stacked rounded ellipses under the moon.
-	for band in 30:
-		var wy := 432.0 + band * 7.0
-		var t := band / 30.0
-		var half := 60.0 * (1.0 - t * 0.8)
-		var off := sin(time * 1.4 + band * 0.7) * 5.0
-		draw_set_transform(Vector2(184 + off, wy), 0.0, Vector2(half / 12.0, 0.7))
-		draw_circle(Vector2.ZERO, 12.0, Color(0.98, 0.66, 0.45, 0.5 * (1.0 - t * 0.7)))
-		draw_set_transform(Vector2(184 - off * 0.6, wy + 3.0), 0.0, Vector2(half * 0.55 / 12.0, 0.5))
-		draw_circle(Vector2.ZERO, 12.0, Color(1.0, 0.82, 0.58, 0.3 * (1.0 - t)))
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# Moon reflection: wiggling stripes, rounded profile (middle longest).
+	var bands := 11
+	for band in bands:
+		var u := (band + 0.5) / bands
+		var prof := sin(u * PI)
+		var halfw := 62.0 * prof
+		var wy := 436.0 + band * 9.0
+		var off := sin(time * 1.6 + band) * 5.0
+		draw_rect(Rect2(184 - halfw + off, wy, halfw * 2.0, 3), Color(0.95, 0.6, 0.45, 0.55))
+		draw_rect(Rect2(184 - halfw * 0.6 + off * 0.5, wy + 4, halfw * 1.2, 2), Color(1.0, 0.78, 0.55, 0.35))
 
-	# Tower light reflection: warm rounded dashes below the tower.
-	for i in 10:
-		var ry2 := 438.0 + fmod(i * 13.0, 80.0)
-		var rw2 := 10.0 + _hash(i + 3.0) * 18.0
-		var rx2 := 276.0 + sin(time * 2.0 + i) * 8.0
-		var fade := 1.0 - (ry2 - 438.0) / 90.0
-		draw_set_transform(Vector2(rx2, ry2), 0.0, Vector2(rw2 / 10.0, 0.5))
-		draw_circle(Vector2.ZERO, 10.0, Color(1.0, 0.82, 0.35, 0.5 * fade))
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	# Tower lights: 3 small dots matching the 3 windows.
+	for i in 3:
+		var dx := 276.0 - 12.0 + i * 10.0
+		var dy := 440.0 + sin(time * 2.2 + i) * 2.0
+		draw_circle(Vector2(dx, dy), 3.0, Color(1.0, 0.82, 0.35, 0.6))
+		draw_circle(Vector2(dx, dy + 8.0), 1.5, Color(1.0, 0.82, 0.35, 0.3))
 
 	# Small glints away from both reflections.
 	for i in 14:
