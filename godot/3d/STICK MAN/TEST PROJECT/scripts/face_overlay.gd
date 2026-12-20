@@ -30,6 +30,7 @@ class FaceDraw:
 	var curve := 0.0
 	var open := 0.0
 	var look := Vector2.ZERO
+	var blink := 1.0
 
 	func _draw() -> void:
 		var cx := 128.0
@@ -43,9 +44,12 @@ class FaceDraw:
 			var ex: float = cx + side * 42.0
 			var ey := cy - 8.0
 			var r := 24.0
-			draw_circle(Vector2(ex, ey), r, white)
-			var pr := 11.0 * clampf(eye, 0.3, 1.3)
-			draw_circle(Vector2(ex + look.x * 9.0, ey + look.y * 9.0), pr, ink)
+			if blink > 0.45:
+				draw_circle(Vector2(ex, ey), r, white)
+				var pr := 11.0 * clampf(eye, 0.3, 1.3)
+				draw_circle(Vector2(ex + look.x * 9.0, ey + look.y * 9.0), pr, ink)
+			else:
+				draw_line(Vector2(ex - 20.0, ey), Vector2(ex + 20.0, ey), ink, 5.0, true)
 
 		# Brows - asymmetric.
 		for side in [-1, 1]:
@@ -71,6 +75,13 @@ var _face: FaceDraw
 
 var _cur := { "eye": 1.0, "brow": 0.0, "lift": 0.0, "curve": 0.0, "open": 0.0 }
 var _target := { "eye": 1.0, "brow": 0.0, "lift": 0.0, "curve": 0.0, "open": 0.0 }
+var _blink_phase := -1.0
+var _blink_timer := 2.0
+var _seed := 3.3
+
+func _rand01() -> float:
+	_seed = fmod(_seed * 12.9898 + 78.233, 43758.5453)
+	return fmod(absf(sin(_seed) * 43758.5453), 1.0)
 
 func _ready() -> void:
 	_vp = SubViewport.new()
@@ -113,4 +124,19 @@ func _process(delta: float) -> void:
 	_face.lift = _cur.lift
 	_face.curve = _cur.curve
 	_face.open = _cur.open
+
+	# Irregular blink.
+	_blink_timer -= delta
+	if _blink_timer <= 0.0 and _blink_phase < 0.0:
+		_blink_phase = 0.0
+	if _blink_phase >= 0.0:
+		_blink_phase += delta / 0.14
+		if _blink_phase >= 1.0:
+			_blink_phase = -1.0
+			_blink_timer = 1.8 + _rand01() * 4.0
+	if _blink_phase >= 0.0:
+		_face.blink = 1.0 - sin(PI * clampf(_blink_phase, 0.0, 1.0)) * 0.95
+	else:
+		_face.blink = 1.0
+
 	_face.queue_redraw()

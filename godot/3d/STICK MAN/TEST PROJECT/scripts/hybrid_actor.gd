@@ -49,7 +49,7 @@ func _ready() -> void:
 
 	var body = _actor.setup("res://assets/characters/RobotExpressive.glb")
 	if body:
-		_fit_character(body, 1.8)
+		_fit_character(body, 2.0)
 
 	_skeleton = _find_skeleton(body)
 	if _skeleton:

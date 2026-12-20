@@ -25,8 +25,8 @@ const BLEND_TIME := 0.3
 const CAMERAS := {
 	"wide": { "pos": Vector3(0, 1.8, 5.6), "look": Vector3(0, 1.3, 0) },
 	"medium": { "pos": Vector3(0, 1.7, 4.4), "look": Vector3(0, 1.4, 0) },
-	"close": { "pos": Vector3(0, 1.95, 3.2), "look": Vector3(0, 2.05, 0) },
-	"reaction": { "pos": Vector3(0.5, 2.0, 3.0), "look": Vector3(0, 2.05, 0) },
+	"close": { "pos": Vector3(0, 1.9, 3.6), "look": Vector3(0, 2.0, 0) },
+	"reaction": { "pos": Vector3(0.45, 2.0, 3.4), "look": Vector3(0, 2.0, 0) },
 	"ots": { "pos": Vector3(1.3, 1.8, 2.4), "look": Vector3(0, 1.5, 0) },
 	"phone": { "pos": Vector3(0.95, 1.2, 0.8), "look": Vector3(1.4, 0.9, -0.5) },
 	"clock": { "pos": Vector3(-0.4, 2.55, -1.2), "look": Vector3(-1.3, 2.7, -2.87) },
@@ -38,7 +38,13 @@ const CAMERAS := {
 	"insert": { "pos": Vector3(1.4, 1.5, 1.1), "look": Vector3(1.4, 0.8, -0.55) },
 	# Conversation staging: both performers must fit with headroom.
 	"two_shot": { "pos": Vector3(0.0, 2.2, 7.2), "look": Vector3(-0.35, 1.55, 0) },
-	"over_shoulder": { "pos": Vector3(-1.5, 2.1, 4.2), "look": Vector3(0.8, 1.7, 0.2) }
+	"over_shoulder": { "pos": Vector3(-1.5, 2.1, 4.2), "look": Vector3(0.8, 1.7, 0.2) },
+	# Angle language: height, roll and profile carry emotion.
+	"low_angle": { "pos": Vector3(0, 0.6, 5.6), "look": Vector3(0, 1.9, 0) },
+	"high_angle": { "pos": Vector3(0, 3.8, 5.8), "look": Vector3(0, 1.4, 0) },
+	"dutch": { "pos": Vector3(0, 1.9, 4.2), "look": Vector3(0, 1.9, 0), "roll": 0.2 },
+	"profile_l": { "pos": Vector3(-4.0, 1.9, 1.0), "look": Vector3(0, 1.8, 0) },
+	"profile_r": { "pos": Vector3(4.0, 1.9, 1.0), "look": Vector3(0, 1.8, 0) }
 }
 
 var time := 0.0
@@ -282,7 +288,15 @@ func _auto_camera(scene: Dictionary) -> String:
 		return "clock"
 	if action == "overwhelmed" and props.has("tasks"):
 		return "tasks"
-	if emotion in ["surprised", "fear"]:
+	if emotion == "fear":
+		return "low_angle"
+	if emotion == "sad":
+		return "high_angle"
+	if emotion == "thinking":
+		return "profile_l"
+	if emotion == "frustrated":
+		return "dutch"
+	if emotion == "surprised":
 		return "reaction"
 	if emotion in ["happy", "laugh", "excited"]:
 		return "close"
@@ -357,6 +371,9 @@ func _apply_camera(scene: Dictionary) -> void:
 
 	camera.position = pos
 	camera.look_at(look)
+	var roll: float = float(preset.get("roll", 0.0))
+	if roll != 0.0:
+		camera.rotate_object_local(Vector3(0, 0, 1), roll)
 
 func _process(delta: float) -> void:
 	time += delta

@@ -1,0 +1,17 @@
+{
+  "title": "Camera and Emotion Study",
+  "actor": "hybrid",
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "scenes": [
+    { "duration": 1.5, "action": "idle", "emotion": "neutral", "caption": "WIDE / NEUTRAL", "camera": "wide", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 1.5, "action": "reach", "emotion": "happy", "caption": "CLOSE / HAPPY", "camera": "close", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "surprise", "emotion": "surprised", "caption": "REACTION / SURPRISE", "camera": "reaction", "environment": "office", "props": [] },
+    { "duration": 1.5, "action": "surprise", "emotion": "fear", "caption": "AUTO / FEAR", "camera": "auto", "environment": "office", "props": ["clock"] },
+    { "duration": 1.5, "action": "overwhelmed", "emotion": "sad", "caption": "AUTO / SAD", "camera": "auto", "environment": "bedroom", "props": ["tasks"] },
+    { "duration": 1.5, "action": "think", "emotion": "thinking", "caption": "AUTO / THINKING", "camera": "auto", "environment": "abstract", "props": [] },
+    { "duration": 1.5, "action": "point", "emotion": "frustrated", "caption": "AUTO / FRUSTRATED", "camera": "auto", "environment": "office", "props": ["desk"] },
+    { "duration": 1.5, "action": "laugh", "emotion": "excited", "caption": "WIDE / EXCITED", "camera": "wide", "environment": "park", "props": ["plant", "ball"] }
+  ]
+}
