@@ -1,4 +1,5 @@
 from pixel_brain import Canvas, Palette
+from styles import style_palette
 
 TREE_PALETTE = Palette({
     "trunk": "#5a3a22",
@@ -9,12 +10,13 @@ TREE_PALETTE = Palette({
 })
 
 
-def make_tree(seed=7, size=(64, 84)):
-    c = Canvas(size[0], size[1], TREE_PALETTE, seed)
+def make_tree(seed=7, size=(64, 84), style="retro"):
+    pal = style_palette(TREE_PALETTE, style)
+    c = Canvas(size[0], size[1], pal, seed)
     ground = size[1] - 4
 
-    c.rect(size[0] // 2 - 3, ground - 30, 6, 30, TREE_PALETTE.rgba("trunk"))
-    c.rect(size[0] // 2 - 3, ground - 30, 2, 30, TREE_PALETTE.rgba("trunk_dark"))
+    c.rect(size[0] // 2 - 3, ground - 30, 6, 30, pal.rgba("trunk"))
+    c.rect(size[0] // 2 - 3, ground - 30, 2, 30, pal.rgba("trunk_dark"))
 
     for _ in range(10):
         rx = c.rng.randint(8, 18)
@@ -22,7 +24,7 @@ def make_tree(seed=7, size=(64, 84)):
         cx = size[0] // 2 + c.rng.randint(-18, 18)
         cy = ground - 40 - c.rng.randint(0, 26)
         col = ["leaf", "leaf_light", "leaf_dark"][c.rng.randint(0, 2)]
-        c.ellipse(cx, cy, rx, ry, TREE_PALETTE.rgba(col))
+        c.ellipse(cx, cy, rx, ry, pal.rgba(col))
 
     c.outline((26, 18, 24, 255))
     return c
