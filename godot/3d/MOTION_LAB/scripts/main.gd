@@ -2,14 +2,26 @@ extends Node3D
 
 # =====================================================
 # HYBRID CHARACTER BASE
-# Natural body motion from a skinned character + clip,
-# expressive cartoon face from our acting system.
+# Natural body motion from a skinned character + clip
+# library, expressive cartoon face from our acting
+# system, blended between director actions.
 # =====================================================
 
+const ClipActor = preload("res://scripts/clip_actor.gd")
 const FaceOverlay = preload("res://scripts/face_overlay.gd")
+
+const BEATS := [
+	{ "t": 0.0, "action": "idle", "emotion": "neutral" },
+	{ "t": 2.5, "action": "reach", "emotion": "happy" },
+	{ "t": 5.0, "action": "surprise", "emotion": "surprised" },
+	{ "t": 7.0, "action": "sit", "emotion": "thinking" },
+	{ "t": 9.5, "action": "shrug", "emotion": "confused" },
+	{ "t": 12.0, "action": "laugh", "emotion": "laugh" }
+]
 
 var time := 0.0
 
+var _actor
 var _face
 var _skeleton: Skeleton3D
 var _head_bone := -1
@@ -17,14 +29,19 @@ var _head_bone := -1
 func _ready() -> void:
 	_setup_scene()
 
-	var body := _spawn("res://assets/CesiumMan.glb", Vector3(0, 0, 0), "Animation0", 0.85)
-	_skeleton = _find_skeleton(body)
+	_actor = ClipActor.new()
+	add_child(_actor)
+	var body = _actor.setup("res://assets/RobotExpressive.glb")
+	if body:
+		_fit_character(body, 1.8)
 
+	_skeleton = _find_skeleton(body)
 	if _skeleton:
-		_head_bone = _find_head_bone(_skeleton)
+		_head_bone = _find_bone(_skeleton, "Head")
 
 	_face = FaceOverlay.new()
 	add_child(_face)
+	_face.set_world_size(0.35)
 
 func _setup_scene() -> void:
 	var world := WorldEnvironment.new()
@@ -52,44 +69,42 @@ func _setup_scene() -> void:
 	add_child(floor_mesh)
 
 	var camera := Camera3D.new()
-	camera.position = Vector3(0, 1.1, 3.4)
+	camera.position = Vector3(0, 1.15, 2.9)
 	camera.current = true
 	add_child(camera)
-	camera.look_at(Vector3(0, 0.75, 0))
+	camera.look_at(Vector3(0, 0.95, 0))
 
-func _spawn(path: String, pos: Vector3, clip: String, speed: float) -> Node3D:
-	var packed = load(path)
-	if packed == null:
-		push_warning("Cannot load " + path)
-		return null
+func _fit_character(inst: Node3D, target_height: float) -> void:
+	var meshes: Array = []
+	_collect_meshes(inst, meshes)
 
-	var inst: Node3D = packed.instantiate()
-	inst.position = pos
-	add_child(inst)
+	var box := AABB()
+	var first := true
+	for mi in meshes:
+		var mesh: MeshInstance3D = mi
+		var b: AABB = mesh.global_transform * mesh.get_aabb()
+		if first:
+			box = b
+			first = false
+		else:
+			box = box.merge(b)
 
-	var player := _find_anim(inst)
-	if player:
-		var names := player.get_animation_list()
-		if not names.is_empty():
-			var chosen: String = clip if names.has(clip) else str(names[0])
-			var anim := player.get_animation(chosen)
-			if anim:
-				anim.loop_mode = Animation.LOOP_LINEAR
-			player.speed_scale = speed
-			player.play(chosen)
+	var h := box.size.y
+	if h > 0.01:
+		var s := target_height / h
+		inst.scale = Vector3.ONE * s
+		inst.position.y = -box.position.y * s
+		inst.position.x = -box.get_center().x * s
 
-	return inst
-
-func _find_anim(node: Node) -> AnimationPlayer:
-	if node is AnimationPlayer:
-		return node
+func _collect_meshes(node: Node, out: Array) -> void:
+	if node is MeshInstance3D:
+		out.append(node)
 	for child in node.get_children():
-		var found := _find_anim(child)
-		if found:
-			return found
-	return null
+		_collect_meshes(child, out)
 
 func _find_skeleton(node: Node) -> Skeleton3D:
+	if node == null:
+		return null
 	if node is Skeleton3D:
 		return node
 	for child in node.get_children():
@@ -98,36 +113,26 @@ func _find_skeleton(node: Node) -> Skeleton3D:
 			return found
 	return null
 
-func _find_head_bone(skeleton: Skeleton3D) -> int:
-	var last_neck := -1
+func _find_bone(skeleton: Skeleton3D, wanted: String) -> int:
 	for i in skeleton.get_bone_count():
-		var n := skeleton.get_bone_name(i).to_lower()
-		if n.contains("neck_joint_2"):
+		if skeleton.get_bone_name(i).to_lower() == wanted.to_lower():
 			return i
-		if n.contains("neck"):
-			last_neck = i
-	if last_neck >= 0:
-		return last_neck
 	return skeleton.get_bone_count() - 1
 
-func _expression_for(t: float) -> String:
-	if t < 2.0:
-		return "neutral"
-	if t < 3.5:
-		return "happy"
-	if t < 4.5:
-		return "surprised"
-	if t < 6.0:
-		return "sad"
-	if t < 7.5:
-		return "confused"
-	return "laugh"
+func _beat_for(t: float) -> Dictionary:
+	var current: Dictionary = BEATS[0]
+	for beat in BEATS:
+		if t >= float(beat.t):
+			current = beat
+	return current
 
 func _process(delta: float) -> void:
 	time += delta
 
-	if _face:
-		_face.set_expression(_expression_for(time))
-		if _skeleton and _head_bone >= 0:
-			var head_pos: Vector3 = _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
-			_face.global_position = head_pos + Vector3(0, 0.12, 0.12)
+	var beat := _beat_for(time)
+	_actor.play_action(beat.action, 0.3)
+	_face.set_expression(beat.emotion)
+
+	if _skeleton and _head_bone >= 0:
+		var head_pos: Vector3 = _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
+		_face.global_position = head_pos + Vector3(0, 0.05, 0.25)

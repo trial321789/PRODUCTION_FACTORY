@@ -7,8 +7,11 @@ and hosts the **hybrid character base**: natural body from a skinned character
 
 ## Contents
 
+- `RobotExpressive.glb` - skinned robot with 14 clips: Idle, Walking, Running,
+  Jump, Wave, Dance, Sitting, Standing, Yes, No, ThumbsUp, Punch, Death, WalkJump.
 - `CesiumMan.glb` - skinned humanoid with a walk clip.
 - `Fox.glb` - skinned fox with Survey / Walk / Run clips.
+- `scripts/clip_actor.gd` - maps director action names to clips and blends.
 - `scripts/face_overlay.gd` - 2D face drawn in a SubViewport, shown as a
   billboard on the character's head; blends between expression presets.
 

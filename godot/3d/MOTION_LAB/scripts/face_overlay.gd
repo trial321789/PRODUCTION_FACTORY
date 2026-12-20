@@ -95,6 +95,9 @@ func set_expression(name: String) -> void:
 	_target.curve = preset.curve
 	_target.open = preset.open
 
+func set_world_size(meters: float) -> void:
+	_sprite.pixel_size = meters / 256.0
+
 func set_look(x: float, y: float) -> void:
 	_face.look = Vector2(x, y)
 
