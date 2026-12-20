@@ -18,11 +18,22 @@ camera moves, depth and lighting.
 
 ## Spec
 
-- Engine: TEST PROJECT director with `"actor": "hybrid"` (or stickman + 3D stage).
-- Scene file: `scene.json` (this folder).
+- Engine: `TEST PROJECT/scenes/hybrid_2d3d.tscn`.
+  - 3D room + lights + camera: `scripts/hybrid_2d3d.gd` (uses `stage.gd`).
+  - 2D character drawn into a SubViewport: `scripts/hybrid_stickman.gd`.
+  - The 2D character is shown in the 3D world as a flat cutout (Sprite3D,
+    billboard disabled), so it reads as a cartoon sticker in a real set.
+- Camera: slow 3D push-in with a subtle drift.
+- Mood timeline: neutral -> wave -> surprised -> happy -> laugh.
 
 ## Status
 
 - [x] Spec
-- [ ] Scene
-- [ ] Render approved
+- [x] Scene (`hybrid_2d3d.tscn`)
+- [x] Render (`hybrid_2d_3d.mp4` in this folder + collage JPEG)
+
+## Honest notes
+
+- The 2D character is flat, so it does not receive 3D lighting or cast shadows.
+- One character, one room.
+- The face and limbs are simplified compared with format 01.
