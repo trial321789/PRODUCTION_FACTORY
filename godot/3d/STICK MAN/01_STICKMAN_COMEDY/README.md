@@ -26,5 +26,5 @@ Expression and timing do the work, not complex motion.
 ## Status
 
 - [x] Spec
-- [ ] Scene
-- [ ] Render approved
+- [x] Scene (2D flat renderer: `TEST PROJECT/scripts/comedy_2d.gd`)
+- [x] Render (`renders/comedy-01-2d-10s.mp4`)
