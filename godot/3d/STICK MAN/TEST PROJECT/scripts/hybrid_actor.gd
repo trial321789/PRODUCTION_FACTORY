@@ -113,6 +113,7 @@ func _fit_character(inst: Node3D, target_height: float) -> void:
 	if skeleton == null:
 		return
 
+	# Bone span (robust for most rigs).
 	var min_y := INF
 	var max_y := -INF
 	var min_x := INF
@@ -125,11 +126,39 @@ func _fit_character(inst: Node3D, target_height: float) -> void:
 		max_x = maxf(max_x, p.x)
 
 	var h := max_y - min_y
+
+	# If the bone-based scale is implausible, fall back to mesh bounds.
+	if h > 0.01:
+		var s_test := target_height / h
+		if s_test < 0.1 or s_test > 10.0:
+			h = _mesh_height(inst)
+
 	if h > 0.01:
 		var s := target_height / h
 		inst.scale *= s
 		inst.position.y = -min_y * s
 		inst.position.x = -(min_x + max_x) * 0.5 * s
+
+func _mesh_height(inst: Node3D) -> float:
+	var meshes: Array = []
+	_collect_meshes(inst, meshes)
+	var box := AABB()
+	var first := true
+	for mi in meshes:
+		var mesh: MeshInstance3D = mi
+		var b: AABB = mesh.global_transform * mesh.get_aabb()
+		if first:
+			box = b
+			first = false
+		else:
+			box = box.merge(b)
+	return box.size.y
+
+func _collect_meshes(node: Node, out: Array) -> void:
+	if node is MeshInstance3D:
+		out.append(node)
+	for child in node.get_children():
+		_collect_meshes(child, out)
 
 func _find_skeleton(node: Node) -> Skeleton3D:
 	if node == null:

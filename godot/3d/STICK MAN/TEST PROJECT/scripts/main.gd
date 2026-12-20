@@ -44,7 +44,8 @@ const CAMERAS := {
 	"high_angle": { "pos": Vector3(0, 3.8, 5.8), "look": Vector3(0, 1.4, 0) },
 	"dutch": { "pos": Vector3(0, 1.9, 4.2), "look": Vector3(0, 1.9, 0), "roll": 0.2 },
 	"profile_l": { "pos": Vector3(-4.0, 1.9, 1.0), "look": Vector3(0, 1.8, 0) },
-	"profile_r": { "pos": Vector3(4.0, 1.9, 1.0), "look": Vector3(0, 1.8, 0) }
+	"profile_r": { "pos": Vector3(4.0, 1.9, 1.0), "look": Vector3(0, 1.8, 0) },
+	"coin": { "pos": Vector3(-2.6, 0.7, 1.0), "look": Vector3(-1.4, 0.05, -0.5) }
 }
 
 var time := 0.0
@@ -376,6 +377,11 @@ func _apply_camera(scene: Dictionary) -> void:
 	# Caption safe zone follows the shot size.
 	if caption:
 		caption.position = Composition.caption_position(preset_name)
+
+	# Per-shot pull-back so different characters fit the same language.
+	var cam_zoom: float = float(scene.get("camera_zoom", 1.0))
+	if cam_zoom != 1.0:
+		pos = look + (pos - look) * cam_zoom
 
 	camera.position = pos
 	camera.look_at(look)

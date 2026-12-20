@@ -1,0 +1,121 @@
+﻿{
+    "title":  "The Lost Coin",
+    "actor":  "hybrid",
+    "model":  "res://assets/characters/RobotExpressive.glb",
+    "character":  "res://data/characters/worker_01.json",
+    "fps":  30,
+    "resolution":  [
+                       720,
+                       1280
+                   ],
+    "scenes":  [
+                   {
+                       "duration":  3.5,
+                       "action":  "idle",
+                       "emotion":  "neutral",
+                       "caption":  "A normal day.",
+                       "camera":  "wide",
+                       "camera_move":  "push",
+                       "environment":  "bedroom",
+                       "props":  [
+                                     "bed",
+                                     "lamp"
+                                 ],
+                       "camera_zoom":  1.6
+                   },
+                   {
+                       "duration":  4.0,
+                       "action":  "walk",
+                       "emotion":  "neutral",
+                       "caption":  "Then something shiny.",
+                       "camera":  "medium",
+                       "camera_move":  "pan",
+                       "environment":  "office",
+                       "props":  [
+                                     "desk",
+                                     "computer"
+                                 ],
+                       "camera_zoom":  1.5
+                   },
+                   {
+                       "duration":  3.5,
+                       "action":  "notice_right",
+                       "emotion":  "happy",
+                       "caption":  "A coin!",
+                       "camera":  "coin",
+                       "camera_move":  "push",
+                       "environment":  "office",
+                       "props":  [
+                                     "money",
+                                     "desk"
+                                 ],
+                       "camera_zoom":  1
+                   },
+                   {
+                       "duration":  3.5,
+                       "action":  "surprise",
+                       "emotion":  "surprised",
+                       "caption":  "But it slipped.",
+                       "camera":  "reaction",
+                       "camera_move":  "static",
+                       "environment":  "office",
+                       "props":  [
+                                     "money"
+                                 ],
+                       "camera_zoom":  1.5
+                   },
+                   {
+                       "duration":  4.0,
+                       "action":  "sit",
+                       "emotion":  "sad",
+                       "caption":  "Gone.",
+                       "camera":  "high_angle",
+                       "camera_move":  "static",
+                       "environment":  "bedroom",
+                       "props":  [
+                                     "bed"
+                                 ],
+                       "camera_zoom":  1.5
+                   },
+                   {
+                       "duration":  3.5,
+                       "action":  "shrug",
+                       "emotion":  "confused",
+                       "caption":  "No... wait.",
+                       "camera":  "close",
+                       "camera_move":  "push",
+                       "environment":  "bedroom",
+                       "props":  [
+                                     "money"
+                                 ],
+                       "camera_zoom":  1.4
+                   },
+                   {
+                       "duration":  3.5,
+                       "action":  "point",
+                       "emotion":  "excited",
+                       "caption":  "There it is!",
+                       "camera":  "low_angle",
+                       "camera_move":  "push",
+                       "environment":  "bedroom",
+                       "props":  [
+                                     "money"
+                                 ],
+                       "camera_zoom":  1.5
+                   },
+                   {
+                       "duration":  4.5,
+                       "action":  "laugh",
+                       "emotion":  "laugh",
+                       "caption":  "Mine again.",
+                       "camera":  "wide",
+                       "camera_move":  "pull",
+                       "environment":  "park",
+                       "props":  [
+                                     "plant",
+                                     "ball"
+                                 ],
+                       "camera_zoom":  1.6
+                   }
+               ]
+}
