@@ -8,6 +8,7 @@ extends Node3D
 # =====================================================
 
 const Stickman = preload("res://scripts/stickman.gd")
+const HybridActor = preload("res://scripts/hybrid_actor.gd")
 const Stage = preload("res://scripts/stage.gd")
 const Actions = preload("res://scripts/action_library.gd")
 const Motion = preload("res://scripts/motion_intelligence.gd")
@@ -42,13 +43,15 @@ const CAMERAS := {
 
 var time := 0.0
 
-var stick: Stickman
+var stick
 var camera: Camera3D
 var caption: RichTextLabel
 var stage: Node3D
 
 var _scenes: Array = []
 var _scene_file := DEFAULT_SCENE
+var _actor_type := "stickman"
+var _character_path := ""
 var _index := 0
 var _scene_time := 0.0
 var _prev_states := {}
@@ -89,8 +92,13 @@ func _ready() -> void:
 	_vfx_layer = Node3D.new()
 	add_child(_vfx_layer)
 
-	stick = Stickman.new()
 	_load_scenes()
+
+	if _actor_type == "hybrid":
+		stick = HybridActor.new()
+	else:
+		stick = Stickman.new()
+		_load_character(_character_path)
 	add_child(stick)
 
 	camera = Camera3D.new()
@@ -213,7 +221,8 @@ func _load_scenes() -> void:
 		return
 
 	_scenes = data.get("scenes", []) as Array
-	_load_character(str(data.get("character", "")))
+	_actor_type = str(data.get("actor", "stickman"))
+	_character_path = str(data.get("character", ""))
 
 func _load_character(path: String) -> void:
 	if path.is_empty():
@@ -307,7 +316,7 @@ func _apply_camera(scene: Dictionary) -> void:
 		var target_prop: Node3D = stage.get_prop(prop_name)
 		if target_prop:
 			var anchor := target_prop.global_position
-			var away := stick.position - anchor
+			var away: Vector3 = stick.position - anchor
 			away.y = 0.0
 			if away.length() < 0.01:
 				away = Vector3.BACK
@@ -443,7 +452,7 @@ func _sample_scene(scene: Dictionary, t: float) -> Dictionary:
 func _update_blocking(scene: Dictionary, delta: float) -> void:
 	var intent := str(scene.get("intent", ""))
 	var walking := str(scene.get("action", "")) == "walk" or intent.begins_with("walk") or intent in ["sit_down", "stand_up"]
-	var before := stick.position
+	var before: Vector3 = stick.position
 	var target := Vector3.ZERO
 	var has_target := false
 
@@ -462,19 +471,19 @@ func _update_blocking(scene: Dictionary, delta: float) -> void:
 		stick.position = stick.position.move_toward(target, _move_velocity * delta)
 
 	# Acting beats face the viewer; travel beats face where they are going.
-	var face := stick.rotation.y
+	var face: float = stick.rotation.y
 	var face_camera := intent in ["sit_down", "stand_up", "react_bad_news", "celebrate", "hold_phone", "sip_seated", "put_down_phone"]
 	if face_camera:
 		face = 0.0
 	elif has_target:
-		var dir := target - stick.position
+		var dir: Vector3 = target - stick.position
 		if dir.length() > 0.1:
 			face = atan2(dir.x, dir.z)
 	if face_camera or has_target:
 		stick.rotation.y = lerp_angle(stick.rotation.y, face, clampf(delta * 3.0, 0.0, 1.0))
 
 	# Gait distance = distance actually travelled, so a stance foot stays put.
-	var moved := before.distance_to(stick.position)
+	var moved: float = before.distance_to(stick.position)
 	stick.travel += moved
 	if walking and moved < delta * 0.05:
 		# Walking in place still cycles at a nominal cadence.
@@ -510,7 +519,7 @@ func _setup_partner(scene: Dictionary) -> void:
 	add_child(_partner)
 
 	# Stage them facing each other.
-	var to_main := stick.position - _partner.position
+	var to_main: Vector3 = stick.position - _partner.position
 	_partner.rotation.y = atan2(to_main.x, to_main.z)
 	stick.rotation.y = atan2(-to_main.x, -to_main.z)
 
@@ -539,7 +548,7 @@ func _update_partner(delta: float) -> void:
 		if dir.length() > 0.1:
 			_partner.rotation.y = lerp_angle(_partner.rotation.y, atan2(dir.x, dir.z), clampf(delta * 4.0, 0.0, 1.0))
 	else:
-		var to_main := stick.position - _partner.position
+		var to_main: Vector3 = stick.position - _partner.position
 		if to_main.length() > 0.1:
 			_partner.rotation.y = lerp_angle(_partner.rotation.y, atan2(to_main.x, to_main.z), clampf(delta * 2.0, 0.0, 1.0))
 

@@ -1,0 +1,14 @@
+{
+  "title": "The Robot's Day",
+  "actor": "hybrid",
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "scenes": [
+    { "duration": 2.0, "action": "idle", "emotion": "neutral", "caption": "A normal morning.", "camera": "medium", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 2.0, "action": "point", "emotion": "happy", "caption": "Time to work.", "camera": "medium", "environment": "office", "props": ["desk", "computer"] },
+    { "duration": 2.0, "action": "surprise", "emotion": "surprised", "caption": "Wait - the deadline!", "camera": "reaction", "environment": "office", "props": ["clock"] },
+    { "duration": 2.0, "action": "sit", "emotion": "thinking", "caption": "Okay. Deep breath.", "camera": "close", "environment": "office", "props": ["chair"] },
+    { "duration": 2.0, "action": "laugh", "emotion": "laugh", "caption": "Done. Celebrate!", "camera": "wide", "environment": "park", "props": ["plant", "ball"] }
+  ]
+}

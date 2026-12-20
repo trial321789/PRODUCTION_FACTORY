@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cgkg3m72c6ej2"
+
+[deps]
+
+files=["res://data/queue_v31.script.translation", "res://data/queue_v31.scenes.translation", "res://data/queue_v31.render.translation", "res://data/queue_v31.format.translation", "res://data/queue_v31.status.translation"]
+
+source_file="res://data/queue_v31.csv"
+dest_files=["res://data/queue_v31.script.translation", "res://data/queue_v31.scenes.translation", "res://data/queue_v31.render.translation", "res://data/queue_v31.format.translation", "res://data/queue_v31.status.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
