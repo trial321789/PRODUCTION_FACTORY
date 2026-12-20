@@ -24,6 +24,38 @@ const BASE_POSE := {
 
 const DURATION := 14.0
 
+# ---------------- "The Balloon" (20 s story) ----------------
+const BALLOON_DURATION := 20.0
+
+const BALLOON_CLIP := [
+	{ "t": 0.0, "ease": "inOut", "pose": {} },
+	{ "t": 1.5, "ease": "inOut", "pose": { "H": -10.0, "uaR": 150.0, "faR": -60.0, "T": 2.0 } },
+	{ "t": 2.8, "ease": "inOut", "pose": { "H": -12.0, "uaR": 152.0, "faR": -64.0, "T": 2.0 } },
+	{ "t": 3.2, "ease": "snap", "pose": { "T": -12.0, "H": -18.0, "uaL": -150.0, "uaR": 150.0, "thL": 30.0, "shL": -10.0 } },
+	{ "t": 4.2, "ease": "out", "pose": { "T": -8.0, "H": -22.0, "uaL": -160.0, "uaR": 160.0, "hipY": -12.0 } },
+	{ "t": 5.2, "ease": "snap", "pose": { "T": 6.0, "H": 10.0, "uaL": -40.0, "uaR": 40.0, "thL": 20.0, "shL": 10.0, "hipY": 6.0 } },
+	{ "t": 6.4, "ease": "inOut", "pose": { "T": 12.0, "H": 20.0, "uaL": -20.0, "uaR": 20.0, "hipY": 22.0 } },
+	{ "t": 8.0, "ease": "inOut", "pose": { "T": 10.0, "H": 16.0, "uaL": -16.0, "uaR": 16.0, "hipY": 28.0 } },
+	{ "t": 9.5, "ease": "inOut", "pose": { "T": 6.0, "H": 2.0, "uaL": -14.0, "uaR": 14.0, "hipY": 22.0 } },
+	{ "t": 10.6, "ease": "snap", "pose": { "H": -22.0, "T": 0.0, "uaL": -30.0, "uaR": 30.0, "hipY": 6.0 } },
+	{ "t": 11.6, "ease": "out", "pose": { "H": -26.0, "T": -2.0, "uaL": -80.0, "uaR": 80.0, "hipY": 0.0 } },
+	{ "t": 12.8, "ease": "back", "pose": { "H": -6.0, "T": 0.0, "uaL": -30.0, "uaR": 150.0, "faR": -70.0 } },
+	{ "t": 14.2, "ease": "inOut", "pose": { "T": 2.0, "H": 6.0, "uaL": 30.0, "faL": 40.0, "uaR": -30.0, "faR": -40.0 } },
+	{ "t": 16.2, "ease": "inOut", "pose": { "T": 0.0, "H": -12.0, "uaL": -100.0, "uaR": 100.0, "faL": -40.0, "faR": 40.0 } },
+	{ "t": 18.0, "ease": "inOut", "pose": { "H": -8.0, "uaR": 150.0, "faR": -60.0 } },
+	{ "t": 20.0, "ease": "inOut", "pose": { "H": -8.0, "uaR": 150.0, "faR": -60.0 } }
+]
+
+const BALLOON_CAPTIONS := [
+	{ "t": 0.0, "text": "A perfect day." },
+	{ "t": 3.0, "text": "Oh no!" },
+	{ "t": 4.2, "text": "Come back!" },
+	{ "t": 7.0, "text": "..." },
+	{ "t": 10.5, "text": "Huh?" },
+	{ "t": 12.8, "text": "Got you." },
+	{ "t": 16.0, "text": "Never again." }
+]
+
 # 0 eat -> toss -> slip (catch) -> relief -> slip again -> fall -> dizzy -> peel on head -> shrug
 const CLIP := [
 	{ "t": 0.0, "ease": "inOut", "pose": {} },
@@ -53,12 +85,50 @@ const CLIP := [
 
 var time := 0.0
 var _pose := BASE_POSE.duplicate()
+var _clip: Array = CLIP
+var _duration := DURATION
+var _story := "banana"
+var _caption: Label
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	for i in args.size():
+		if args[i] == "--story" and i + 1 < args.size():
+			_story = args[i + 1]
+
+	if _story == "balloon":
+		_clip = BALLOON_CLIP
+		_duration = BALLOON_DURATION
+
+	_caption = Label.new()
+	_caption.position = Vector2(60, 1170)
+	_caption.size = Vector2(600, 80)
+	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["Georgia", "Times New Roman", "serif"])
+	_caption.add_theme_font_override("font", font)
+	_caption.add_theme_font_size_override("font_size", 30)
+	_caption.add_theme_color_override("font_color", Color(1.0, 0.96, 0.88))
+	_caption.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.06))
+	_caption.add_theme_constant_override("outline_size", 9)
+	add_child(_caption)
 
 func _process(delta: float) -> void:
 	time += delta
-	var clip_time: float = fmod(time, DURATION)
+	var clip_time: float = fmod(time, _duration)
 	_pose = _sample(clip_time)
+	_caption.text = _caption_for(clip_time)
 	queue_redraw()
+
+func _caption_for(t: float) -> String:
+	if _story != "balloon":
+		return ""
+	var text := ""
+	for entry in BALLOON_CAPTIONS:
+		if t >= float(entry.t):
+			text = str(entry.text)
+	return text
 
 func _ease(u: float, mode: String) -> float:
 	u = clampf(u, 0.0, 1.0)
@@ -75,13 +145,13 @@ func _ease(u: float, mode: String) -> float:
 			return u * u * (3.0 - 2.0 * u)
 
 func _sample(t: float) -> Dictionary:
-	if t <= float(CLIP[0].t):
-		return _merged(CLIP[0].pose)
+	if t <= float(_clip[0].t):
+		return _merged(_clip[0].pose)
 
-	for i in range(1, CLIP.size()):
-		if t <= float(CLIP[i].t):
-			var a: Dictionary = CLIP[i - 1]
-			var b: Dictionary = CLIP[i]
+	for i in range(1, _clip.size()):
+		if t <= float(_clip[i].t):
+			var a: Dictionary = _clip[i - 1]
+			var b: Dictionary = _clip[i]
 			var u: float = (t - float(a.t)) / maxf(0.0001, float(b.t) - float(a.t))
 			u = _ease(u, str(a.ease))
 
@@ -92,7 +162,7 @@ func _sample(t: float) -> Dictionary:
 				out[key] = lerpf(float(pa[key]), float(pb[key]), u)
 			return out
 
-	return _merged(CLIP[CLIP.size() - 1].pose)
+	return _merged(_clip[_clip.size() - 1].pose)
 
 func _merged(pose: Dictionary) -> Dictionary:
 	var out := BASE_POSE.duplicate()
@@ -117,6 +187,38 @@ func _peel(pos: Vector2) -> void:
 	draw_colored_polygon(PackedVector2Array([Vector2(8, 0), Vector2(30, -8), Vector2(34, 4)]), Color(0.98, 0.9, 0.35))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
+func _balloon(pos: Vector2, color: Color) -> void:
+	var sway := sin(time * 1.8) * 6.0
+	draw_line(pos + Vector2(0, 42), pos + Vector2(sway, 110), Color(0.35, 0.28, 0.22), 2.0)
+	draw_set_transform(pos, 0.0, Vector2(1.0, 1.2))
+	draw_circle(Vector2.ZERO, 34, color)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	draw_colored_polygon(PackedVector2Array([pos + Vector2(-6, 40), pos + Vector2(6, 40), pos + Vector2(0, 48)]), color)
+	draw_circle(pos + Vector2(-12, -14), 6, Color(1, 1, 1, 0.35))
+
+func _draw_balloon_prop(t: float, hand_l: Vector2, hand_r: Vector2, head: Vector2) -> void:
+	var red := Color(0.88, 0.25, 0.28)
+	var pos := Vector2.ZERO
+
+	if t < 3.0:
+		pos = hand_r + Vector2(0, -110)
+	elif t < 8.0:
+		var u: float = _ease((t - 3.0) / 5.0, "out")
+		pos = (hand_r + Vector2(0, -110)).lerp(Vector2(520, 170), u) + Vector2(sin(time * 1.8) * 12, 0)
+	elif t < 11.5:
+		var u: float = _ease((t - 8.0) / 3.5, "inOut")
+		pos = Vector2(520, 170).lerp(head + Vector2(0, -74), u)
+	elif t < 13.0:
+		pos = head + Vector2(0, -74 + sin(time * 3.0) * 4.0)
+	elif t < 14.2:
+		pos = hand_r + Vector2(0, -100)
+	elif t < 18.0:
+		pos = (hand_l + hand_r) * 0.5 + Vector2(0, -70 + sin(time * 4.0) * 6.0)
+	else:
+		pos = hand_r + Vector2(0, -110)
+
+	_balloon(pos, red)
+
 func _draw() -> void:
 	# ---- room ----
 	draw_rect(Rect2(0, 0, 720, 900), Color(0.52, 0.43, 0.58))
@@ -139,7 +241,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	var p := _pose
-	var clip_time: float = fmod(time, DURATION)
+	var clip_time: float = fmod(time, _duration)
 	var hip := Vector2(300 + float(p.hipX), 900 + float(p.hipY))
 	var torso := float(p.T)
 	var head_ang := torso + float(p.H)
@@ -184,7 +286,9 @@ func _draw() -> void:
 	draw_circle(hand_r, 7.0, PAPER)
 
 	# ---- props ----
-	if clip_time < 2.9:
+	if _story == "balloon":
+		_draw_balloon_prop(clip_time, hand_l, hand_r, head)
+	elif clip_time < 2.9:
 		_banana(hand_r, -0.4)
 	elif clip_time < 11.4:
 		_peel(Vector2(300, 972))
