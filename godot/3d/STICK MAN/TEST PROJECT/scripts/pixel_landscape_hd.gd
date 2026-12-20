@@ -86,24 +86,43 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([Vector2(tx - 8, 428), Vector2(tx, 428 - th), Vector2(tx + 8, 428)]), Color(0.1, 0.06, 0.12))
 
 	# Water: dark river.
-	draw_rect(Rect2(0, 428, W, H - 428), Color(0.17, 0.08, 0.19))
+	draw_rect(Rect2(0, 428, W, H - 428), Color(0.15, 0.07, 0.17))
 
-	# Moon reflection: a tapering bright column under the sun only.
-	for band in 26:
-		var wy := 432.0 + band * 8.0
-		var t := band / 26.0
-		var half := 58.0 * (1.0 - t * 0.78)
-		var off := sin(time * 1.5 + band) * 4.0
-		draw_rect(Rect2(184 - half + off, wy, half * 2.0, 3), Color(0.97, 0.62, 0.42, 0.55 * (1.0 - t * 0.65)))
-		draw_rect(Rect2(184 - half * 0.5 + off * 0.6, wy + 3, half, 2), Color(1.0, 0.8, 0.55, 0.35 * (1.0 - t)))
+	# Dark ripple texture across the river.
+	for band in 22:
+		draw_rect(Rect2(0, 440.0 + band * 9.0, W, 1), Color(0.1, 0.05, 0.12, 0.45))
 
-	# Small glints away from the moon column.
+	# Moon reflection: stacked rounded ellipses under the moon.
+	for band in 30:
+		var wy := 432.0 + band * 7.0
+		var t := band / 30.0
+		var half := 60.0 * (1.0 - t * 0.8)
+		var off := sin(time * 1.4 + band * 0.7) * 5.0
+		draw_set_transform(Vector2(184 + off, wy), 0.0, Vector2(half / 12.0, 0.7))
+		draw_circle(Vector2.ZERO, 12.0, Color(0.98, 0.66, 0.45, 0.5 * (1.0 - t * 0.7)))
+		draw_set_transform(Vector2(184 - off * 0.6, wy + 3.0), 0.0, Vector2(half * 0.55 / 12.0, 0.5))
+		draw_circle(Vector2.ZERO, 12.0, Color(1.0, 0.82, 0.58, 0.3 * (1.0 - t)))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	# Tower light reflection: warm rounded dashes below the tower.
+	for i in 10:
+		var ry2 := 438.0 + fmod(i * 13.0, 80.0)
+		var rw2 := 10.0 + _hash(i + 3.0) * 18.0
+		var rx2 := 276.0 + sin(time * 2.0 + i) * 8.0
+		var fade := 1.0 - (ry2 - 438.0) / 90.0
+		draw_set_transform(Vector2(rx2, ry2), 0.0, Vector2(rw2 / 10.0, 0.5))
+		draw_circle(Vector2.ZERO, 10.0, Color(1.0, 0.82, 0.35, 0.5 * fade))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	# Small glints away from both reflections.
 	for i in 14:
 		var gx := fmod(i * 61.0 + sin(time + i) * 10.0, W)
-		if absf(gx - 184) < 62:
+		if absf(gx - 184) < 62 or absf(gx - 276) < 34:
 			continue
 		var gy := 450.0 + fmod(i * 29.0, 170.0)
-		draw_rect(Rect2(gx, gy, 6.0 + _hash(i) * 12.0, 2), Color(1.0, 0.78, 0.5, 0.2 + 0.15 * sin(time * 2.0 + i)))
+		draw_set_transform(Vector2(gx, gy), 0.0, Vector2(1.2 + _hash(i), 0.4))
+		draw_circle(Vector2.ZERO, 5.0, Color(1.0, 0.78, 0.5, 0.2 + 0.15 * sin(time * 2.0 + i)))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	# Foreground hill.
 	draw_colored_polygon(PackedVector2Array([Vector2(0, H), Vector2(0, 536), Vector2(80, 500), Vector2(180, 544), Vector2(280, 504), Vector2(W, 548), Vector2(W, H)]), Color(0.07, 0.04, 0.09))
@@ -117,3 +136,10 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([Vector2(tx - 24, 296), Vector2(tx, 276), Vector2(tx + 24, 296)]), Color(0.05, 0.03, 0.07))
 	for i in 3:
 		draw_rect(Rect2(tx - 12 + i * 10, 302, 6, 8), Color(1.0, 0.82, 0.35))
+
+	# Foreground grass tufts on the hill crest.
+	for i in 46:
+		var gx := fmod(i * 17.3, W)
+		var gy := 548.0 - absf(sin(gx * 0.02)) * 30.0 + 20.0
+		draw_line(Vector2(gx, gy + 12), Vector2(gx - 3, gy), Color(0.1, 0.06, 0.13), 2.0)
+		draw_line(Vector2(gx, gy + 12), Vector2(gx + 3, gy + 1), Color(0.1, 0.06, 0.13), 2.0)
