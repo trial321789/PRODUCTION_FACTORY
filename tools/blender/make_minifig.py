@@ -43,11 +43,11 @@ BROW = mat("Brow", (0.24, 0.13, 0.06))
 # One main block + arms + legs.
 J = {
     "body": (0, 0, 0.28),
-    "body_top": (0, 0, 0.88),
-    "arm.L": (0.24, 0, 0.62),
-    "arm_end.L": (0.24, 0, 0.34),
-    "arm.R": (-0.24, 0, 0.62),
-    "arm_end.R": (-0.24, 0, 0.34),
+    "body_top": (0, 0, 1.0),
+    "arm.L": (0.24, 0, 0.56),
+    "arm_end.L": (0.24, 0, 0.30),
+    "arm.R": (-0.24, 0, 0.56),
+    "arm_end.R": (-0.24, 0, 0.30),
     "leg.L": (0.09, 0, 0.3),
     "leg_end.L": (0.09, 0, 0.04),
     "leg.R": (-0.09, 0, 0.3),
@@ -95,26 +95,26 @@ def block(name, pos, size, bone_name, material):
     return ob
 
 
-# ONE main block: head + body together.
-block("MainBlock", (0, 0, 0.58), (0.46, 0.42, 0.6), "body", SKIN)
-block("HoodiePanel", (0, -0.212, 0.42), (0.42, 0.02, 0.28), "body", HOODIE)
-block("HoodieSide.L", (-0.212, 0, 0.42), (0.02, 0.36, 0.28), "body", HOODIE)
-block("HoodieSide.R", (0.212, 0, 0.42), (0.02, 0.36, 0.28), "body", HOODIE)
-block("Hair", (0, 0, 0.9), (0.5, 0.46, 0.08), "body", HAIR)
-block("HairBack", (0, 0.22, 0.78), (0.48, 0.04, 0.26), "body", HAIR)
-block("HairFringe.L", (-0.12, -0.215, 0.85), (0.2, 0.03, 0.06), "body", HAIR)
-block("HairFringe.R", (0.12, -0.215, 0.85), (0.2, 0.03, 0.06), "body", HAIR)
+# ONE main block: head + body together. Face = top 30%, body = bottom 70%.
+block("MainBlock", (0, 0, 0.64), (0.46, 0.42, 0.72), "body", SKIN)
+block("HoodiePanel", (0, -0.212, 0.53), (0.42, 0.02, 0.5), "body", HOODIE)
+block("HoodieSide.L", (-0.212, 0, 0.53), (0.02, 0.36, 0.5), "body", HOODIE)
+block("HoodieSide.R", (0.212, 0, 0.53), (0.02, 0.36, 0.5), "body", HOODIE)
+block("Hair", (0, 0, 1.02), (0.5, 0.46, 0.08), "body", HAIR)
+block("HairBack", (0, 0.22, 0.84), (0.48, 0.04, 0.3), "body", HAIR)
+block("HairFringe.L", (-0.12, -0.215, 0.96), (0.2, 0.03, 0.06), "body", HAIR)
+block("HairFringe.R", (0.12, -0.215, 0.96), (0.2, 0.03, 0.06), "body", HAIR)
 
 for s, sign in (("L", -1), ("R", 1)):
-    block(f"Eye.{s}", (sign * 0.11, -0.215, 0.66), (0.13, 0.02, 0.1), "body", WHITE)
-    block(f"Pupil.{s}", (sign * 0.11, -0.222, 0.66), (0.055, 0.02, 0.065), "body", PUPIL)
-    block(f"Brow.{s}", (sign * 0.11, -0.218, 0.76), (0.14, 0.02, 0.03), "body", BROW)
+    block(f"Eye.{s}", (sign * 0.11, -0.215, 0.89), (0.12, 0.02, 0.09), "body", WHITE)
+    block(f"Pupil.{s}", (sign * 0.11, -0.222, 0.89), (0.05, 0.02, 0.06), "body", PUPIL)
+    block(f"Brow.{s}", (sign * 0.11, -0.218, 0.955), (0.13, 0.02, 0.025), "body", BROW)
 
-block("Nose", (0, -0.218, 0.6), (0.05, 0.03, 0.03), "body", SKIN)
-block("Mouth", (0, -0.218, 0.5), (0.14, 0.02, 0.03), "body", MOUTH)
+block("Nose", (0, -0.218, 0.845), (0.045, 0.03, 0.025), "body", SKIN)
+block("Mouth", (0, -0.218, 0.805), (0.12, 0.02, 0.025), "body", MOUTH)
 
 for s, sign in (("L", -1), ("R", 1)):
-    block(f"Arm.{s}", (sign * 0.24, 0, 0.48), (0.1, 0.12, 0.3), f"arm.{s}", HOODIE)
+    block(f"Arm.{s}", (sign * 0.24, 0, 0.43), (0.1, 0.12, 0.26), f"arm.{s}", HOODIE)
     block(f"Leg.{s}", (sign * 0.09, 0, 0.17), (0.13, 0.14, 0.3), f"leg.{s}", JEANS)
     block(f"Shoe.{s}", (sign * 0.09, -0.03, 0.05), (0.14, 0.24, 0.1), f"leg.{s}", SHOE)
     block(f"Sole.{s}", (sign * 0.09, -0.03, 0.01), (0.145, 0.25, 0.03), f"leg.{s}", SOLE)
