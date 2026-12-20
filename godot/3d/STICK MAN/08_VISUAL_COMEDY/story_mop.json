@@ -1,0 +1,14 @@
+{
+  "title": "The Mop",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "total_duration": 12.0,
+  "beats": [
+    { "duration": 2.0, "action": "idle", "emotion": "neutral", "caption": "", "shout": "", "move_x": 0, "prop": "none", "mess": 1.0, "room": "living", "shot": "wide" },
+    { "duration": 2.0, "action": "clean_wipe", "emotion": "frustrated", "caption": "", "shout": "", "move_x": 90, "prop": "mop", "mess": 0.6, "room": "living", "shot": "medium" },
+    { "duration": 2.0, "action": "run_clean", "emotion": "surprised", "caption": "", "shout": "", "move_x": -110, "prop": "none", "mess": 0.25, "room": "living", "shot": "wide" },
+    { "duration": 2.0, "action": "surprise", "emotion": "surprised", "caption": "", "shout": "", "move_x": 0, "prop": "none", "mess": 0.9, "room": "living", "shot": "reaction" },
+    { "duration": 2.0, "action": "shrug", "emotion": "confused", "caption": "", "shout": "", "move_x": 0, "prop": "none", "mess": 0.9, "room": "living", "shot": "close" },
+    { "duration": 2.0, "action": "laugh", "emotion": "laugh", "caption": "", "shout": "", "move_x": 0, "prop": "none", "mess": 0.9, "room": "living", "shot": "wide" }
+  ]
+}
