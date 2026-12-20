@@ -1,11 +1,16 @@
 # MOTION LAB
 
-Tests real skeletal animation clips against the procedural stickman approach.
+Tests real skeletal animation clips against the procedural stickman approach,
+and hosts the **hybrid character base**: natural body from a skinned character
++ authored clip, expressive cartoon face from our own acting layer
+(`face_overlay.gd`, attached to the head bone).
 
 ## Contents
 
 - `CesiumMan.glb` - skinned humanoid with a walk clip.
 - `Fox.glb` - skinned fox with Survey / Walk / Run clips.
+- `scripts/face_overlay.gd` - 2D face drawn in a SubViewport, shown as a
+  billboard on the character's head; blends between expression presets.
 
 ## Sources and licences
 

@@ -48,7 +48,7 @@ Imported Khronos sample GLBs (CesiumMan humanoid walk, Fox walk) into
 arm swing and contact immediately - clearly less robotic than the procedural
 stickman. Trade-off: these clips come with no expressive face or acting system.
 
-Decision to make: migrate the director to skinned characters (natural motion,
-less acting control) or keep the stickman for expression and use skinned
-characters for locomotion only.
+Decision: **hybrid** - skinned body from clips + our expressive face overlay.
+Implemented as the base in `godot/3d/MOTION_LAB` (`face_overlay.gd` attached to
+the head bone, emotion presets blended over the clip-driven walk).
 
