@@ -39,6 +39,9 @@ var _caption: Label
 var _shout: Label
 var _cx := 360.0
 var _mess := 1.0
+var _room := "living"
+var _cam_zoom := 1.0
+var _cam_focus := Vector2(360, 640)
 
 var _cur := { "eye": 1.0, "brow": 0.0, "lift": 0.0, "curve": 0.0, "open": 0.0 }
 var _target := { "eye": 1.0, "brow": 0.0, "lift": 0.0, "curve": 0.0, "open": 0.0 }
@@ -50,10 +53,13 @@ func _ready() -> void:
 	_load_story()
 
 	_shout = _make_label(Vector2(30, 46), Vector2(660, 120), 44, Color(1.0, 0.85, 0.2), Color(0.45, 0.05, 0.05), 12)
-	add_child(_shout)
-
 	_caption = _make_label(Vector2(50, 1208), Vector2(620, 60), 27, Color(1, 1, 1), Color(0.05, 0.04, 0.06), 9)
-	add_child(_caption)
+
+	# UI lives on a CanvasLayer so camera zoom/pan never moves the text.
+	var ui := CanvasLayer.new()
+	ui.add_child(_shout)
+	ui.add_child(_caption)
+	add_child(ui)
 
 func _make_label(pos: Vector2, size: Vector2, font_size: int, color: Color, outline: Color, outline_size: int) -> Label:
 	var label := Label.new()
@@ -111,6 +117,29 @@ func _process(delta: float) -> void:
 	var target_x: float = 360.0 + float(beat.get("move_x", 0.0))
 	_cx = lerpf(_cx, target_x, 1.0 - exp(-3.2 * delta))
 	_mess = lerpf(_mess, float(beat.get("mess", 1.0)), 1.0 - exp(-2.2 * delta))
+	_room = str(beat.get("room", "living"))
+
+	# ---- camera: shot language with damped zoom and focus ----
+	var shot := str(beat.get("shot", "medium"))
+	var zoom_target := 1.0
+	var focus_target := Vector2(_cx, 640)
+	match shot:
+		"wide":
+			zoom_target = 0.9
+			focus_target = Vector2(360, 600)
+		"close":
+			zoom_target = 1.35
+			focus_target = Vector2(_cx, 650)
+		"reaction":
+			zoom_target = 1.55
+			focus_target = Vector2(_cx, 620)
+		"insert":
+			zoom_target = 1.6
+			focus_target = Vector2(585, 820) if _room == "hall" else Vector2(360, 1030)
+	_cam_zoom = lerpf(_cam_zoom, zoom_target, 1.0 - exp(-4.0 * delta))
+	_cam_focus = _cam_focus.lerp(focus_target, 1.0 - exp(-4.0 * delta))
+	scale = Vector2(_cam_zoom, _cam_zoom)
+	position = Vector2(360, 640) - _cam_focus * _cam_zoom
 
 	var preset: Dictionary = EXPRESSIONS.get(str(beat.get("emotion", "neutral")), EXPRESSIONS["neutral"])
 	_target.eye = preset.eye
@@ -189,6 +218,28 @@ func _draw_pile(pos: Vector2, sc: float) -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _draw_room() -> void:
+	if _room == "hall":
+		draw_rect(Rect2(0, 0, 720, 985), Color(0.56, 0.63, 0.72))
+		draw_rect(Rect2(0, 985, 720, 295), FLOOR)
+		draw_rect(Rect2(0, 972, 720, 14), Color(0.95, 0.95, 0.92))
+
+		# Front door.
+		draw_rect(Rect2(455, 360, 205, 630), Color(0.4, 0.26, 0.16))
+		draw_rect(Rect2(468, 374, 179, 602), Color(0.47, 0.31, 0.19))
+		draw_rect(Rect2(486, 392, 143, 150), Color(0.42, 0.27, 0.16))
+		draw_circle(Vector2(618, 700), 10, Color(0.85, 0.7, 0.3))
+
+		# Doorbell.
+		draw_rect(Rect2(672, 630, 26, 44), Color(0.3, 0.3, 0.34))
+		draw_circle(Vector2(685, 652), 7, Color(0.95, 0.85, 0.4))
+
+		# Coat rack.
+		draw_line(Vector2(120, 960), Vector2(120, 500), Color(0.35, 0.25, 0.15), 8)
+		draw_line(Vector2(78, 540), Vector2(162, 540), Color(0.35, 0.25, 0.15), 8)
+		draw_colored_polygon(PackedVector2Array([Vector2(132, 545), Vector2(186, 560), Vector2(176, 700), Vector2(146, 700)]), Color(0.72, 0.35, 0.32))
+		draw_rect(Rect2(60, 940, 120, 20), Color(0.4, 0.3, 0.2))
+		return
+
 	draw_rect(Rect2(0, 0, 720, 985), WALL)
 	draw_rect(Rect2(0, 985, 720, 295), FLOOR)
 	draw_rect(Rect2(0, 972, 720, 14), Color(0.95, 0.95, 0.92))
@@ -229,6 +280,9 @@ func _draw_room() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _draw_foreground() -> void:
+	if _room == "hall":
+		return
+
 	# Coffee table in the foreground (lower in frame = closer to camera).
 	draw_rect(Rect2(175, 1128, 370, 16), Color(0.45, 0.28, 0.16))
 	draw_rect(Rect2(190, 1144, 12, 58), Color(0.36, 0.22, 0.13))
@@ -431,4 +485,21 @@ func _draw() -> void:
 	else:
 		draw_arc(Vector2(fx, my + 10.0), 17.0 - _cur.curve * 7.0, 1.18 * PI, 1.82 * PI, 20, INK, 5.0 - _cur.curve, true)
 
+	if bool(beat.get("guest", false)):
+		_draw_guest(Vector2(540, 1100))
+
 	_draw_foreground()
+
+func _draw_guest(pos: Vector2) -> void:
+	var col := Color(0.25, 0.28, 0.38)
+	var head := pos + Vector2(0, -310)
+	draw_circle(head, 44, Color(0.9, 0.85, 0.8))
+	draw_arc(head, 44, 0.0, TAU, 32, col, 5.0, true)
+	draw_circle(head + Vector2(-13, -4), 4, col)
+	draw_circle(head + Vector2(13, -4), 4, col)
+	draw_arc(head + Vector2(0, 16), 12, 0.15 * PI, 0.85 * PI, 12, col, 3.0, true)
+	draw_line(pos + Vector2(0, -266), pos + Vector2(0, -150), col, 10.0, true)
+	draw_line(pos + Vector2(0, -150), pos + Vector2(-26, 0), col, 10.0, true)
+	draw_line(pos + Vector2(0, -150), pos + Vector2(26, 0), col, 10.0, true)
+	draw_line(pos + Vector2(0, -240), pos + Vector2(44, -285), col, 9.0, true)
+	draw_line(pos + Vector2(44, -285), pos + Vector2(76, -300), col, 9.0, true)
