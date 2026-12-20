@@ -1,0 +1,26 @@
+{
+  "title": "Blender Asset Base",
+  "actor": "hybrid",
+  "model": "res://assets/characters/blender_stickman.glb",
+  "clip_map": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "run": "Walk",
+    "notice_right": "Idle",
+    "reach": "Walk",
+    "point": "Walk",
+    "surprise": "Idle",
+    "shrug": "Idle",
+    "think": "Idle",
+    "overwhelmed": "Idle",
+    "laugh": "Walk",
+    "sit": "Idle"
+  },
+  "fps": 30,
+  "resolution": [720, 1280],
+  "scenes": [
+    { "duration": 3.0, "action": "idle", "emotion": "neutral", "caption": "A fresh start.", "camera": "wide", "camera_move": "push", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 4.0, "action": "walk", "emotion": "happy", "caption": "Walking is natural now.", "camera": "medium", "camera_move": "pan", "environment": "office", "props": ["desk", "computer"] },
+    { "duration": 3.0, "action": "surprise", "emotion": "surprised", "caption": "Made in Blender. Rendered in Godot.", "camera": "reaction", "camera_move": "push", "environment": "park", "props": ["plant", "ball"] }
+  ]
+}
