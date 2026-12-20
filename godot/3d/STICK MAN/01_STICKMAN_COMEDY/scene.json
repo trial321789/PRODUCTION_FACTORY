@@ -1,0 +1,13 @@
+{
+  "title": "We Need To Talk",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "character": "res://data/characters/worker_01.json",
+  "scenes": [
+    { "duration": 2.0, "action": "idle", "emotion": "neutral", "caption": "We need to talk.", "camera": "medium", "environment": "bedroom", "props": ["desk"] },
+    { "duration": 2.0, "action": "surprise", "emotion": "surprised", "caption": "Me? What did I do?", "camera": "reaction", "environment": "bedroom", "props": [] },
+    { "duration": 2.0, "action": "think", "emotion": "thinking", "caption": "Every mistake I ever made.", "camera": "close", "environment": "bedroom", "props": [] },
+    { "duration": 2.0, "action": "shrug", "emotion": "confused", "caption": "It was the group chat.", "camera": "medium", "environment": "bedroom", "props": ["phone", "desk"] },
+    { "duration": 2.0, "action": "laugh", "emotion": "laugh", "caption": "Never mind.", "camera": "wide", "environment": "bedroom", "props": ["bed", "lamp"] }
+  ]
+}
