@@ -196,10 +196,10 @@ func _process(delta: float) -> void:
 				target = maxf(target, blink)
 			_set_morph(mesh_name, key, target, delta)
 
-	_cam_pos = _cam_pos.lerp(phase.pos, 1.0 - exp(-2.5 * delta))
+	_cam_pos = _cam_pos.lerp(phase.look + (phase.pos - phase.look) * (1.0 if phase.ortho else 1.5), 1.0 - exp(-2.5 * delta))
 	_cam_look = _cam_look.lerp(phase.look, 1.0 - exp(-2.5 * delta))
 	_camera.position = _cam_pos
 	_camera.look_at(_cam_look)
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL if phase.ortho else Camera3D.PROJECTION_PERSPECTIVE
 	if phase.ortho:
-		_camera.size = 2.0
+		_camera.size = 3.0
