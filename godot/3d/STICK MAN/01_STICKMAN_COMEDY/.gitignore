@@ -1,0 +1,4 @@
+# Render outputs stay local (videos are not committed).
+*.mp4
+*.avi
+*_collage.jpg

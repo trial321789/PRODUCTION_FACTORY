@@ -1,0 +1,16 @@
+{
+  "title": "Guests Are Coming!",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "total_duration": 12.0,
+  "beats": [
+    { "duration": 1.5, "action": "idle", "emotion": "neutral", "caption": "Mom: Guests are coming in 5 minutes!", "shout": "GUESTS ARE COMING!", "move_x": 0, "prop": "none", "mess": 1.0 },
+    { "duration": 1.0, "action": "surprise", "emotion": "surprised", "caption": "WHAT?!", "shout": "", "move_x": 0, "prop": "none", "mess": 1.0 },
+    { "duration": 1.5, "action": "panic", "emotion": "fear", "caption": "The house is a MESS!", "shout": "", "move_x": -35, "prop": "none", "mess": 1.0 },
+    { "duration": 2.0, "action": "clean_wipe", "emotion": "frustrated", "caption": "Clean! Clean! Clean!", "shout": "", "move_x": 95, "prop": "mop", "mess": 0.55 },
+    { "duration": 2.0, "action": "run_clean", "emotion": "surprised", "caption": "Hide everything!!", "shout": "", "move_x": -105, "prop": "laundry", "mess": 0.25 },
+    { "duration": 1.0, "action": "hide_mess", "emotion": "thinking", "caption": "Perfect...", "shout": "", "move_x": -40, "prop": "none", "mess": 0.08 },
+    { "duration": 0.8, "action": "surprise", "emotion": "surprised", "caption": "DING DONG!", "shout": "", "move_x": 0, "prop": "none", "mess": 0.08 },
+    { "duration": 2.2, "action": "fake_calm", "emotion": "happy", "caption": "We were just relaxing.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.05 }
+  ]
+}
