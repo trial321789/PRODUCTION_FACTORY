@@ -109,4 +109,23 @@ if (frame !== null) {
     t = (t + Math.min(clock.getDelta(), 0.05)) % DURATION;
     renderAt(t);
   });
+
+  if (params.get('record') !== null) {
+    // Real-time canvas capture -> downloadable WebM (FFmpeg converts it).
+    const stream = canvas.captureStream(30);
+    const chunks = [];
+    const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ant-story.webm';
+      a.click();
+      document.title = 'recorded';
+    };
+    rec.start();
+    setTimeout(() => rec.stop(), DURATION * 1000 + 500);
+    document.title = 'recording';
+  }
 }
