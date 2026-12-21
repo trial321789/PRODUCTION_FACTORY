@@ -1,0 +1,17 @@
+{
+  "title": "Under The Rug",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "total_duration": 27.0,
+  "beats": [
+    { "duration": 3.0, "action": "idle", "emotion": "neutral", "caption": "Guests in five minutes.", "shout": "", "move_x": 0, "prop": "mop", "mess": 1.0, "room": "living", "shot": "wide" },
+    { "duration": 3.0, "action": "clean_wipe", "emotion": "frustrated", "caption": "Just clean it all.", "shout": "", "move_x": 80, "prop": "mop", "mess": 0.65, "room": "living", "shot": "medium" },
+    { "duration": 3.0, "action": "surprise", "emotion": "surprised", "caption": "The mop broke.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.65, "room": "living", "shot": "reaction" },
+    { "duration": 3.0, "action": "overwhelmed", "emotion": "sad", "caption": "No time...", "shout": "", "move_x": 0, "prop": "none", "mess": 0.8, "room": "living", "shot": "close" },
+    { "duration": 3.0, "action": "surprise", "emotion": "surprised", "caption": "DING DONG!", "shout": "", "move_x": 0, "prop": "none", "mess": 0.8, "room": "hall", "shot": "insert", "guest": true },
+    { "duration": 3.0, "action": "hide_mess", "emotion": "thinking", "caption": "Quick - under the rug!", "shout": "", "move_x": -30, "prop": "none", "mess": 0.1, "room": "living", "shot": "medium" },
+    { "duration": 3.0, "action": "fake_calm", "emotion": "happy", "caption": "Welcome! Come in!", "shout": "", "move_x": 0, "prop": "none", "mess": 0.1, "room": "living", "shot": "wide", "guest": true },
+    { "duration": 3.0, "action": "surprise", "emotion": "surprised", "caption": "The rug moved!", "shout": "", "move_x": 0, "prop": "none", "mess": 1.0, "room": "living", "shot": "reaction", "guest": true },
+    { "duration": 3.0, "action": "laugh", "emotion": "laugh", "caption": "We were just cleaning.", "shout": "", "move_x": 0, "prop": "none", "mess": 1.0, "room": "living", "shot": "medium", "guest": true }
+  ]
+}
