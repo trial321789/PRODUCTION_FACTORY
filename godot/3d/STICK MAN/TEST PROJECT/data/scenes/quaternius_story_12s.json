@@ -1,31 +1,104 @@
 {
-  "title": "Quaternius Mannequin Story",
-  "actor": "hybrid",
-  "model": "res://assets/characters/quaternius_mannequin.gltf",
-  "character": "res://data/characters/worker_01.json",
-  "clip_map": {
-    "idle": "Idle",
-    "walk": "Walk",
-    "run": "Jog_Fwd",
-    "notice_right": "Interact",
-    "reach": "PickUp_Table",
-    "point": "Punch_Jab",
-    "surprise": "Hit_Chest",
-    "shrug": "Idle_Talking",
-    "think": "Sitting_Talking",
-    "overwhelmed": "Sitting_Idle",
-    "laugh": "Dance",
-    "sit": "Sitting_Idle",
-    "jump": "Jump_Start"
-  },
-  "fps": 30,
-  "resolution": [720, 1280],
-  "scenes": [
-    { "duration": 2.0, "action": "idle", "emotion": "neutral", "caption": "A normal day.", "camera": "wide", "camera_zoom": 1.6, "environment": "bedroom", "props": ["bed", "lamp"] },
-    { "duration": 2.0, "action": "walk", "emotion": "neutral", "caption": "Then something moved.", "camera": "medium", "camera_zoom": 1.5, "camera_move": "pan", "environment": "office", "props": ["desk"] },
-    { "duration": 2.0, "action": "surprise", "emotion": "surprised", "caption": "What was that?", "camera": "reaction", "camera_zoom": 1.5, "environment": "office", "props": ["clock"] },
-    { "duration": 2.0, "action": "reach", "emotion": "happy", "caption": "Just a book.", "camera": "close", "camera_zoom": 1.5, "environment": "office", "props": ["book", "desk"] },
-    { "duration": 2.0, "action": "sit", "emotion": "thinking", "caption": "Time to rest.", "camera": "high_angle", "camera_zoom": 1.5, "environment": "bedroom", "props": ["chair"] },
-    { "duration": 2.0, "action": "laugh", "emotion": "laugh", "caption": "Or not!", "camera": "wide", "camera_zoom": 1.6, "environment": "park", "props": ["plant", "ball"] }
-  ]
+    "title":  "Quaternius Mannequin Story",
+    "actor":  "hybrid",
+    "model":  "res://assets/characters/quaternius_mannequin.gltf",
+    "character":  "res://data/characters/worker_01.json",
+    "clip_map":  {
+                     "idle":  "Idle",
+                     "walk":  "Walk",
+                     "run":  "Jog_Fwd",
+                     "notice_right":  "Interact",
+                     "reach":  "PickUp_Table",
+                     "point":  "Punch_Jab",
+                     "surprise":  "Hit_Chest",
+                     "shrug":  "Idle_Talking",
+                     "think":  "Sitting_Talking",
+                     "overwhelmed":  "Sitting_Idle",
+                     "laugh":  "Dance",
+                     "sit":  "Sitting_Idle",
+                     "jump":  "Jump_Start"
+                 },
+    "fps":  30,
+    "resolution":  [
+                       720,
+                       1280
+                   ],
+    "scenes":  [
+                   {
+                       "duration":  2.0,
+                       "action":  "idle",
+                       "emotion":  "neutral",
+                       "caption":  "A normal day.",
+                       "camera":  "medium",
+                       "camera_zoom":  1.6,
+                       "environment":  "bedroom",
+                       "props":  [
+                                     "bed",
+                                     "lamp"
+                                 ]
+                   },
+                   {
+                       "duration":  2.0,
+                       "action":  "walk",
+                       "emotion":  "neutral",
+                       "caption":  "Then something moved.",
+                       "camera":  "medium",
+                       "camera_zoom":  1.5,
+                       "camera_move":  "pan",
+                       "environment":  "office",
+                       "props":  [
+                                     "desk"
+                                 ]
+                   },
+                   {
+                       "duration":  2.0,
+                       "action":  "surprise",
+                       "emotion":  "surprised",
+                       "caption":  "What was that?",
+                       "camera":  "reaction",
+                       "camera_zoom":  1.5,
+                       "environment":  "office",
+                       "props":  [
+                                     "clock"
+                                 ]
+                   },
+                   {
+                       "duration":  2.0,
+                       "action":  "reach",
+                       "emotion":  "happy",
+                       "caption":  "Just a book.",
+                       "camera":  "close",
+                       "camera_zoom":  1.5,
+                       "environment":  "office",
+                       "props":  [
+                                     "book",
+                                     "desk"
+                                 ]
+                   },
+                   {
+                       "duration":  2.0,
+                       "action":  "sit",
+                       "emotion":  "thinking",
+                       "caption":  "Time to rest.",
+                       "camera":  "close",
+                       "camera_zoom":  1.5,
+                       "environment":  "bedroom",
+                       "props":  [
+                                     "chair"
+                                 ]
+                   },
+                   {
+                       "duration":  2.0,
+                       "action":  "laugh",
+                       "emotion":  "laugh",
+                       "caption":  "Or not!",
+                       "camera":  "medium",
+                       "camera_zoom":  1.6,
+                       "environment":  "park",
+                       "props":  [
+                                     "plant",
+                                     "ball"
+                                 ]
+                   }
+               ]
 }
