@@ -61,6 +61,7 @@ var _actor_type := "stickman"
 var _character_path := ""
 var _model_path := ""
 var _clip_map := {}
+var _face_overlay := true
 var _index := 0
 var _scene_time := 0.0
 var _prev_states := {}
@@ -110,6 +111,7 @@ func _ready() -> void:
 			stick.model_path = _model_path
 		if not _clip_map.is_empty():
 			stick.clip_map = _clip_map
+		stick.face_enabled = _face_overlay
 	else:
 		stick = Stickman.new()
 		_load_character(_character_path)
@@ -239,6 +241,7 @@ func _load_scenes() -> void:
 	_character_path = str(data.get("character", ""))
 	_model_path = str(data.get("model", ""))
 	_clip_map = data.get("clip_map", {}) as Dictionary
+	_face_overlay = bool(data.get("face_overlay", true))
 
 func _load_character(path: String) -> void:
 	if path.is_empty():

@@ -1,0 +1,35 @@
+{
+  "title": "Chibi Day",
+  "actor": "hybrid",
+  "model": "res://assets/characters/chibi.glb",
+  "character": "res://data/characters/worker_01.json",
+  "face_overlay": false,
+  "clip_map": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "run": "Walk",
+    "point": "Wave",
+    "notice_right": "Wave",
+    "reach": "Wave",
+    "surprise": "Jump",
+    "jump": "Jump",
+    "laugh": "Jump",
+    "shrug": "Idle",
+    "sit": "Idle",
+    "think": "Idle",
+    "overwhelmed": "Idle",
+    "hold": "Idle"
+  },
+  "fps": 30,
+  "resolution": [720, 1280],
+  "scenes": [
+    { "duration": 2.5, "action": "idle", "emotion": "neutral", "caption": "Meet the crew.", "camera": "medium", "camera_zoom": 1.5, "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 2.5, "action": "walk", "emotion": "neutral", "caption": "A morning stroll.", "camera": "medium", "camera_zoom": 1.5, "camera_move": "pan", "environment": "office", "props": ["desk"] },
+    { "duration": 2.5, "action": "point", "emotion": "happy", "caption": "Hello!", "camera": "reaction", "camera_zoom": 1.5, "environment": "office", "props": ["computer"] },
+    { "duration": 2.5, "action": "surprise", "emotion": "surprised", "caption": "Hop!", "camera": "reaction", "camera_zoom": 1.5, "environment": "office", "props": [] },
+    { "duration": 2.5, "action": "walk", "emotion": "happy", "caption": "Keep going.", "camera": "close", "camera_zoom": 1.5, "environment": "park", "props": ["plant"] },
+    { "duration": 2.5, "action": "point", "emotion": "excited", "caption": "Almost there.", "camera": "medium", "camera_zoom": 1.5, "environment": "park", "props": ["ball"] },
+    { "duration": 2.5, "action": "surprise", "emotion": "surprised", "caption": "Made it!", "camera": "close", "camera_zoom": 1.5, "environment": "park", "props": [] },
+    { "duration": 2.5, "action": "laugh", "emotion": "laugh", "caption": "Same time tomorrow.", "camera": "medium", "camera_zoom": 1.5, "environment": "bedroom", "props": ["bed"] }
+  ]
+}

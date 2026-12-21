@@ -35,6 +35,7 @@ var config := {}
 # Model and clip mapping are data-driven per project.
 var model_path := "res://assets/characters/RobotExpressive.glb"
 var clip_map := {}
+var face_enabled := true
 
 # Director interface (same surface as the stickman rig).
 var travel := 0.0
@@ -61,16 +62,17 @@ func _ready() -> void:
 	if _skeleton:
 		_head_bone = _find_bone(_skeleton, "Head")
 
-	_face = FaceOverlay.new()
-	add_child(_face)
-	_face.set_world_size(0.35)
+	if face_enabled:
+		_face = FaceOverlay.new()
+		add_child(_face)
+		_face.set_world_size(0.35)
 
 func set_expression(name: String) -> void:
 	if _face:
 		_face.set_expression(name)
 
 func eye_point() -> Vector3:
-	if _skeleton and _head_bone >= 0:
+	if _face and _skeleton and _head_bone >= 0:
 		return _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
 	return global_position + Vector3(0, 1.5, 0)
 
@@ -83,7 +85,7 @@ func grip_point() -> Node3D:
 func update(_time: float, _delta: float) -> void:
 	_actor.play_action(_pick_action(), 0.25)
 
-	if _skeleton and _head_bone >= 0:
+	if _face and _skeleton and _head_bone >= 0:
 		var head_pos: Vector3 = _skeleton.global_transform * _skeleton.get_bone_global_pose(_head_bone).origin
 		_face.global_position = head_pos + Vector3(0, 0.05, 0.25)
 
