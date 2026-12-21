@@ -66,6 +66,7 @@ var _scene_time := 0.0
 var _prev_states := {}
 var _blend := 0.0
 var _active_index := -1
+var _last_dbg := -1
 var _dip := 0.0
 var _last_framing := "center"
 var _fade: ColorRect
@@ -469,6 +470,10 @@ func _process(delta: float) -> void:
 	caption.modulate.a = clampf(minf(local / 0.25, (duration - local) / 0.25), 0.0, 1.0)
 
 	_apply_camera(scene)
+
+	if int(time) != _last_dbg:
+		_last_dbg = int(time)
+		print("DBG t=", int(time), " stick=", stick.position, " cam=", camera.position)
 	stage.set_parallax(camera.position.x)
 
 # Motion Intelligence intents replace a single action with a coordinated plan.

@@ -39,6 +39,8 @@ func setup(model_path: String) -> Node3D:
 	add_child(inst)
 
 	player = _find_anim(inst)
+	if player:
+		print("PLAYER ", player.name, " anims=", player.get_animation_list())
 	return inst
 
 func play_action(action: String, blend := 0.3) -> void:

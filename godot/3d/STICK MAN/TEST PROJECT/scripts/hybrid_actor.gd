@@ -55,6 +55,7 @@ func _ready() -> void:
 	var body = _actor.setup(model_path)
 	if body:
 		_fit_character(body, 2.0)
+		_fix_culling(body)
 
 	_skeleton = _find_skeleton(body)
 	if _skeleton:
@@ -135,9 +136,17 @@ func _fit_character(inst: Node3D, target_height: float) -> void:
 
 	if h > 0.01:
 		var s := target_height / h
+		print("FIT ", inst.name, " bones=", skeleton.get_bone_count(), " h=", h, " scale=", s, " head_y=", max_y)
 		inst.scale *= s
 		inst.position.y = -min_y * s
 		inst.position.x = -(min_x + max_x) * 0.5 * s
+
+func _fix_culling(inst: Node3D) -> void:
+	var meshes: Array = []
+	_collect_meshes(inst, meshes)
+	for mi in meshes:
+		var mesh: MeshInstance3D = mi
+		mesh.extra_cull_margin = 100.0
 
 func _mesh_height(inst: Node3D) -> float:
 	var meshes: Array = []
