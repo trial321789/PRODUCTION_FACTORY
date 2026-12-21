@@ -7,11 +7,6 @@
   html, body { margin: 0; height: 100%; background: #04060c; overflow: hidden; }
   #stage { position: absolute; inset: 0; display: grid; place-items: center; }
   canvas { width: min(100vw, 56.25vh); height: auto; aspect-ratio: 9 / 16; display: block; }
-  #caption {
-    position: absolute; left: 0; right: 0; bottom: 8%; text-align: center;
-    font: 24px Georgia, serif; color: #f6ecd8; opacity: 0;
-    text-shadow: 0 2px 8px #000; pointer-events: none;
-  }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
@@ -19,7 +14,6 @@
 </head>
 <body>
 <div id="stage"><canvas id="c"></canvas></div>
-<div id="caption"></div>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
