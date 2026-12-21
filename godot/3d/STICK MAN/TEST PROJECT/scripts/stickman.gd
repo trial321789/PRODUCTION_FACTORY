@@ -69,6 +69,18 @@ var _emo_hip := 0.0
 var _emo_arm := 0.0
 var _emo_head := 0.0
 var _force_blink := false
+
+# Spring state [value, velocity] - physical follow-through instead of plain damping.
+var _sp_head_yaw := [0.0, 0.0]
+var _sp_head_pitch := [0.0, 0.0]
+var _sp_chest := [0.0, 0.0]
+var _sp_arm_r := [0.0, 0.0]
+
+func _spring(s: Array, target: float, stiffness: float, damping: float, dt: float) -> float:
+	s[1] += (target - s[0]) * stiffness * dt
+	s[1] *= exp(-damping * dt)
+	s[0] += s[1] * dt
+	return s[0]
 var _eyes: Array = []
 var _brows: Array = []
 var _mouths := {}
@@ -496,8 +508,8 @@ func update(time: float, delta: float) -> void:
 		gaze_local = _head.global_basis.inverse() * (gaze_target - eye_point())
 		pitch_target += clampf(-gaze_local.y * 0.30, -0.30, 0.30)
 	var yaw_target: float = float(state.look_x) + clampf(gaze_local.x * 0.45, -0.45, 0.45)
-	_head_yaw = _damp(_head_yaw, yaw_target, 8.0, delta)
-	_head_pitch = _damp(_head_pitch, pitch_target, 10.0, delta)
+	_head_yaw = _spring(_sp_head_yaw, yaw_target, 150.0, 11.0, delta)
+	_head_pitch = _spring(_sp_head_pitch, pitch_target, 170.0, 12.0, delta)
 	_head.rotation.y = _head_yaw + _noise(time * 0.45, 4.4) * 0.015
 	_head.rotation.x = _head_pitch
 	_head.rotation.z = _noise(time * 0.9, 8.8) * 0.02 + state.laugh * 0.1 + weight * 0.012 + state.startle * sin(time * 31.0) * 0.012
