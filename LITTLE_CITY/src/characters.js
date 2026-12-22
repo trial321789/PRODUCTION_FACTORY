@@ -120,11 +120,13 @@ export function createCharacter(scene, config = {}) {
 
   // Head.
   const headG = new THREE.Group();
-  headG.position.set(0, 0.395, 0);
+  headG.position.set(0, 0.466, 0);
   bodyG.add(headG);
 
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.038, 0.05, 10), skin);
-  neck.position.y = -0.025;
+  // Longer neck: visible skin band between torso top (0.36) and skull
+  // bottom (0.39) so head tilts pivot naturally instead of grinding the torso.
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.04, 0.13, 10), skin);
+  neck.position.y = -0.055;
   headG.add(neck);
 
   const skull = new THREE.Mesh(GEO.head, skin);
@@ -305,7 +307,7 @@ export function createCharacter(scene, config = {}) {
       root.rotation.set(p.fall * 1.35, p.yaw + p.spin * Math.PI * 2, 0);
 
       // --- Head look-at (eyes + head turn toward the target) ---
-      headWorld.set(p.pos[0], p.pos[1] + p.jump * 0.24 + 0.44, p.pos[2]);
+      headWorld.set(p.pos[0], p.pos[1] + p.jump * 0.24 + 0.51, p.pos[2]);
       const dx = p.look[0] - headWorld.x;
       const dy = p.look[1] - headWorld.y;
       const dz = p.look[2] - headWorld.z;

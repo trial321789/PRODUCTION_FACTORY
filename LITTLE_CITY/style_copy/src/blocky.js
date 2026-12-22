@@ -66,9 +66,16 @@ export function createBlockyPoliceman(scene) {
   const armR = makeArm(1);
   g.add(bodyG);
 
+  // Neck: visible gap between torso top (1.15) and head bottom (1.32) —
+  // the head pivots on this for tilts and funny reactions. Neck belongs to
+  // the body part group so it pops in with the torso during the build.
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.26, 12), skin);
+  neck.castShadow = true;
+  add(neck, bodyG, 0, 1.23, 0);
+
   // --- Head (square, like the reference) ---
   const headG = new THREE.Group();
-  headG.position.set(0, 1.15, 0);
+  headG.position.set(0, 1.32, 0);
   const skull = add(box(0.54, 0.52, 0.48, skin), headG, 0, 0.26, 0);
   skull.castShadow = true;
   for (const s of [-1, 1]) add(box(0.06, 0.14, 0.12, skin), headG, s * 0.29, 0.24, 0); // ears
@@ -99,7 +106,7 @@ export function createBlockyPoliceman(scene) {
 
   // --- Cap (separate part for the build sequence) ---
   const capG = new THREE.Group();
-  capG.position.set(0, 1.15, 0);
+  capG.position.set(0, 1.32, 0);
   const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.31, 0.16, 18), navy);
   add(capTop, capG, 0, 0.55, 0);
   const brim = add(box(0.42, 0.035, 0.24, dark), capG, 0, 0.48, 0.26);
@@ -108,7 +115,7 @@ export function createBlockyPoliceman(scene) {
 
   // --- Astronaut helmet (space scene prop) ---
   const helmet = new THREE.Group();
-  helmet.position.set(0, 1.41, 0);
+  helmet.position.set(0, 1.58, 0);
   const dome = new THREE.Mesh(
     new THREE.SphereGeometry(0.36, 20, 14),
     new THREE.MeshStandardMaterial({ color: 0xbfe6ff, roughness: 0.15, transparent: true, opacity: 0.28 })
@@ -135,10 +142,13 @@ export function createBlockyPoliceman(scene) {
       const hunch = pose.hunch ?? 0;
       g.position.y = (pose.floatY ?? 0) + Math.sin(t * 2) * 0.012 * (1 - hunch);
       bodyG.rotation.x = 0.38 * hunch;
+      const tilt = pose.tilt ?? 0;
       headG.rotation.x = 0.3 * hunch + Math.sin(t * 0.9) * 0.02;
-      capG.rotation.x = 0.3 * hunch;
+      headG.rotation.z = tilt * (1 + 0.25 * Math.sin(t * 2.4)) + Math.sin(t * 0.9) * 0.02 * (1 - hunch);
+      headG.rotation.y = pose.lookYaw ?? 0;
+      capG.rotation.set(headG.rotation.x, headG.rotation.y, headG.rotation.z);
       helmet.visible = !!pose.helmet;
-      if (helmet.visible) helmet.position.y = 1.41 - 0.1 * hunch;
+      if (helmet.visible) helmet.position.y = 1.58 - 0.1 * hunch;
       armL.shoulder.rotation.z = -1.25 * out + 0.12 * Math.sin(t * 2);
       armR.shoulder.rotation.z = 1.25 * out + 2.5 * wave;
       armR.fore.rotation.z = 0.3 * wave + Math.sin(t * 9) * 0.3 * wave;

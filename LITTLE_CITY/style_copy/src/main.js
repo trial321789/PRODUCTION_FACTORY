@@ -49,11 +49,11 @@ const caption = new Caption(camera);
 // Hook checklist pills (left side, pop in staggered).
 const pills = [
   { sprite: makePill('✗ BLENDER', { bg: '#e23b3b', fg: '#ffffff', fontPx: 56 }), y: 1.78 },
-  { sprite: makePill('✗ ANIMATION SOFTWARE', { bg: '#e23b3b', fg: '#ffffff', w: 768, fontPx: 50 }), y: 1.38 },
-  { sprite: makePill('✓ JUST SENTENCES + CODE', { bg: '#7fe07f', fg: '#123512', w: 768, fontPx: 50 }), y: 0.98 },
+  { sprite: makePill('✗ ANIMATION SOFTWARE', { bg: '#e23b3b', fg: '#ffffff', w: 768, fontPx: 40 }), y: 1.38 },
+  { sprite: makePill('✓ JUST SENTENCES + CODE', { bg: '#7fe07f', fg: '#123512', w: 768, fontPx: 40 }), y: 0.98 },
 ];
 for (const p of pills) {
-  p.sprite.position.set(-0.38, p.y, 0.62);
+  p.sprite.position.set(-0.42, p.y, 0.9);
   p.sprite.scale.multiplyScalar(0.52);
   p.baseScale = p.sprite.scale.clone();
   p.sprite.material.depthTest = false; // UI overlay pill: always on top
@@ -85,15 +85,15 @@ const CAPTIONS = [
 const BUILD = [
   { part: cop.parts.legs, t0: 3.0, t1: 3.7, baseY: 0 },
   { part: cop.parts.body, t0: 3.8, t1: 4.5, baseY: 0 },
-  { part: cop.parts.head, t0: 4.6, t1: 5.3, baseY: 1.15 },
-  { part: cop.parts.cap, t0: 5.4, t1: 6.0, baseY: 1.15 },
+  { part: cop.parts.head, t0: 4.6, t1: 5.3, baseY: 1.32 },
+  { part: cop.parts.cap, t0: 5.4, t1: 6.0, baseY: 1.32 },
 ];
 
 const SCENES = [
   { name: 'beach', t0: 6.2, t1: 7.5, pose: (t) => ({ wave: seg(t, 6.4, 6.8) * (1 - seg(t, 7.2, 7.5)) }) },
   { name: 'space', t0: 7.5, t1: 9.0, pose: (t) => ({ armsOut: 1, helmet: true, floatY: 0.06 + Math.sin(t * 1.8) * 0.04 }) },
-  { name: 'kitchen', t0: 9.0, t1: 10.5, pose: () => ({ hunch: 0.12 }) },
-  { name: 'rain', t0: 10.5, t1: 12.0, pose: () => ({ hunch: 0.55 }) },
+  { name: 'kitchen', t0: 9.0, t1: 10.5, pose: () => ({ hunch: 0.12, tilt: 0.22, lookYaw: -0.3 }) },
+  { name: 'rain', t0: 10.5, t1: 12.0, pose: () => ({ hunch: 0.55, tilt: -0.15 }) },
 ];
 
 function update(t) {
@@ -138,9 +138,9 @@ function update(t) {
 
   // Pose
   let pose = {};
-  if (hook) pose = { wave: seg(t, 0.4, 0.8) * (1 - seg(t, 2.6, 3.0)) };
+  if (hook) pose = { wave: seg(t, 0.4, 0.8) * (1 - seg(t, 2.6, 3.0)), tilt: 0.12 };
   else if (active) pose = active.pose(t);
-  else if (t >= 12) pose = { wave: seg(t, 12.2, 12.6) };
+  else if (t >= 12) pose = { wave: seg(t, 12.2, 12.6), tilt: 0.15 };
   cop.update(t, pose);
 
   // Captions
@@ -150,8 +150,8 @@ function update(t) {
 
   // Camera: slow push-in over the whole piece
   const k = seg(t, 0, DURATION);
-  camera.position.set(0, lerp(0.98, 0.9, k), lerp(3.6, 3.05, k));
-  camera.lookAt(0, 0.85, 0);
+  camera.position.set(0, lerp(1.05, 0.98, k), lerp(3.6, 3.05, k));
+  camera.lookAt(0, 0.98, 0);
 }
 
 function renderAt(t) {
