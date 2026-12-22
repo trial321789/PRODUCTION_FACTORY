@@ -1,0 +1,15 @@
+{
+  "name": "revideo-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@revideo/2d": "latest",
+    "@revideo/core": "latest",
+    "@revideo/renderer": "latest",
+    "@revideo/ui": "^0.11.0",
+    "@revideo/vite-plugin": "^0.11.0"
+  }
+}

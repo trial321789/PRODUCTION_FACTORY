@@ -145,3 +145,10 @@ Started as separate folders in `PRODUCTION HUB`:
 - Seated pose not fully readable.
 - No foot IK.
 - Placeholder TTS voice, generated music and SFX.
+
+## CUBOS Restructure (2026-12-22)
+
+- **CUBOS/** established as the main sacred timeline: cube_minis pilot (5s), format-copy + ours-version experiments, shared rigs/systems, CC0 GLB kit + asset library, brains (animation-brain, pixel-brain).
+- **branches/**: little-city film (entry page, code in CUBOS/shared), THREE_LAB, ANT_STORY, godot, LABS and the small labs/experiments.
+- Tracked renders deleted (godot render avi/mp4s, PIXEL_BRAIN/REVIDEO_LAB mp4s, .blend1 backups): git keeps sources + brains, renders regenerable via `?frame=N`.
+- Name note: no cartoon/animation property named Cubos found in checks (GitHub search clean); formal trademark search still recommended before commercial release.

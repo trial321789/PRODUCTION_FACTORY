@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Babylon Stickman Lab</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #12141f; }
+  #c { width: 100%; height: 100%; display: block; touch-action: none; }
+</style>
+<script src="https://cdn.babylonjs.com/babylon.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const engine = new BABYLON.Engine(canvas, true);
+const scene = new BABYLON.Scene(engine);
+scene.clearColor = new BABYLON.Color4(0.07, 0.08, 0.13, 1);
+
+const camera = new BABYLON.ArcRotateCamera('cam', Math.PI / 2, Math.PI / 2.5, 5.2, new BABYLON.Vector3(0, 1.1, 0), scene);
+camera.attachControl(canvas, true);
+
+const hemi = new BABYLON.HemisphericLight('hemi', new BABYLON.Vector3(0, 1, 0), scene);
+hemi.intensity = 0.9;
+const dir = new BABYLON.DirectionalLight('dir', new BABYLON.Vector3(-0.6, -1, -0.4), scene);
+dir.position = new BABYLON.Vector3(4, 7, 5);
+dir.intensity = 1.1;
+
+const ground = BABYLON.MeshBuilder.CreateGround('ground', { width: 30, height: 30 }, scene);
+const groundMat = new BABYLON.StandardMaterial('groundMat', scene);
+groundMat.diffuseColor = new BABYLON.Color3(0.16, 0.2, 0.16);
+ground.material = groundMat;
+
+const ink = new BABYLON.StandardMaterial('ink', scene);
+ink.diffuseColor = new BABYLON.Color3(0.07, 0.06, 0.08);
+const paper = new BABYLON.StandardMaterial('paper', scene);
+paper.diffuseColor = new BABYLON.Color3(0.97, 0.95, 0.9);
+const shirt = new BABYLON.StandardMaterial('shirt', scene);
+shirt.diffuseColor = new BABYLON.Color3(0.95, 0.75, 0.15);
+const red = new BABYLON.StandardMaterial('red', scene);
+red.diffuseColor = new BABYLON.Color3(0.75, 0.12, 0.14);
+
+const root = new BABYLON.TransformNode('root', scene);
+root.position = new BABYLON.Vector3(0, 0, 0);
+
+function makeBone(name, parent, y, length, mat, thickness) {
+  const pivot = new BABYLON.TransformNode(name + 'Pivot', scene);
+  pivot.parent = parent;
+  pivot.position.y = y;
+  const mesh = BABYLON.MeshBuilder.CreateCylinder(name, { height: length, diameter: thickness }, scene);
+  mesh.material = mat;
+  mesh.parent = pivot;
+  mesh.position.y = -length / 2;
+  return pivot;
+}
+
+const hips = new BABYLON.TransformNode('hips', scene);
+hips.parent = root;
+hips.position.y = 0.95;
+
+const torso = BABYLON.MeshBuilder.CreateCylinder('torso', { height: 0.85, diameter: 0.16 }, scene);
+torso.material = shirt;
+torso.parent = hips;
+torso.position.y = 0.42;
+
+const neck = new BABYLON.TransformNode('neck', scene);
+neck.parent = hips;
+neck.position.y = 0.85;
+
+const head = BABYLON.MeshBuilder.CreateSphere('head', { diameter: 0.62 }, scene);
+head.material = paper;
+head.parent = neck;
+head.position.y = 0.33;
+
+const eyeMat = ink;
+for (const side of [-1, 1]) {
+  const eye = BABYLON.MeshBuilder.CreateSphere('eye' + side, { diameter: 0.1 }, scene);
+  eye.material = eyeMat;
+  eye.parent = head;
+  eye.position = new BABYLON.Vector3(side * 0.14, 0.05, -0.27);
+}
+
+const mouth = BABYLON.MeshBuilder.CreateBox('mouth', { width: 0.16, height: 0.03, depth: 0.02 }, scene);
+mouth.material = ink;
+mouth.parent = head;
+mouth.position = new BABYLON.Vector3(0, -0.12, -0.29);
+
+const armL = makeBone('armL', hips, 0.75, 0.72, red, 0.1);
+const armR = makeBone('armR', hips, 0.75, 0.72, red, 0.1);
+armL.position.x = -0.2;
+armR.position.x = 0.2;
+const legL = makeBone('legL', hips, 0.0, 0.92, ink, 0.12);
+const legR = makeBone('legR', hips, 0.0, 0.92, ink, 0.12);
+legL.position.x = -0.11;
+legR.position.x = 0.11;
+
+let t = 0;
+scene.onBeforeRenderObservable.add(() => {
+  t += engine.getDeltaTime() / 1000;
+  const swing = Math.sin(t * 5.0);
+  legL.rotation.x = swing * 0.55;
+  legR.rotation.x = -swing * 0.55;
+  armL.rotation.x = -swing * 0.45;
+  armR.rotation.x = swing * 0.45;
+  hips.position.y = 0.95 + Math.abs(Math.sin(t * 5.0)) * 0.04;
+  head.rotation.z = Math.sin(t * 1.3) * 0.08;
+  head.rotation.y = Math.sin(t * 0.7) * 0.25;
+});
+
+engine.runRenderLoop(() => scene.render());
+window.addEventListener('resize', () => engine.resize());
+</script>
+</body>
+</html>

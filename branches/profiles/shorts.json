@@ -1,0 +1,11 @@
+{
+  "id": "shorts",
+  "name": "YouTube Shorts / Reels",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "crf": 18,
+  "preset": "medium",
+  "audio_bitrate": "160k",
+  "suffix": ""
+}

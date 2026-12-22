@@ -6,13 +6,14 @@ Three major projects plus two shared folders:
 
 ```
 PRODUCTION_FACTORY/
-├── content-factory/      # auto video maker + hybrid film pipeline (browser)
-├── 2d-vector-engine/     # procedural 2D cartoon reel engine (browser)
-├── godot/                # Godot 4.8 projects
-│   ├── 2d/               # reserved - project is on the office PC
-│   └── 3d/               # CARTOON FACTORY, FOX, STICK MAN
-├── ANIMATION_BRAIN/      # shared animation standards, specs and review protocol
-└── ASSETS_LIBRARY/       # shared reusable assets (kept out of the projects)
+├── CUBOS/                # MAIN sacred timeline (canon storyline, see CUBOS/README.md)
+│   ├── cube_minis/       # Ep.00 pilot (5s cube-mini scene)
+│   ├── format-copy/      # reference-format experiment (+ ours-version/)
+│   ├── shared/           # canonical rigs/systems (characters, city, cat, timeline)
+│   ├── assets/           # CC0 GLB kit + shared asset library
+│   └── brains/           # animation-brain + pixel-brain
+└── branches/             # experiments & older stories (little-city film, THREE_LAB,
+                          # ANT_STORY, godot, LABS, content-factory, 2d-vector-engine, ...)
 ```
 
 ## 1. content-factory
@@ -30,7 +31,7 @@ SYSTEM patch/backup tooling:
 python -m http.server 8080        # open http://localhost:8080/dashboard/
 
 # hybrid-core
-cd content-factory/engines/hybrid-core
+cd branches/content-factory/engines/hybrid-core
 npm install
 npm run dev
 ```
@@ -41,7 +42,7 @@ Procedural cartoon story production in the browser (Canvas 2D, 9:16 reels,
 Character Builder, WebM export). No build step.
 
 ```powershell
-cd 2d-vector-engine
+cd branches/2d-vector-engine
 python -m http.server 8080
 ```
 
@@ -58,7 +59,7 @@ Godot 4.8 (GL Compatibility) projects.
 
 Open each project folder directly in Godot.
 
-## ANIMATION_BRAIN
+## CUBOS/brains/animation-brain
 
 The shared backbone for every animation, in Godot and in the browser engines:
 
@@ -69,7 +70,7 @@ The shared backbone for every animation, in Godot and in the browser engines:
 - `REFERENCE_ANALYSIS_TEMPLATE.md` - study references without copying defects
 - `ROLES.md` - director, motion engineer, visual artist, cinematographer, critic
 
-## ASSETS_LIBRARY
+## CUBOS/assets/library
 
 One shared asset store (characters, environments, props, audio, fonts,
 textures, references) used by all projects. Projects reference it instead of
@@ -77,7 +78,7 @@ copying files in, so they stay lightweight.
 
 ## Repo notes
 
-- Renders are kept inside each project folder (`<project>/renders/`), not in a separate top-level folder. They are gitignored.
+- Tracked renders were removed in the 2026-12-22 CUBOS restructure: git keeps sources + brains only; renders are regenerable (`?frame=N` capture) and stay local.
 - `.env` is local only (see `content-factory/.env.example`).
 - `node_modules`, `.godot` caches, outputs, backups and rendered media are gitignored.
 - English Learning and Daily Tracker are separate projects, not part of this repo.
