@@ -1,0 +1,11 @@
+{
+  "title": "V2.1 TEST B - Phone Interaction",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "intent": "walk_to_desk", "emotion": "neutral", "narration": "Walking to the desk.", "environment": "office", "props": ["desk", "computer"] },
+    { "intent": "turn_to_phone", "emotion": "neutral", "narration": "Turning to the phone.", "environment": "office", "props": ["phone", "desk"], "camera": "three_quarter" },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "Picking it up.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "phone" },
+    { "intent": "hold_phone", "emotion": "happy", "narration": "Reading the screen.", "environment": "office", "props": ["phone"], "prop_orientation": { "phone": "character" }, "camera": "close" },
+    { "intent": "put_down_phone", "emotion": "neutral", "narration": "Putting it down.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" } }
+  ]
+}

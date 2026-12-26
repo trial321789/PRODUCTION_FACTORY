@@ -1,0 +1,11 @@
+{
+  "title": "V3.8 Acceptance - Contact and Acting",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "wave_hello", "emotion": "happy", "narration": "Meet the new performer.", "environment": "office", "props": ["desk", "chair"], "camera": "two_shot", "partner": { "offset": [-1.4, 0, 0.4], "action": "idle", "emotion": "happy", "timeline": [[1.0, "nod", "thinking"], [2.0, "laugh", "happy"]] } },
+    { "intent": "sit_down", "emotion": "thinking", "narration": "Sit on the seat, not near it.", "environment": "office", "props": ["chair", "desk"], "camera": "side", "partner": { "offset": [-1.4, 0, 0.4], "action": "idle", "emotion": "neutral", "mirror": true } },
+    { "intent": "sip_seated", "emotion": "happy", "narration": "The elbow follows the cup.", "environment": "office", "props": ["cup", "chair"], "prop_anchor": { "cup": "mouth" }, "camera": "medium" },
+    { "intent": "stand_up", "emotion": "happy", "narration": "And stand with intent.", "environment": "office", "props": ["chair"], "camera": "medium" },
+    { "intent": "celebrate", "emotion": "happy", "narration": "That is the whole upgrade.", "environment": "studio", "props": [], "camera": "close", "vfx": [{ "type": "confetti", "at": 0.3 }] }
+  ]
+}

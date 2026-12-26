@@ -1,0 +1,10 @@
+{
+  "title": "V2.1 TEST D - Camera Orientation",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "intent": "walk_to_desk", "emotion": "neutral", "narration": "Setup.", "environment": "office", "props": ["desk", "computer"] },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "Front.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "front" },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "Side.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "side" },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "Three quarter.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "three_quarter" }
+  ]
+}

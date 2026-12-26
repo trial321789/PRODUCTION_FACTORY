@@ -1,0 +1,99 @@
+﻿{
+    "title":  "The Phone Trap",
+    "character":  "res://data/characters/worker_01.json",
+    "segments":  [
+                     {
+                         "duration":  2.5,
+                         "action":  "idle",
+                         "emotion":  "neutral",
+                         "narration":  "One task today.",
+                         "environment":  "bedroom",
+                         "props":  [
+                                       "bed",
+                                       "lamp"
+                                   ],
+                         "sfx":  [
+                                     "pop"
+                                 ]
+                     },
+                     {
+                         "duration":  2.5,
+                         "action":  "notice_right",
+                         "emotion":  "neutral",
+                         "narration":  "One quick check.",
+                         "environment":  "bedroom",
+                         "props":  [
+                                       "phone",
+                                       "desk"
+                                   ]
+                     },
+                     {
+                         "duration":  2.5,
+                         "action":  "scroll",
+                         "emotion":  "happy",
+                         "narration":  "Just one video.",
+                         "environment":  "bedroom",
+                         "props":  [
+                                       "phone"
+                                   ],
+                         "sfx":  [
+                                     "pop"
+                                 ]
+                     },
+                     {
+                         "duration":  3.0,
+                         "action":  "clock_check",
+                         "emotion":  "neutral",
+                         "narration":  "Maybe two.",
+                         "environment":  "bedroom",
+                         "props":  [
+                                       "clock"
+                                   ],
+                         "sfx":  [
+                                     "tick"
+                                 ]
+                     },
+                     {
+                         "duration":  3.0,
+                         "action":  "surprise",
+                         "emotion":  "surprised",
+                         "narration":  "Two hours. Gone.",
+                         "environment":  "bedroom",
+                         "props":  [
+                                       "clock",
+                                       "tasks"
+                                   ],
+                         "sfx":  [
+                                     "whoosh"
+                                 ]
+                     },
+                     {
+                         "duration":  3.0,
+                         "action":  "overwhelmed",
+                         "emotion":  "sad",
+                         "narration":  "Where did the time go?",
+                         "environment":  "bedroom",
+                         "props":  [
+                                       "tasks"
+                                   ],
+                         "sfx":  [
+                                     "pop"
+                                 ]
+                     },
+                     {
+                         "duration":  3.5,
+                         "action":  "laugh",
+                         "emotion":  "laugh",
+                         "narration":  "The task is still waiting.",
+                         "environment":  "office",
+                         "props":  [
+                                       "desk",
+                                       "book",
+                                       "lamp"
+                                   ],
+                         "sfx":  [
+                                     "pop"
+                                 ]
+                     }
+                 ]
+}

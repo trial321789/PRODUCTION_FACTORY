@@ -1,0 +1,10 @@
+{
+  "title": "V3.3 Acceptance - Asset Reuse",
+  "character": "res://data/characters/char_artist.json",
+  "segments": [
+    { "action": "wave_hello", "emotion": "happy", "narration": "New face, new room.", "environment": "cafe", "props": ["sofa", "tv", "bottle"], "camera": "three_quarter" },
+    { "action": "nod", "emotion": "thinking", "narration": "Same library, new scene.", "environment": "library", "props": ["book", "desk"], "camera": "medium" },
+    { "action": "thumbs_up", "emotion": "happy", "narration": "Nothing rebuilt by hand.", "environment": "rooftop", "props": ["backpack"], "camera": "wide", "vfx": [{ "type": "confetti", "at": 0.3 }] },
+    { "action": "laugh", "emotion": "happy", "narration": "And it ships itself.", "environment": "studio", "props": [], "camera": "front" }
+  ]
+}

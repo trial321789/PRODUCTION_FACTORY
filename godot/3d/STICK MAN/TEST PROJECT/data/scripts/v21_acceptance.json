@@ -1,0 +1,15 @@
+﻿{
+  "title": "V2.1 Acceptance - Spatial Interaction",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "intent": "walk_to_desk", "emotion": "neutral", "narration": "Walk toward the desk.", "environment": "office", "props": ["desk", "computer"], "camera": "three_quarter" },
+    { "action": "idle", "emotion": "neutral", "narration": "Stop. No sliding.", "environment": "office", "props": ["desk"], "duration_lock": true, "duration": 3.2, "camera": "medium" },
+    { "intent": "turn_to_phone", "emotion": "neutral", "narration": "Turn to the phone.", "environment": "office", "props": ["phone", "desk"], "camera": "three_quarter" },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "Pick it up.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "phone", "sfx": ["pop"] },
+    { "intent": "hold_phone", "emotion": "happy", "narration": "The screen faces the eyes, not the camera.", "environment": "office", "props": ["phone"], "prop_orientation": { "phone": "character" }, "camera": "close" },
+    { "intent": "hold_phone", "emotion": "happy", "narration": "Same interaction, side view.", "environment": "office", "props": ["phone"], "prop_orientation": { "phone": "character" }, "camera": "side" },
+    { "intent": "put_down_phone", "emotion": "neutral", "narration": "Put it down.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "medium" },
+    { "intent": "walk_home", "emotion": "happy", "narration": "Walk away, satisfied.", "environment": "office", "props": ["desk", "chair"], "camera": "wide" }
+  ]
+}
+

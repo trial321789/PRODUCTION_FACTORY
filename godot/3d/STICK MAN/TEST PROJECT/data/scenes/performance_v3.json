@@ -1,0 +1,16 @@
+{
+  "title": "Character Performance V3",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "character": "res://data/characters/worker_01.json",
+  "scenes": [
+    { "duration": 1.5, "action": "idle", "emotion": "happy", "caption": "HAPPY", "camera": "medium", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "overwhelmed", "emotion": "sad", "caption": "SAD", "camera": "close", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "surprise", "emotion": "fear", "caption": "FEAR", "camera": "reaction", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "surprise", "emotion": "surprised", "caption": "SURPRISE", "camera": "close", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "shrug", "emotion": "confused", "caption": "CONFUSED", "camera": "medium", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "point", "emotion": "frustrated", "caption": "FRUSTRATED", "camera": "medium", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "laugh", "emotion": "excited", "caption": "EXCITED", "camera": "wide", "environment": "bedroom", "props": [] },
+    { "duration": 1.5, "action": "think", "emotion": "thinking", "caption": "THINKING", "camera": "close", "environment": "bedroom", "props": [] }
+  ]
+}

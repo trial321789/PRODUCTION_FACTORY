@@ -1,0 +1,9 @@
+{
+  "title": "V3.8.1 Acceptance - Dynamic Partner",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "idle", "emotion": "happy", "narration": "Someone walks in.", "environment": "office", "props": ["desk", "chair"], "camera": "two_shot", "partner": { "offset": [-1.4, 0, 0.4], "enter_at": 0.0, "action": "idle", "emotion": "happy", "timeline": [[1.2, "nod", "thinking"], [2.2, "laugh", "happy"]] } },
+    { "action": "point", "emotion": "happy", "narration": "You make the point.", "environment": "office", "props": ["desk"], "camera": "two_shot", "partner": { "offset": [-1.4, 0, 0.4], "action": "idle", "emotion": "neutral", "mirror": true, "timeline": [[0.8, "surprise", "surprised"]] } },
+    { "action": "wave_hello", "emotion": "happy", "narration": "And they leave again.", "environment": "office", "props": ["desk"], "camera": "two_shot", "partner": { "offset": [-1.4, 0, 0.4], "exit_at": 0.3, "action": "idle", "emotion": "happy" } }
+  ]
+}

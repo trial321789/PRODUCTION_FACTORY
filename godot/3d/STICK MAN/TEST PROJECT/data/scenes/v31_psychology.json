@@ -1,0 +1,115 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "notice_right",
+      "auto_camera": false,
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "You open the phone for one minute.",
+      "duration": 2.75,
+      "emotion": "surprised",
+      "emotion_keys": [],
+      "environment": "bedroom",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 2.5,
+        "natural_s": 1.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "anchor": "prop:phone",
+          "at": 0.4,
+          "type": "notification"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "scroll",
+      "auto_camera": false,
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Two hours later, the task is still waiting.",
+      "duration": 3.94,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "bedroom",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "explain",
+        "locked": false,
+        "narration_s": 3.59,
+        "natural_s": 2.4
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "phone",
+        "tasks"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "camera": "reaction",
+      "camera_after": "close",
+      "camera_cut_at": 3.3,
+      "camera_move": "static",
+      "caption": "That is not laziness. It is a loop.",
+      "duration": 6.0,
+      "emotion": "sad",
+      "emotion_keys": [],
+      "environment": "office",
+      "gaze": "",
+      "intent": "react_bad_news",
+      "lighting": "",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 3.64,
+        "natural_s": 2.2
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "anchor": "head",
+          "at": 0.5,
+          "type": "shockwave"
+        }
+      ],
+      "voice": ""
+    }
+  ],
+  "title": "The Scroll Loop"
+}

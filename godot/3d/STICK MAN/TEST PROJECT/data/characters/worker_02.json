@@ -1,0 +1,10 @@
+{
+  "id": "worker_02",
+  "head_scale": 1.15,
+  "eye_scale": 1.2,
+  "body": "#2a2320",
+  "overalls": "#6b4fa0",
+  "hat": "#2f6b4f",
+  "hat_enabled": true,
+  "hat_style": "top"
+}

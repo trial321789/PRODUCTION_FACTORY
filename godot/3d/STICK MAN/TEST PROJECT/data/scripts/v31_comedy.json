@@ -1,0 +1,9 @@
+{
+  "title": "The Missed High Five",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "notice_right", "emotion": "excited", "narration": "You go for the high five.", "environment": "studio", "props": [], "camera": "medium" },
+    { "action": "reach", "emotion": "happy", "narration": "They leave you hanging.", "environment": "studio", "props": [], "camera": "close", "vfx": [{ "type": "speed_lines", "at": 0.3, "anchor": "head" }] },
+    { "action": "shrug", "emotion": "confused", "narration": "Commit anyway.", "environment": "park", "props": ["ball"], "camera": "wide", "vfx": [{ "type": "confetti", "at": 0.5 }] }
+  ]
+}

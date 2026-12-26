@@ -1,0 +1,32 @@
+﻿{
+    "min_scenes":  4,
+    "tone":  "Number, stakes, payoff. No filler.",
+    "id":  "money",
+    "camera_style":  "medium",
+    "pacing_scale":  0.98,
+    "name":  "Money and Business",
+    "asset_needs":  [
+                        "office",
+                        "desk props",
+                        "money"
+                    ],
+    "vfx_palette":  [
+                        "arrow",
+                        "notification",
+                        "highlight"
+                    ],
+    "default_actions":  [
+                            "point",
+                            "reach",
+                            "laugh",
+                            "shrug"
+                        ],
+    "max_scenes":  15,
+    "treatment":  [
+                      "number",
+                      "stakes",
+                      "flow",
+                      "decision",
+                      "outcome"
+                  ]
+}

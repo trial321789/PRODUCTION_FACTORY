@@ -1,0 +1,142 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "beat": "question",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Calm sets the scene.",
+      "duration": 2.7,
+      "emotion": "neutral",
+      "emotion_keys": [],
+      "environment": "studio",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "soft-pad",
+      "object_arc": {},
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.97,
+        "natural_s": 3.0
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [],
+      "retention": "open_loop",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": "narrator"
+    },
+    {
+      "action": "notice_right",
+      "auto_camera": false,
+      "beat": "example",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Then tension rises.",
+      "duration": 2.97,
+      "emotion": "surprised",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "tense-pulse",
+      "object_arc": {},
+      "pacing": {
+        "category": "reaction",
+        "locked": false,
+        "narration_s": 2.08,
+        "natural_s": 1.6
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "retention": "pattern_interrupt",
+      "sfx": [
+        "rise"
+      ],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": "character"
+    },
+    {
+      "action": "laugh",
+      "auto_camera": false,
+      "beat": "check",
+      "camera": "wide",
+      "camera_after": "close",
+      "camera_cut_at": 3.13,
+      "camera_move": "static",
+      "caption": "And hope answers. Two sentences now.",
+      "duration": 5.69,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "park",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "uplift",
+      "object_arc": {},
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 3.74,
+        "natural_s": 1.8
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "ball"
+      ],
+      "retention": "payoff",
+      "sfx": [
+        "ding"
+      ],
+      "technique": "punchline",
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "notification"
+        }
+      ],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": "warm"
+    }
+  ],
+  "title": "V3.6 Acceptance - Sound Design"
+}

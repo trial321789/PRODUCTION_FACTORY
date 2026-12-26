@@ -1,0 +1,31 @@
+﻿{
+    "min_scenes":  4,
+    "tone":  "Friendly, concrete, one takeaway.",
+    "id":  "everyday",
+    "camera_style":  "medium",
+    "pacing_scale":  1,
+    "name":  "Everyday Education",
+    "asset_needs":  [
+                        "bedroom",
+                        "office",
+                        "shop"
+                    ],
+    "vfx_palette":  [
+                        "notification",
+                        "arrow"
+                    ],
+    "default_actions":  [
+                            "idle",
+                            "notice_right",
+                            "point",
+                            "reach"
+                        ],
+    "max_scenes":  15,
+    "treatment":  [
+                      "question",
+                      "example",
+                      "step",
+                      "check",
+                      "takeaway"
+                  ]
+}

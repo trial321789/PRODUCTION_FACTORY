@@ -1,0 +1,9 @@
+{
+  "title": "Why Ice Floats",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "think", "emotion": "thinking", "narration": "Ice floats. Most solids sink.", "environment": "lab", "props": ["computer", "desk"], "camera": "medium" },
+    { "action": "point", "emotion": "neutral", "narration": "Water gets lighter when it freezes.", "environment": "lab", "props": ["cup"], "camera": "close", "vfx": [{ "type": "highlight", "at": 0.4, "anchor": "prop:cup" }] },
+    { "action": "laugh", "emotion": "happy", "narration": "That is why the lake freezes from the top.", "environment": "park", "props": ["plant"], "camera": "wide" }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Walking to the chair.",
+      "duration": 2.34,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_chair",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.92,
+        "natural_s": 2.6
+      },
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "side",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Sitting down.",
+      "duration": 3.91,
+      "emotion": "thinking",
+      "environment": "office",
+      "intent": "sit_down",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 1.65,
+        "natural_s": 3.4
+      },
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "sit",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Staying seated.",
+      "duration": 1.8,
+      "emotion": "thinking",
+      "environment": "office",
+      "intent": "",
+      "pacing": {
+        "category": "emotional",
+        "locked": true,
+        "narration_s": 1.73,
+        "natural_s": 2.8
+      },
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Standing up.",
+      "duration": 3.18,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "stand_up",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.65,
+        "natural_s": 2.6
+      },
+      "prop_orientation": {},
+      "props": [
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.1 TEST C - Sitting"
+}

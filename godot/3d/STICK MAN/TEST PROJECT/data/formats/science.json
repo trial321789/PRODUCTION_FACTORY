@@ -1,0 +1,30 @@
+﻿{
+    "min_scenes":  5,
+    "tone":  "Precise, curious, cause then effect.",
+    "id":  "science",
+    "camera_style":  "close",
+    "pacing_scale":  1.02,
+    "name":  "Science Explainer",
+    "asset_needs":  [
+                        "lab",
+                        "abstract"
+                    ],
+    "vfx_palette":  [
+                        "sparks",
+                        "shockwave"
+                    ],
+    "default_actions":  [
+                            "think",
+                            "reach",
+                            "surprise",
+                            "point"
+                        ],
+    "max_scenes":  18,
+    "treatment":  [
+                      "question",
+                      "demo",
+                      "mechanism",
+                      "comparison",
+                      "takeaway"
+                  ]
+}

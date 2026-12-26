@@ -1,0 +1,11 @@
+﻿{
+  "title": "V2.1 TEST C - Sitting",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "intent": "walk_to_chair", "emotion": "neutral", "narration": "Walking to the chair.", "environment": "office", "props": ["chair", "desk"], "camera": "three_quarter" },
+    { "intent": "sit_down", "emotion": "thinking", "narration": "Sitting down.", "environment": "office", "props": ["chair", "desk"], "camera": "side" },
+    { "action": "sit", "emotion": "thinking", "narration": "Staying seated.", "environment": "office", "props": ["chair", "desk"], "duration_lock": true, "duration": 1.9 },
+    { "intent": "stand_up", "emotion": "happy", "narration": "Standing up.", "environment": "office", "props": ["chair"], "camera": "medium" }
+  ]
+}
+

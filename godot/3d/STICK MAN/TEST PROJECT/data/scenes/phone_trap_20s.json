@@ -1,0 +1,78 @@
+{
+  "title": "The Phone Trap",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "character": "res://data/characters/worker_01.json",
+  "scenes": [
+    {
+      "duration": 2.5,
+      "action": "idle",
+      "emotion": "neutral",
+      "caption": "[b][color=#ffd166]One task[/color][/b] today.",
+      "camera": "wide",
+      "camera_move": "push",
+      "environment": "bedroom",
+      "props": ["bed", "lamp"]
+    },
+    {
+      "duration": 2.5,
+      "action": "notice_right",
+      "emotion": "neutral",
+      "caption": "[b]One quick check.[/b]",
+      "camera": "phone",
+      "camera_move": "push",
+      "environment": "bedroom",
+      "props": ["phone", "desk"]
+    },
+    {
+      "duration": 2.5,
+      "action": "scroll",
+      "emotion": "happy",
+      "caption": "Just one video.",
+      "camera": "close",
+      "camera_move": "static",
+      "environment": "bedroom",
+      "props": ["phone"]
+    },
+    {
+      "duration": 3.0,
+      "action": "clock_check",
+      "emotion": "neutral",
+      "caption": "Maybe two.",
+      "camera": "clock",
+      "camera_move": "push",
+      "environment": "bedroom",
+      "props": ["clock"]
+    },
+    {
+      "duration": 3.0,
+      "action": "surprise",
+      "emotion": "surprised",
+      "caption": "[b]Two hours.[/b] Gone.",
+      "camera": "reaction",
+      "camera_move": "static",
+      "environment": "bedroom",
+      "props": ["clock", "tasks"]
+    },
+    {
+      "duration": 3.0,
+      "action": "overwhelmed",
+      "emotion": "sad",
+      "caption": "Where did the time go?",
+      "camera": "tasks",
+      "camera_move": "push",
+      "environment": "bedroom",
+      "props": ["tasks"]
+    },
+    {
+      "duration": 3.5,
+      "action": "laugh",
+      "emotion": "laugh",
+      "caption": "The task is [b]still waiting[/b].",
+      "camera": "wide",
+      "camera_move": "pull",
+      "environment": "office",
+      "props": ["desk", "book", "lamp"]
+    }
+  ]
+}

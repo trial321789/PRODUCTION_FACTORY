@@ -1,0 +1,227 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_move": "static",
+      "caption": "You have [b]one important task[/b] today.",
+      "duration": 3.5,
+      "emotion": "neutral",
+      "environment": "bedroom",
+      "props": [
+        "bed",
+        "lamp"
+      ],
+      "sfx": [],
+      "voice": ""
+    },
+    {
+      "action": "notice_right",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "But your phone is [b]right there[/b].",
+      "duration": 3.5,
+      "emotion": "neutral",
+      "environment": "bedroom",
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "scroll",
+      "camera": "phone",
+      "camera_move": "push",
+      "caption": "Just one quick video.",
+      "duration": 3.5,
+      "emotion": "happy",
+      "environment": "bedroom",
+      "props": [
+        "phone"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "clock_check",
+      "camera": "clock",
+      "camera_move": "push",
+      "caption": "Then another. And another.",
+      "duration": 3.5,
+      "emotion": "neutral",
+      "environment": "bedroom",
+      "props": [
+        "clock"
+      ],
+      "sfx": [
+        "tick"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "surprise",
+      "camera": "reaction",
+      "camera_move": "static",
+      "caption": "[b]Two hours[/b] disappear.",
+      "duration": 3.5,
+      "emotion": "surprised",
+      "environment": "bedroom",
+      "props": [
+        "clock",
+        "tasks"
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "think",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "This is not laziness.",
+      "duration": 3.5,
+      "emotion": "thinking",
+      "environment": "abstract",
+      "props": [],
+      "sfx": [],
+      "voice": ""
+    },
+    {
+      "action": "point",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "Your brain prefers [b]now[/b] over later.",
+      "duration": 3.5,
+      "emotion": "neutral",
+      "environment": "abstract",
+      "props": [
+        "ball"
+      ],
+      "sfx": [],
+      "voice": ""
+    },
+    {
+      "action": "think",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "Instant reward. Delayed cost.",
+      "duration": 3.5,
+      "emotion": "thinking",
+      "environment": "lab",
+      "props": [
+        "computer",
+        "desk"
+      ],
+      "sfx": [],
+      "voice": ""
+    },
+    {
+      "action": "overwhelmed",
+      "camera": "tasks",
+      "camera_move": "push",
+      "caption": "So the task grows heavier.",
+      "duration": 3.5,
+      "emotion": "sad",
+      "environment": "office",
+      "props": [
+        "desk",
+        "tasks"
+      ],
+      "sfx": [],
+      "voice": ""
+    },
+    {
+      "action": "shrug",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "And you feel stuck.",
+      "duration": 3.5,
+      "emotion": "confused",
+      "environment": "bedroom",
+      "props": [
+        "desk"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "sit",
+      "camera": "medium",
+      "camera_move": "static",
+      "caption": "The fix is smaller than you think.",
+      "duration": 3.5,
+      "emotion": "thinking",
+      "environment": "office",
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "voice": ""
+    },
+    {
+      "action": "reach",
+      "camera": "close",
+      "camera_move": "static",
+      "caption": "Start with [b]five minutes[/b].",
+      "duration": 3.5,
+      "emotion": "happy",
+      "environment": "office",
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "laugh",
+      "camera": "close",
+      "camera_move": "static",
+      "caption": "Motion creates motivation.",
+      "duration": 3.5,
+      "emotion": "excited",
+      "environment": "park",
+      "props": [
+        "plant",
+        "ball"
+      ],
+      "sfx": [
+        "whoosh"
+      ],
+      "voice": ""
+    },
+    {
+      "action": "point",
+      "camera": "close",
+      "camera_move": "static",
+      "caption": "So start before you feel ready.",
+      "duration": 3.5,
+      "emotion": "happy",
+      "environment": "abstract",
+      "props": [
+        "ball"
+      ],
+      "sfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "Why You Procrastinate"
+}

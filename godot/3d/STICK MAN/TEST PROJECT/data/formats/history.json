@@ -1,0 +1,31 @@
+﻿{
+    "min_scenes":  6,
+    "tone":  "Place first, then the turn, then the consequence.",
+    "id":  "history",
+    "camera_style":  "wide",
+    "pacing_scale":  1.12,
+    "name":  "History Story",
+    "asset_needs":  [
+                        "street",
+                        "park",
+                        "office"
+                    ],
+    "vfx_palette":  [
+                        "dust",
+                        "highlight"
+                    ],
+    "default_actions":  [
+                            "walk",
+                            "notice_right",
+                            "point",
+                            "sit"
+                        ],
+    "max_scenes":  20,
+    "treatment":  [
+                      "place",
+                      "before",
+                      "turn",
+                      "after",
+                      "consequence"
+                  ]
+}

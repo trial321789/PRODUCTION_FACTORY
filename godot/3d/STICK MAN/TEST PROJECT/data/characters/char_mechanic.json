@@ -1,0 +1,20 @@
+﻿{
+    "overalls":  "#d07a2a",
+    "id":  "char_mechanic",
+    "hat_style":  "cap",
+    "compatible":  [
+                       "factory",
+                       "shop"
+                   ],
+    "hat_enabled":  true,
+    "tags":  [
+                 "adult",
+                 "worker"
+             ],
+    "hat":  "#2e5fa3",
+    "name":  "Mechanic",
+    "body":  "#1e1a16",
+    "head_scale":  1,
+    "license":  "original",
+    "eye_scale":  1
+}

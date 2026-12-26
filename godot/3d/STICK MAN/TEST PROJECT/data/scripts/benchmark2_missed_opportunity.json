@@ -1,0 +1,13 @@
+{
+  "title": "The Missed Opportunity",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "notice_right", "emotion": "surprised", "narration": "The opportunity was right there.", "environment": "office", "props": ["desk", "phone"], "vfx": [{ "type": "notification", "at": 0.4 }] },
+    { "intent": "walk_to_desk", "emotion": "neutral", "narration": "So you walk toward it.", "environment": "office", "props": ["desk", "computer"] },
+    { "intent": "walk_to_chair", "emotion": "neutral", "narration": "You pull up a chair.", "environment": "office", "props": ["chair", "desk"] },
+    { "intent": "sit_down", "emotion": "thinking", "narration": "And sit down to think.", "environment": "office", "props": ["chair", "desk"] },
+    { "intent": "pick_up_phone", "emotion": "happy", "narration": "One quick look at the phone.", "environment": "office", "props": ["phone", "desk"], "sfx": ["pop"] },
+    { "intent": "react_bad_news", "emotion": "surprised", "narration": "But the moment had already passed.", "environment": "office", "props": ["phone"], "vfx": [{ "type": "shockwave", "at": 0.5 }] },
+    { "intent": "stand_up", "emotion": "sad", "narration": "So stand up before you miss the next one.", "environment": "office", "props": ["chair"], "camera": "close", "camera_move": "push" }
+  ]
+}
