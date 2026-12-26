@@ -1,0 +1,129 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "notice_right",
+      "auto_camera": false,
+      "beat": "setup",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "One idea, three formats.",
+      "duration": 3.21,
+      "emotion": "surprised",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 2.96,
+        "natural_s": 1.6
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "desk",
+        "phone"
+      ],
+      "retention": "open_loop",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "think",
+      "auto_camera": true,
+      "beat": "misdirection",
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Same pipeline, different grammar.",
+      "duration": 4.15,
+      "emotion": "thinking",
+      "emotion_keys": [],
+      "environment": "abstract",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 3.06,
+        "natural_s": 2.0
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [],
+      "retention": "pattern_interrupt",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "laugh",
+      "auto_camera": false,
+      "beat": "payoff",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "And it ships itself.",
+      "duration": 3.26,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "park",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.02,
+        "natural_s": 1.8
+      },
+      "partner": {},
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "ball"
+      ],
+      "retention": "payoff",
+      "sfx": [],
+      "technique": "punchline",
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "speed_lines"
+        }
+      ],
+      "voice": ""
+    }
+  ],
+  "title": "Format Reel"
+}

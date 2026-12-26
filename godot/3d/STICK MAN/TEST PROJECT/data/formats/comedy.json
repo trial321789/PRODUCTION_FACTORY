@@ -1,0 +1,28 @@
+﻿{
+    "min_scenes":  4,
+    "tone":  "Setup fast, hold the reaction 0.4 s longer.",
+    "id":  "comedy",
+    "camera_style":  "close",
+    "pacing_scale":  0.9,
+    "asset_needs":  [
+                        "studio",
+                        "park"
+                    ],
+    "vfx_palette":  [
+                        "speed_lines",
+                        "dust"
+                    ],
+    "default_actions":  [
+                            "surprise",
+                            "shrug",
+                            "laugh",
+                            "jump"
+                        ],
+    "max_scenes":  14,
+    "name":  "Visual Comedy",
+    "treatment":  [
+                      "setup",
+                      "misdirection",
+                      "payoff"
+                  ]
+}

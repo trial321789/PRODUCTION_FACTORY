@@ -1,0 +1,13 @@
+{
+  "title": "Visual Director V2",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "character": "res://data/characters/worker_01.json",
+  "scenes": [
+    { "duration": 2.0, "action": "idle", "emotion": "neutral", "caption": "AUTO  ·  WIDE", "camera": "auto", "camera_move": "static", "framing": "center", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 2.0, "action": "notice_right", "emotion": "neutral", "caption": "FRAMING RIGHT + TILT", "camera": "medium", "camera_move": "tilt", "framing": "right", "transition": "dip", "environment": "bedroom", "props": ["desk", "phone"] },
+    { "duration": 2.0, "action": "surprise", "emotion": "surprised", "caption": "HANDHELD CLOSE", "camera": "close", "camera_move": "handheld", "framing": "left", "environment": "bedroom", "props": [] },
+    { "duration": 2.0, "action": "laugh", "emotion": "laugh", "caption": "REACTION PUSH", "camera": "reaction", "camera_move": "push", "framing": "center", "transition": "dip", "environment": "bedroom", "props": [] },
+    { "duration": 2.0, "action": "overwhelmed", "emotion": "sad", "caption": "OBJECT INSERT", "camera": "tasks", "camera_move": "push", "framing": "center", "environment": "bedroom", "props": ["tasks"] }
+  ]
+}

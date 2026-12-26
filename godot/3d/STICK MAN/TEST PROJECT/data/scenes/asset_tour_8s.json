@@ -1,0 +1,16 @@
+{
+  "title": "Asset Library V1 Tour",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "character": "res://data/characters/worker_02.json",
+  "scenes": [
+    { "duration": 1.0, "action": "point", "emotion": "happy", "caption": "SCHOOL", "camera": "medium", "environment": "school", "props": ["desk", "book", "chair"] },
+    { "duration": 1.0, "action": "idle", "emotion": "sad", "caption": "HOSPITAL", "camera": "medium", "environment": "hospital", "props": ["bed", "clock"] },
+    { "duration": 1.0, "action": "notice_right", "emotion": "surprised", "caption": "STREET", "camera": "wide", "environment": "street", "props": ["car", "lamp"] },
+    { "duration": 1.0, "action": "idle", "emotion": "happy", "caption": "PARK", "camera": "wide", "environment": "park", "props": ["plant", "ball"] },
+    { "duration": 1.0, "action": "reach", "emotion": "excited", "caption": "SHOP", "camera": "medium", "environment": "shop", "props": ["desk", "money"] },
+    { "duration": 1.0, "action": "think", "emotion": "thinking", "caption": "FACTORY", "camera": "medium", "environment": "factory", "props": ["crate", "wrench"] },
+    { "duration": 1.0, "action": "scroll", "emotion": "neutral", "caption": "LAB", "camera": "close", "environment": "lab", "props": ["computer", "desk"] },
+    { "duration": 1.0, "action": "laugh", "emotion": "laugh", "caption": "ABSTRACT", "camera": "wide", "environment": "abstract", "props": ["ball", "cup"] }
+  ]
+}

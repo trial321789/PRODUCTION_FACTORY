@@ -1,0 +1,186 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "auto_camera": false,
+      "beat": "hook",
+      "camera": "two_shot",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Someone walks in.",
+      "duration": 2.7,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.95,
+        "natural_s": 3.0
+      },
+      "partner": {
+        "action": "idle",
+        "emotion": "happy",
+        "enter_at": 0.0,
+        "offset": [
+          -1.4,
+          0.0,
+          0.4
+        ],
+        "timeline": [
+          [
+            1.2,
+            "nod",
+            "thinking"
+          ],
+          [
+            2.2,
+            "laugh",
+            "happy"
+          ]
+        ]
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "desk",
+        "chair"
+      ],
+      "retention": "open_loop",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    },
+    {
+      "action": "point",
+      "auto_camera": false,
+      "beat": "step",
+      "camera": "two_shot",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "You make the point.",
+      "duration": 2.15,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "explain",
+        "locked": false,
+        "narration_s": 1.8,
+        "natural_s": 1.5
+      },
+      "partner": {
+        "action": "idle",
+        "emotion": "neutral",
+        "mirror": true,
+        "offset": [
+          -1.4,
+          0.0,
+          0.4
+        ],
+        "timeline": [
+          [
+            0.8,
+            "surprise",
+            "surprised"
+          ]
+        ]
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "desk"
+      ],
+      "retention": "pattern_interrupt",
+      "sfx": [],
+      "technique": "literal",
+      "vfx": [],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    },
+    {
+      "action": "wave_hello",
+      "auto_camera": false,
+      "beat": "summary",
+      "camera": "two_shot",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "And they leave again.",
+      "duration": 3.41,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "framing": "",
+      "gaze": "",
+      "insert_prop": "",
+      "intent": "",
+      "lighting": "",
+      "music": "",
+      "object_arc": {},
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.84,
+        "natural_s": 1.5
+      },
+      "partner": {
+        "action": "idle",
+        "emotion": "happy",
+        "exit_at": 0.3,
+        "offset": [
+          -1.4,
+          0.0,
+          0.4
+        ]
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "prop_placement": [],
+      "props": [
+        "desk"
+      ],
+      "retention": "payoff",
+      "sfx": [],
+      "technique": "punchline",
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "highlight"
+        }
+      ],
+      "voice": "",
+      "voice_name": "",
+      "voice_role": ""
+    }
+  ],
+  "title": "V3.8.1 Acceptance - Dynamic Partner"
+}

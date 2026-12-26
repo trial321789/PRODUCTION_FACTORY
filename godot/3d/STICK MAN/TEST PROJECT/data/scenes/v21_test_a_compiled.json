@@ -1,0 +1,113 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Walking forward.",
+      "duration": 2.7,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_desk",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.8,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Stopping.",
+      "duration": 1.4,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "",
+      "pacing": {
+        "category": "action",
+        "locked": true,
+        "narration_s": 1.44,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "side",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Turning.",
+      "duration": 2.6,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_chair",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.31,
+        "natural_s": 2.6
+      },
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Planted.",
+      "duration": 1.2,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "",
+      "pacing": {
+        "category": "payoff",
+        "locked": true,
+        "narration_s": 1.42,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.1 TEST A - Walking"
+}

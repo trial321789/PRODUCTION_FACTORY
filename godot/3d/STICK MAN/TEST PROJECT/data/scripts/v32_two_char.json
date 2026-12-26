@@ -1,0 +1,9 @@
+{
+  "title": "V3.2 Acceptance - Two Characters",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "idle", "emotion": "happy", "narration": "Two people. One conversation.", "environment": "office", "props": ["desk", "chair"], "camera": "two_shot", "partner": { "offset": [-1.4, 0, 0.4], "action": "idle", "emotion": "happy" } },
+    { "action": "point", "emotion": "happy", "narration": "You make the point.", "environment": "office", "props": ["desk"], "camera": "two_shot", "gaze": "partner", "partner": { "offset": [-1.4, 0, 0.4], "action": "idle", "emotion": "neutral", "at": 1.0, "reaction_action": "surprise", "reaction_emotion": "surprised" }, "vfx": [{ "type": "shockwave", "at": 1.0, "anchor": "head", "reaction": true }] },
+    { "action": "laugh", "emotion": "happy", "narration": "And it lands.", "environment": "office", "props": ["desk"], "camera": "over_shoulder", "partner": { "offset": [-1.4, 0, 0.4], "action": "laugh", "emotion": "happy" } }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "think",
+      "auto_camera": false,
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Ice floats. Most solids sink.",
+      "duration": 3.94,
+      "emotion": "thinking",
+      "emotion_keys": [],
+      "environment": "lab",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 3.69,
+        "natural_s": 2.0
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "computer",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "point",
+      "auto_camera": false,
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Water gets lighter when it freezes.",
+      "duration": 3.05,
+      "emotion": "neutral",
+      "emotion_keys": [],
+      "environment": "lab",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "explain",
+        "locked": false,
+        "narration_s": 2.7,
+        "natural_s": 1.5
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "cup"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "anchor": "prop:cup",
+          "at": 0.4,
+          "type": "highlight"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "laugh",
+      "auto_camera": false,
+      "camera": "wide",
+      "camera_after": "close",
+      "camera_cut_at": 2.66,
+      "camera_move": "static",
+      "caption": "That is why the lake freezes from the top.",
+      "duration": 4.83,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "park",
+      "gaze": "",
+      "intent": "",
+      "lighting": "",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.95,
+        "natural_s": 1.8
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "plant"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.3,
+          "type": "sparks"
+        }
+      ],
+      "voice": ""
+    }
+  ],
+  "title": "Why Ice Floats"
+}

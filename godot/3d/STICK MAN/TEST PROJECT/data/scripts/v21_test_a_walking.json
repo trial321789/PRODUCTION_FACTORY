@@ -1,0 +1,11 @@
+﻿{
+  "title": "V2.1 TEST A - Walking",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "intent": "walk_to_desk", "emotion": "neutral", "narration": "Walking forward.", "environment": "office", "props": ["desk", "computer"], "camera": "three_quarter" },
+    { "action": "idle", "emotion": "neutral", "narration": "Stopping.", "environment": "office", "props": ["desk"], "duration_lock": true, "duration": 1.6 },
+    { "intent": "walk_to_chair", "emotion": "neutral", "narration": "Turning.", "environment": "office", "props": ["chair", "desk"], "camera": "side" },
+    { "action": "idle", "emotion": "neutral", "narration": "Planted.", "environment": "office", "props": ["chair"], "duration_lock": true, "duration": 1.5 }
+  ]
+}
+

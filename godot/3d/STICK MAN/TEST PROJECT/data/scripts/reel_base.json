@@ -1,0 +1,9 @@
+{
+  "title": "Format Reel",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "notice_right", "emotion": "surprised", "narration": "One idea, three formats.", "environment": "office", "props": ["desk", "phone"], "camera": "three_quarter" },
+    { "action": "think", "emotion": "thinking", "narration": "Same pipeline, different grammar.", "environment": "abstract", "props": [] },
+    { "action": "laugh", "emotion": "happy", "narration": "And it ships itself.", "environment": "park", "props": ["ball"], "camera": "wide" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "V3.6 Acceptance - Sound Design",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "idle", "emotion": "neutral", "narration": "Calm sets the scene.", "environment": "studio", "props": [], "music": "soft-pad", "voice_role": "narrator", "camera": "medium" },
+    { "action": "notice_right", "emotion": "surprised", "narration": "Then tension rises.", "environment": "office", "props": ["phone", "desk"], "music": "tense-pulse", "sfx": ["rise"], "voice_role": "character", "camera": "three_quarter" },
+    { "action": "laugh", "emotion": "happy", "narration": "And hope answers. Two sentences now.", "environment": "park", "props": ["ball"], "music": "uplift", "sfx": ["ding"], "voice_role": "warm", "camera": "wide" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Why You Procrastinate",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "duration": 3.5, "action": "idle", "emotion": "neutral", "narration": "You have [b]one important task[/b] today.", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 3.5, "action": "notice_right", "emotion": "neutral", "narration": "But your phone is [b]right there[/b].", "environment": "bedroom", "props": ["phone", "desk"], "sfx": ["pop"] },
+    { "duration": 3.5, "action": "scroll", "emotion": "happy", "narration": "Just one quick video.", "environment": "bedroom", "props": ["phone"], "sfx": ["pop"] },
+    { "duration": 3.5, "action": "clock_check", "emotion": "neutral", "narration": "Then another. And another.", "environment": "bedroom", "props": ["clock"], "sfx": ["tick"] },
+    { "duration": 3.5, "action": "surprise", "emotion": "surprised", "narration": "[b]Two hours[/b] disappear.", "environment": "bedroom", "props": ["clock", "tasks"], "sfx": ["whoosh"] },
+    { "duration": 3.5, "action": "think", "emotion": "thinking", "narration": "This is not laziness.", "environment": "abstract", "props": [] },
+    { "duration": 3.5, "action": "point", "emotion": "neutral", "narration": "Your brain prefers [b]now[/b] over later.", "environment": "abstract", "props": ["ball"] },
+    { "duration": 3.5, "action": "think", "emotion": "thinking", "narration": "Instant reward. Delayed cost.", "environment": "lab", "props": ["computer", "desk"] },
+    { "duration": 3.5, "action": "overwhelmed", "emotion": "sad", "narration": "So the task grows heavier.", "environment": "office", "props": ["desk", "tasks"] },
+    { "duration": 3.5, "action": "shrug", "emotion": "confused", "narration": "And you feel stuck.", "environment": "bedroom", "props": ["desk"], "sfx": ["pop"] },
+    { "duration": 3.5, "action": "sit", "emotion": "thinking", "narration": "The fix is smaller than you think.", "environment": "office", "props": ["chair", "desk"] },
+    { "duration": 3.5, "action": "reach", "emotion": "happy", "narration": "Start with [b]five minutes[/b].", "environment": "office", "props": ["desk", "computer"], "sfx": ["pop"] },
+    { "duration": 3.5, "action": "laugh", "emotion": "excited", "narration": "Motion creates motivation.", "environment": "park", "props": ["plant", "ball"], "sfx": ["whoosh"] },
+    { "duration": 3.5, "action": "point", "emotion": "happy", "narration": "So start before you feel ready.", "environment": "abstract", "props": ["ball"] }
+  ]
+}

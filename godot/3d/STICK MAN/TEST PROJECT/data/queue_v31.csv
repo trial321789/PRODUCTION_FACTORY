@@ -1,0 +1,4 @@
+"id","script","scenes","render","format","status"
+"v31_psychology","res://data/scripts/v31_psychology.json","res://data/scenes/v31_psychology.json","res://renders/v31-psychology","psychology","done"
+"v31_comedy","res://data/scripts/v31_comedy.json","res://data/scenes/v31_comedy.json","res://renders/v31-comedy","comedy","done"
+"v31_science","res://data/scripts/v31_science.json","res://data/scenes/v31_science.json","res://renders/v31-science","science","done"

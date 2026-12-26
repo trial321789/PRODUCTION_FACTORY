@@ -1,0 +1,13 @@
+{
+  "title": "V2.3 Acceptance - Emotional Arc",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "idle", "emotion": "neutral", "narration": "It starts quiet.", "environment": "bedroom", "props": ["bed", "lamp"], "camera": "medium" },
+    { "action": "notice_right", "emotion": "neutral", "emotion_keys": [[0, "neutral"], [1.0, "surprised"]], "narration": "Then something changes.", "environment": "bedroom", "props": ["phone", "desk"], "camera": "reaction", "gaze": "phone" },
+    { "intent": "pick_up_phone", "emotion": "happy", "emotion_keys": [[0, "happy"], [1.8, "thinking"]], "narration": "You pick it up.", "environment": "bedroom", "props": ["phone", "desk"], "camera": "phone" },
+    { "intent": "react_bad_news", "emotion": "surprised", "emotion_keys": [[0, "surprised"], [0.9, "sad"]], "narration": "And it hurts.", "environment": "office", "props": ["phone"], "camera": "reaction", "vfx": [{ "type": "shockwave", "at": 0.4 }] },
+    { "intent": "sit_down", "emotion": "sad", "narration": "So you sit with it.", "environment": "office", "props": ["chair", "desk"], "camera": "side" },
+    { "intent": "stand_up", "emotion": "sad", "emotion_keys": [[0, "sad"], [1.4, "happy"]], "narration": "Then you decide.", "environment": "office", "props": ["chair"], "camera": "medium" },
+    { "intent": "walk_home", "emotion": "happy", "narration": "And you move.", "environment": "office", "props": ["desk", "chair"], "camera": "wide" }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "It starts quiet.",
+      "duration": 2.92,
+      "emotion": "neutral",
+      "emotion_keys": [],
+      "environment": "bedroom",
+      "gaze": "",
+      "intent": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.86,
+        "natural_s": 3.0
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "bed",
+        "lamp"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "notice_right",
+      "camera": "reaction",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Then something changes.",
+      "duration": 3.0,
+      "emotion": "neutral",
+      "emotion_keys": [
+        [
+          0.0,
+          "neutral"
+        ],
+        [
+          1.0,
+          "surprised"
+        ]
+      ],
+      "environment": "bedroom",
+      "gaze": "phone",
+      "intent": "",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 2.18,
+        "natural_s": 1.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "phone",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "push",
+      "caption": "You pick it up.",
+      "duration": 3.46,
+      "emotion": "happy",
+      "emotion_keys": [
+        [
+          0.0,
+          "happy"
+        ],
+        [
+          1.8,
+          "thinking"
+        ]
+      ],
+      "environment": "bedroom",
+      "gaze": "",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.65,
+        "natural_s": 3.2
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "reaction",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "And it hurts.",
+      "duration": 2.69,
+      "emotion": "surprised",
+      "emotion_keys": [
+        [
+          0.0,
+          "surprised"
+        ],
+        [
+          0.9,
+          "sad"
+        ]
+      ],
+      "environment": "office",
+      "gaze": "",
+      "intent": "react_bad_news",
+      "pacing": {
+        "category": "reaction",
+        "locked": false,
+        "narration_s": 1.62,
+        "natural_s": 2.2
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.4,
+          "type": "shockwave"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "side",
+      "camera_after": "reaction",
+      "camera_cut_at": 2.32,
+      "camera_move": "static",
+      "caption": "So you sit with it.",
+      "duration": 4.22,
+      "emotion": "sad",
+      "emotion_keys": [],
+      "environment": "office",
+      "gaze": "",
+      "intent": "sit_down",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 1.9,
+        "natural_s": 3.4
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Then you decide.",
+      "duration": 3.32,
+      "emotion": "sad",
+      "emotion_keys": [
+        [
+          0.0,
+          "sad"
+        ],
+        [
+          1.4,
+          "happy"
+        ]
+      ],
+      "environment": "office",
+      "gaze": "",
+      "intent": "stand_up",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 1.72,
+        "natural_s": 2.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "And you move.",
+      "duration": 3.63,
+      "emotion": "happy",
+      "emotion_keys": [],
+      "environment": "office",
+      "gaze": "",
+      "intent": "walk_home",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 1.54,
+        "natural_s": 2.8
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.3 Acceptance - Emotional Arc"
+}

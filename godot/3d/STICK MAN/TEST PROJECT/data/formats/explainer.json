@@ -1,0 +1,30 @@
+﻿{
+    "min_scenes":  4,
+    "tone":  "Clear, direct, one idea per scene.",
+    "id":  "explainer",
+    "camera_style":  "medium",
+    "pacing_scale":  1,
+    "name":  "Explainer",
+    "asset_needs":  [
+                        "abstract environment",
+                        "desk props"
+                    ],
+    "vfx_palette":  [
+                        "highlight",
+                        "arrow"
+                    ],
+    "default_actions":  [
+                            "point",
+                            "think",
+                            "reach"
+                        ],
+    "max_scenes":  16,
+    "treatment":  [
+                      "hook",
+                      "question",
+                      "step",
+                      "step",
+                      "check",
+                      "summary"
+                  ]
+}

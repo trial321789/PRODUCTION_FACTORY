@@ -1,0 +1,16 @@
+{
+  "title": "Camera Preset Test",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "character": "res://data/characters/worker_01.json",
+  "scenes": [
+    { "duration": 1.0, "action": "idle", "emotion": "neutral", "caption": "WIDE", "camera": "wide", "environment": "bedroom", "props": ["bed", "lamp"] },
+    { "duration": 1.0, "action": "idle", "emotion": "neutral", "caption": "MEDIUM", "camera": "medium", "environment": "bedroom", "props": ["desk"] },
+    { "duration": 1.0, "action": "idle", "emotion": "happy", "caption": "CLOSE", "camera": "close", "environment": "bedroom", "props": [] },
+    { "duration": 1.0, "action": "surprise", "emotion": "surprised", "caption": "REACTION", "camera": "reaction", "environment": "bedroom", "props": [] },
+    { "duration": 1.0, "action": "point", "emotion": "neutral", "caption": "OVER SHOULDER", "camera": "ots", "environment": "bedroom", "props": ["desk"] },
+    { "duration": 1.0, "action": "scroll", "emotion": "happy", "caption": "PHONE INSERT", "camera": "phone", "environment": "bedroom", "props": ["phone", "desk"] },
+    { "duration": 1.0, "action": "clock_check", "emotion": "neutral", "caption": "CLOCK INSERT", "camera": "clock", "environment": "bedroom", "props": ["clock"] },
+    { "duration": 1.0, "action": "overwhelmed", "emotion": "sad", "caption": "TASKS INSERT", "camera": "tasks", "environment": "bedroom", "props": ["tasks"] }
+  ]
+}

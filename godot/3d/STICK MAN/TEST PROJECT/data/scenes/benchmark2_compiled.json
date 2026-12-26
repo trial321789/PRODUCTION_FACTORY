@@ -1,0 +1,196 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "notice_right",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "The opportunity was right there.",
+      "duration": 2.76,
+      "emotion": "surprised",
+      "environment": "office",
+      "intent": "",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 2.51,
+        "natural_s": 1.6
+      },
+      "props": [
+        "desk",
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.4,
+          "type": "notification"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "So you walk toward it.",
+      "duration": 3.24,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_desk",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.99,
+        "natural_s": 3.0
+      },
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "You pull up a chair.",
+      "duration": 2.81,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_chair",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.9,
+        "natural_s": 2.6
+      },
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "reaction",
+      "camera_cut_at": 2.32,
+      "camera_move": "static",
+      "caption": "And sit down to think.",
+      "duration": 4.22,
+      "emotion": "thinking",
+      "environment": "office",
+      "intent": "sit_down",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 2.13,
+        "natural_s": 3.4
+      },
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "phone",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "push",
+      "caption": "One quick look at the phone.",
+      "duration": 3.46,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 2.22,
+        "natural_s": 3.2
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "reaction",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "But the moment had already passed.",
+      "duration": 3.93,
+      "emotion": "surprised",
+      "environment": "office",
+      "intent": "react_bad_news",
+      "pacing": {
+        "category": "reaction",
+        "locked": false,
+        "narration_s": 2.71,
+        "natural_s": 2.2
+      },
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [
+        {
+          "at": 0.5,
+          "type": "shockwave"
+        }
+      ],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "close",
+      "camera_after": "wide",
+      "camera_cut_at": 2.97,
+      "camera_move": "push",
+      "caption": "So stand up before you miss the next one.",
+      "duration": 5.4,
+      "emotion": "sad",
+      "environment": "office",
+      "intent": "stand_up",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 3.16,
+        "natural_s": 2.6
+      },
+      "props": [
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "The Missed Opportunity"
+}

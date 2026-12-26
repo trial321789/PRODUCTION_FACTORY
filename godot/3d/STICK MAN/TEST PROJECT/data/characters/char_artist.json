@@ -1,0 +1,20 @@
+﻿{
+    "overalls":  "#8a4f9e",
+    "id":  "char_artist",
+    "hat_style":  "none",
+    "compatible":  [
+                       "studio",
+                       "cafe"
+                   ],
+    "hat_enabled":  false,
+    "tags":  [
+                 "adult",
+                 "creative"
+             ],
+    "hat":  "#d94f8a",
+    "name":  "Artist",
+    "body":  "#241a24",
+    "head_scale":  1.1,
+    "license":  "original",
+    "eye_scale":  1.15
+}

@@ -1,0 +1,11 @@
+{
+  "title": "V2.5 Acceptance - Light and Mood",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "action": "idle", "emotion": "neutral", "narration": "Night in the bedroom.", "environment": "bedroom", "props": ["bed", "lamp"], "camera": "medium", "vfx": [{ "type": "smoke", "at": 0.5 }] },
+    { "action": "notice_right", "emotion": "surprised", "narration": "Morning in the office.", "environment": "office", "props": ["desk", "phone"], "camera": "three_quarter", "vfx": [{ "type": "confetti", "at": 0.6 }] },
+    { "action": "think", "emotion": "thinking", "narration": "Cold light in the lab.", "environment": "lab", "props": ["computer", "desk"], "camera": "medium" },
+    { "action": "laugh", "emotion": "happy", "narration": "Sun in the park.", "environment": "park", "props": ["plant", "ball"], "camera": "wide" },
+    { "action": "point", "emotion": "happy", "narration": "Back to the studio.", "environment": "studio", "props": [], "camera": "front", "lighting": "studio" }
+  ]
+}

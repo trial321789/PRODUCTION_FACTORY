@@ -1,0 +1,231 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Walk to the desk.",
+      "duration": 2.7,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_desk",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.83,
+        "natural_s": 3.0
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "close",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Read the screen up close.",
+      "duration": 3.0,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "hold_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 2.19,
+        "natural_s": 3.0
+      },
+      "prop_anchor": {},
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Put it down.",
+      "duration": 2.6,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "put_down_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.66,
+        "natural_s": 2.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Walk to the chair.",
+      "duration": 2.6,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_chair",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.76,
+        "natural_s": 2.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "side",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Sit properly.",
+      "duration": 3.91,
+      "emotion": "thinking",
+      "environment": "office",
+      "intent": "sit_down",
+      "pacing": {
+        "category": "emotional",
+        "locked": false,
+        "narration_s": 1.73,
+        "natural_s": 3.4
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "chair",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "A sip while seated.",
+      "duration": 2.8,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "sip_seated",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.91,
+        "natural_s": 2.8
+      },
+      "prop_anchor": {
+        "cup": "mouth"
+      },
+      "prop_orientation": {},
+      "props": [
+        "cup",
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Stand up.",
+      "duration": 2.6,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "stand_up",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.56,
+        "natural_s": 2.6
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "The next one won't be missed.",
+      "duration": 4.0,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "walk_home",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.33,
+        "natural_s": 2.8
+      },
+      "prop_anchor": {},
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.2 Acceptance - Seated Phone and Cup"
+}

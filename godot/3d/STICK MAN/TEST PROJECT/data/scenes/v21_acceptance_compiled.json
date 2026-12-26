@@ -1,0 +1,226 @@
+{
+  "character": "res://data/characters/worker_01.json",
+  "fps": 30,
+  "resolution": [
+    720,
+    1280
+  ],
+  "scenes": [
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Walk toward the desk.",
+      "duration": 2.92,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "walk_to_desk",
+      "pacing": {
+        "category": "hook",
+        "locked": false,
+        "narration_s": 1.95,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "computer"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Stop. No sliding.",
+      "duration": 3.2,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "",
+      "pacing": {
+        "category": "action",
+        "locked": true,
+        "narration_s": 3.04,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "three_quarter",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Turn to the phone.",
+      "duration": 2.57,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "turn_to_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.78,
+        "natural_s": 1.4
+      },
+      "prop_orientation": {},
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "phone",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "push",
+      "caption": "Pick it up.",
+      "duration": 3.46,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "pick_up_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.55,
+        "natural_s": 3.2
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [
+        "pop"
+      ],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "close",
+      "camera_after": "wide",
+      "camera_cut_at": 2.42,
+      "camera_move": "static",
+      "caption": "The screen faces the eyes, not the camera.",
+      "duration": 4.41,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "hold_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 3.48,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "side",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Same interaction, side view.",
+      "duration": 3.94,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "hold_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 3.05,
+        "natural_s": 3.0
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "medium",
+      "camera_after": "",
+      "camera_cut_at": -1.0,
+      "camera_move": "static",
+      "caption": "Put it down.",
+      "duration": 2.81,
+      "emotion": "neutral",
+      "environment": "office",
+      "intent": "put_down_phone",
+      "pacing": {
+        "category": "action",
+        "locked": false,
+        "narration_s": 1.66,
+        "natural_s": 2.6
+      },
+      "prop_orientation": {
+        "phone": "character"
+      },
+      "props": [
+        "phone",
+        "desk"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    },
+    {
+      "action": "idle",
+      "camera": "wide",
+      "camera_after": "close",
+      "camera_cut_at": 2.62,
+      "camera_move": "static",
+      "caption": "Walk away, satisfied.",
+      "duration": 4.77,
+      "emotion": "happy",
+      "environment": "office",
+      "intent": "walk_home",
+      "pacing": {
+        "category": "payoff",
+        "locked": false,
+        "narration_s": 2.68,
+        "natural_s": 2.8
+      },
+      "prop_orientation": {},
+      "props": [
+        "desk",
+        "chair"
+      ],
+      "sfx": [],
+      "vfx": [],
+      "voice": ""
+    }
+  ],
+  "title": "V2.1 Acceptance - Spatial Interaction"
+}

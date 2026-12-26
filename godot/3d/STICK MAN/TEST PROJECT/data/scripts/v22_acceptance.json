@@ -1,0 +1,14 @@
+{
+  "title": "V2.2 Acceptance - Seated Phone and Cup",
+  "character": "res://data/characters/worker_01.json",
+  "segments": [
+    { "intent": "walk_to_desk", "emotion": "neutral", "narration": "Walk to the desk.", "environment": "office", "props": ["desk", "computer"], "camera": "three_quarter" },
+    { "intent": "hold_phone", "emotion": "happy", "narration": "Read the screen up close.", "environment": "office", "props": ["phone"], "prop_orientation": { "phone": "character" }, "camera": "close" },
+    { "intent": "put_down_phone", "emotion": "neutral", "narration": "Put it down.", "environment": "office", "props": ["phone", "desk"], "prop_orientation": { "phone": "character" }, "camera": "medium" },
+    { "intent": "walk_to_chair", "emotion": "neutral", "narration": "Walk to the chair.", "environment": "office", "props": ["chair", "desk"], "camera": "three_quarter" },
+    { "intent": "sit_down", "emotion": "thinking", "narration": "Sit properly.", "environment": "office", "props": ["chair", "desk"], "camera": "side" },
+    { "intent": "sip_seated", "emotion": "happy", "narration": "A sip while seated.", "environment": "office", "props": ["cup", "chair"], "prop_anchor": { "cup": "mouth" }, "camera": "medium" },
+    { "intent": "stand_up", "emotion": "happy", "narration": "Stand up.", "environment": "office", "props": ["chair"], "camera": "medium" },
+    { "intent": "walk_home", "emotion": "happy", "narration": "The next one won't be missed.", "environment": "office", "props": ["desk", "chair"], "camera": "wide" }
+  ]
+}
