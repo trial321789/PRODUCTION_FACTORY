@@ -68,7 +68,7 @@ export function createForest(scene) {
   // clearing disc under the subject so it pops from the forest floor.
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(60, 48),
-    new THREE.MeshStandardMaterial({ color: 0x10241a, roughness: 1 })
+    new THREE.MeshStandardMaterial({ color: 0x1c3626, roughness: 1 })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
@@ -76,7 +76,7 @@ export function createForest(scene) {
 
   const clearing = new THREE.Mesh(
     new THREE.CircleGeometry(3.4, 40),
-    new THREE.MeshStandardMaterial({ color: 0x1a3625, roughness: 1 }) // close to outer ground: no hard disc edge
+    new THREE.MeshStandardMaterial({ color: 0x2a4a32, roughness: 1 }) // close to outer ground: no hard disc edge
   );
   clearing.rotation.x = -Math.PI / 2;
   clearing.position.y = 0.015;
@@ -173,7 +173,7 @@ export function createForest(scene) {
   const fogGeo = new THREE.BufferGeometry();
   fogGeo.setAttribute('position', new THREE.BufferAttribute(fogPos, 3));
   const fog = new THREE.Points(fogGeo, new THREE.PointsMaterial({
-    color: 0x9db4de, size: 0.85, map: dot, transparent: true, opacity: 0.1, depthWrite: false,
+    color: 0x9db4de, size: 0.3, map: dot, transparent: true, opacity: 0.05, depthWrite: false,
   }));
   scene.add(fog);
 
@@ -196,6 +196,40 @@ export function createForest(scene) {
   const swarm = new THREE.Points(swarmGeo, swarmMat);
   scene.add(swarm);
 
+  // Rain streaks (activated by setStorm). Deterministic positions via mulberry32.
+  const rainCount = 360;
+  const rainBase = new Float32Array(rainCount * 3);
+  const rainPos = new Float32Array(rainCount * 3);
+  const rainSpeed = new Float32Array(rainCount);
+  for (let i = 0; i < rainCount; i++) {
+    rainBase[i * 3] = (rnd() - 0.5) * 14;
+    rainBase[i * 3 + 1] = 1.5 + rnd() * 6;
+    rainBase[i * 3 + 2] = (rnd() - 0.5) * 14;
+    rainSpeed[i] = 1.2 + rnd() * 1.6;
+  }
+  const rainGeo = new THREE.BufferGeometry();
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+  const rainMat = new THREE.PointsMaterial({
+    color: 0xb8c8e8, size: 0.05, map: softDotTexture(), transparent: true,
+    opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const rain = new THREE.Points(rainGeo, rainMat);
+  scene.add(rain);
+
+  // Flood plane: rises with setFlood(level). Blue, slightly emissive so it
+  // reads as rising water against the dark ground.
+  const flood = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 24),
+    new THREE.MeshStandardMaterial({
+      color: 0x16405e, roughness: 0.35, metalness: 0.1,
+      emissive: 0x123a5c, emissiveIntensity: 0.9, transparent: true, opacity: 0,
+    })
+  );
+  flood.rotation.x = -Math.PI / 2;
+  flood.position.set(0, -0.06, 0);
+  flood.receiveShadow = true;
+  scene.add(flood);
+
   return {
     update(t) {
       for (let i = 0; i < fogCount; i++) {
@@ -204,10 +238,29 @@ export function createForest(scene) {
         fogPos[i * 3 + 2] = fogBase[i * 3 + 2] + Math.cos(t * 0.17 + i) * 0.7;
       }
       fogGeo.attributes.position.needsUpdate = true;
+
+      // Rain fall (resets each drop once it passes the ground).
+      if (rainMat.opacity > 0) {
+        for (let i = 0; i < rainCount; i++) {
+          rainPos[i * 3 + 1] = rainBase[i * 3 + 1] - (t * rainSpeed[i]) % 7.5;
+          if (rainPos[i * 3 + 1] < -0.6) rainPos[i * 3 + 1] += 7.5;
+          rainPos[i * 3] = rainBase[i * 3];
+          rainPos[i * 3 + 2] = rainBase[i * 3 + 2];
+        }
+        rainGeo.attributes.position.needsUpdate = true;
+      }
+
       swarm.rotation.y = t * 0.04;
     },
     setSwarm(alpha) {
       swarmMat.opacity = alpha;
+    },
+    setStorm(alpha) {
+      rainMat.opacity = alpha;
+    },
+    setFlood(level) {
+      flood.position.y = -0.06 + level * 0.75;
+      flood.material.opacity = level;
     },
   };
 }

@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 
-// Menacing spider predator with eight legs and a hanging thread.
+// Menacing spider predator: eight legs, hanging thread, and glowing red eyes
+// that read in the dark. Lunge = a quick forward dash then settle.
 export function createSpider(scene) {
   const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: 0x120c12, roughness: 0.45 });
+  const mat = new THREE.MeshStandardMaterial({ color: 0x2e1c26, roughness: 0.45 });
 
   const abdomen = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 10), mat);
   abdomen.position.set(0, 0.42, -0.16);
@@ -14,10 +15,19 @@ export function createSpider(scene) {
   head.position.set(0, 0.38, 0.2);
   g.add(head);
 
+  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff3322 });
   for (const s of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff3322 }));
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), eyeMat);
     eye.position.set(s * 0.06, 0.44, 0.31);
     g.add(eye);
+    // Red glow behind each eye so the predator reads in total darkness.
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      color: 0xff2211, transparent: true, opacity: 0.55,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+    }));
+    glow.position.set(s * 0.06, 0.44, 0.27);
+    glow.scale.set(0.16, 0.16, 1);
+    g.add(glow);
   }
 
   const legs = [];
@@ -44,7 +54,7 @@ export function createSpider(scene) {
   g.position.set(0, 0, -2);
   scene.add(g);
 
-  const state = { visible: 0, pos: new THREE.Vector3(0, 0, -2), lunge: 0 };
+  const state = { visible: 0, pos: new THREE.Vector3(0, 0, -2), lunge: 0, lungePhase: 0 };
   const target = new THREE.Vector3();
 
   return {
@@ -52,14 +62,26 @@ export function createSpider(scene) {
     set(params) {
       if (params.pos) target.fromArray(params.pos);
       if (params.visible !== undefined) state.visible = params.visible;
-      if (params.lunge !== undefined) state.lunge = params.lunge;
+      if (params.lunge !== undefined) {
+        state.lunge = params.lunge;
+        if (params.lunge > 0.5) state.lungePhase = 0; // trigger a lunge dash
+      }
     },
     update(t) {
-      g.position.lerp(target, 0.18);
+      if (state.lunge > 0.5) {
+        // Quick forward dash (lunge) then settle back.
+        state.lungePhase = Math.min(1, state.lungePhase + 0.14);
+        const lungeZ = Math.sin(state.lungePhase * Math.PI) * 1.5;
+        g.position.lerp(target, 0.3);
+        g.position.z += lungeZ;
+      } else {
+        g.position.lerp(target, 0.18);
+        state.lungePhase = 0;
+      }
       g.visible = state.visible > 0.5;
-      g.position.y = Math.abs(Math.sin(t * 3)) * 0.03 + state.lunge * 0.05;
+      g.position.y = Math.abs(Math.sin(t * 3)) * 0.03 + state.lunge * 0.04;
       legs.forEach((leg, i) => {
-        leg.rotation.x = Math.sin(t * 4 + i * 0.8) * 0.12;
+        leg.rotation.x = Math.sin(t * (4 + state.lunge * 10) + i * 0.8) * (0.12 + state.lunge * 0.5);
       });
       thread.visible = g.position.y > -0.5;
     },

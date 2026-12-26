@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 
-// Tiny ant: three body segments, six legs, antennae, carryable crumb.
+// Ant with an always-alive idle layer: breath + blink (never a frozen frame).
+// Scared state adds shaking, fast antennae and a panicked look.
 export function createAnt(scene) {
   const g = new THREE.Group();
-  const shell = new THREE.MeshStandardMaterial({ color: 0x4a1f18, roughness: 0.5 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x24100c, roughness: 0.5 });
+  const shell = new THREE.MeshStandardMaterial({ color: 0x4a1f18, roughness: 0.45 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x1a0b08, roughness: 0.5 });
   const crumbMat = new THREE.MeshStandardMaterial({ color: 0xe8c56a, roughness: 0.8 });
 
   const abdomen = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10), shell);
@@ -20,10 +21,13 @@ export function createAnt(scene) {
   head.position.set(0, 0.24, 0.22);
   g.add(head);
 
+  // Blinkable eyes (scale y to close).
+  const eyes = [];
   for (const s of [-1, 1]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), dark);
     eye.position.set(s * 0.08, 0.28, 0.32);
     g.add(eye);
+    eyes.push(eye);
   }
 
   const antennae = [];
@@ -32,6 +36,7 @@ export function createAnt(scene) {
     a.position.set(s * 0.06, 0.4, 0.33);
     a.rotation.z = s * 0.4;
     a.rotation.x = -0.3;
+    a.userData.side = s; // remember which side this antenna is on
     g.add(a);
     antennae.push(a);
   }
@@ -60,6 +65,7 @@ export function createAnt(scene) {
   const state = {
     walk: 0, scared: 0, carry: 0, happy: 0, hidden: 0,
     look: new THREE.Vector3(0, 0.2, 1),
+    breath: 0,
   };
 
   return {
@@ -71,18 +77,36 @@ export function createAnt(scene) {
       }
     },
     update(t) {
-      const phase = t * 12 * Math.max(state.walk, 0.25);
-      legs.forEach((leg, i) => {
-        leg.rotation.x = Math.sin(phase + i * 1.2) * 0.5 * Math.max(state.walk, 0.15);
-      });
-      g.position.y = Math.abs(Math.sin(phase)) * 0.02 * state.walk;
+      // --- Always-alive idle layer: breath + blink ---
+      state.breath += 0.06;
+      const breathSway = Math.sin(state.breath) * 0.012;
+      g.scale.setScalar(1 + breathSway);
+      g.position.z = Math.cos(state.breath) * 0.004;
 
+      const blinkPhase = t % 3.2;
+      const blink = blinkPhase < 0.15 ? 1 - Math.abs(blinkPhase / 0.075 - 1) : 0;
+      // Eyes grow when scared (alarm), blink shrinks them closed.
+      const scaredGrow = 1 + state.scared * 0.55;
+      for (const eye of eyes) eye.scale.set(scaredGrow, 1 - blink * 0.9, scaredGrow);
+
+      // --- Walk / locomotion ---
+      const walk = Math.max(state.walk, 0);
+      const phase = t * 12 * Math.max(walk, 0.25);
+      legs.forEach((leg, i) => {
+        leg.rotation.x = Math.sin(phase + i * 1.2) * 0.5 * Math.max(walk, 0.15);
+      });
+      g.position.y = Math.abs(Math.sin(phase)) * 0.02 * walk;
+
+      // --- Antennae: calm sniffing vs panicked flickering ---
       antennae.forEach((a, i) => {
-        a.rotation.x = -0.3 + Math.sin(t * 6 + i) * 0.15 + state.scared * 0.3;
+        const scaredAmp = state.scared * 0.5;
+        const side = a.userData.side;
+        a.rotation.x = -0.3 + Math.sin(t * (6 + state.scared * 14) + i) * (0.15 + scaredAmp);
+        a.rotation.z = side * (0.4 + scaredAmp * 0.6);
       });
 
       g.rotation.y = Math.atan2(state.look.x, state.look.z) * 0.45;
-      g.rotation.z = state.scared * Math.sin(t * 30) * 0.06;
+      g.rotation.z = state.scared * Math.sin(t * 40) * 0.08;
       g.visible = state.hidden < 0.5;
       crumb.visible = state.carry > 0.5;
     },
