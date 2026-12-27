@@ -1,0 +1,82 @@
+paprika3d
+Copyright 2026 the paprika3d authors
+
+This product is licensed under the Apache License, Version 2.0 (LICENSE).
+It bundles third-party software, each under its own licence; see THIRD_PARTY_NOTICES.md in each published build.
+
+fx.js's water() follows WaterThreeJS by mohamedachrefelouafi (https://github.com/achrefelouafi/WaterThreeJS), MIT
+licence; the licence is fx/third-party/WaterThreeJS.LICENSE and is carried in fx.js and THIRD_PARTY_NOTICES.md.
+
+skills/papercraft is papercraft by Shikhar (https://github.com/xikhar/papercraft), MIT licence, adapted for paprika3d;
+its licence is skills/papercraft/LICENSE.
+
+skills/pixel-diorama is Diorama by Nehal Kanak (https://github.com/sloemo01/diorama), MIT licence, adapted for paprika3d;
+its licence is skills/pixel-diorama/LICENSE.
+
+skills/inkworks is Inkworks by exploraX (https://github.com/Moh4696/inkworks-skill), MIT licence, adapted for paprika3d;
+its licence is skills/inkworks/LICENSE.
+
+skills/psx-lowpoly is threejs-psx-shader by the psx-shader contributors (https://github.com/lferreira457/threejs-psx-shader), a port of
+Math-Man/URP-PSX-FORKED, and Low-Poly-Modeling-Skill by Parsifal (https://github.com/IAmTheParsifal/Low-Poly-Modeling-Skill), MIT
+licence, adapted for paprika3d; its licences are skills/psx-lowpoly/LICENSE and skills/psx-lowpoly/LICENSE-Low-Poly-Modeling-Skill.
+
+skills/painterly ports the Kuwahara effect from @react-three/postprocessing (https://github.com/pmndrs/react-postprocessing), MIT,
+and the watercolour model from claude-drawing-skill (https://github.com/cloveric/claude-drawing-skill), MIT; its licences are
+skills/painterly/LICENSE-react-postprocessing and skills/painterly/LICENSE-claude-drawing-skill.
+
+skills/ghibli-anime is ghibli-threejs by nicksonthc (https://github.com/nicksonthc/ghibli-threejs), with parts of cel-toon-3d by
+Jasbenben (https://github.com/Jasbenben/cel-toon-3d) and three-anime-style by xymeow (https://github.com/xymeow/three-anime-style),
+MIT licence, adapted for paprika3d; its licences are skills/ghibli-anime/LICENSE, skills/ghibli-anime/LICENSE-cel-toon-3d and
+skills/ghibli-anime/LICENSE-three-anime-style.
+
+skills/pixelcore is pixelcore by Shikhar (https://github.com/xikhar/pixelcore), MIT licence, adapted for paprika3d;
+its licence is skills/pixelcore/LICENSE.
+
+skills/living-ascii is living-ascii by Yusen (https://github.com/yusen-dev/living-ascii), MIT licence, adapted for paprika3d;
+its licence is skills/living-ascii/LICENSE.
+
+skills/ez-tree is ez-tree by Daniel Greenheck (https://github.com/dgreenheck/ez-tree), MIT licence, adapted for paprika3d;
+its licence is skills/ez-tree/LICENSE.
+
+skills/ez-tree/templates/proc-three-tree vendors ProcThreeTree v2.4.0 by SamG-Coder and contributors
+(https://github.com/SamG-Coder/ProcThreeTree), MIT licence; its licence is skills/ez-tree/templates/proc-three-tree/LICENSE.
+
+skills/procedural-buildings follows BuildingGeneratorThreeJS by mohamedachrefelouafi
+(https://github.com/achrefelouafi/BuildingGeneratorThreeJS), MIT licence, adapted for paprika3d;
+its licence is skills/procedural-buildings/LICENSE.
+
+skills/procedural-worlds combines threejs-procedural-dungeon by Majid Manzarpour
+(https://github.com/majidmanzarpour/threejs-procedural-dungeon), three-wfc by fennec
+(https://github.com/Fennec-hub/three-wfc) and ndwfc by Lingdong Huang (https://github.com/LingDong-/ndwfc),
+MIT licences, adapted for paprika3d; their licences are skills/procedural-worlds/LICENSE-dungeon,
+skills/procedural-worlds/LICENSE-three-wfc and skills/procedural-worlds/LICENSE-ndwfc.
+
+skills/procedural-ik follows threejs-procedural-spider by Majid Manzarpour
+(https://github.com/majidmanzarpour/threejs-procedural-spider), MIT licence, adapted for paprika3d;
+its licence is skills/procedural-ik/LICENSE.
+
+skills/procedural-rocks follows SeedRock by the SeedRock contributors (https://github.com/reed-soul/SeedRock),
+MIT licence, adapted for paprika3d; its licence is skills/procedural-rocks/LICENSE.
+
+skills/prop-craft, skills/moebius-sable and skills/claymation are by the paprika3d authors, MIT licence;
+each folder carries its LICENSE file.
+
+skills/dither-1bit follows dithering-shader by Niccolo Fanton (https://github.com/niccolofanton/dithering-shader),
+MIT licence, adapted for paprika3d; its licence is skills/dither-1bit/LICENSE.
+
+skills/crosshatch-sketch follows sketch by Jaume Sanchez / thespite (https://github.com/spite/sketch),
+MIT licence, adapted for paprika3d; its licence is skills/crosshatch-sketch/LICENSE.
+
+skills/comic-halftone follows inkwell by Velkina (https://github.com/VelkinaStudio/inkwell),
+MIT licence, adapted for paprika3d; its licence is skills/comic-halftone/LICENSE.
+
+skills/voxel-art follows voxelize-3d-model by pinion05 (https://github.com/pinion05/voxelize-3d-model),
+MIT licence, adapted for paprika3d; its licence is skills/voxel-art/LICENSE.
+
+skills/extract-taste and skills/photographing-software (with its references/device-frames.md) are from skills by
+Julien Thibeaut (https://github.com/ibelick/skills), MIT licence, adapted for
+paprika3d; each folder carries its LICENSE file.
+
+skills/threejs-game/references/site-hero.md adapts reference techniques and craft guidelines from MotionSites Web Builder
+(https://github.com/Motionsites-AI/claude-skill, commit a57e6d2), MIT licence; its licence is
+skills/threejs-game/LICENSE-MotionSites.

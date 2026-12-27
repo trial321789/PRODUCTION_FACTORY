@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Asset Gallery — props/creatures/presets/archer proof</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #191423; }
+  #app { position: relative; width: 100%; height: 100%; }
+  canvas { display: block; touch-action: none; }
+  button { cursor: pointer; font: 600 13px system-ui, sans-serif; }
+  #menuBtn {
+    position: fixed; left: 12px; top: 12px; z-index: 40;
+    background: rgba(20,16,34,0.9); color: #f2eee6; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px; padding: 9px 14px; letter-spacing: 0.4px;
+  }
+  #menuBtn:hover { background: rgba(60,45,110,0.95); }
+  #packBar { position: fixed; right: 12px; top: 12px; z-index: 40; display: flex; gap: 8px; }
+  #packBar button, #zoomBar button {
+    background: rgba(20,16,34,0.9); color: #f2eee6; border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px; padding: 9px 16px; letter-spacing: 0.3px;
+  }
+  #packBar button.active { background: #7c3aed; border-color: #c4b5fd; color: #fff; }
+  #packBar button:hover, #zoomBar button:hover { background: rgba(80,60,140,0.95); }
+  #zoomBar { position: fixed; right: 12px; bottom: 12px; z-index: 40; display: flex; gap: 8px; }
+  #zoomBar button { width: 42px; height: 42px; border-radius: 50%; font-size: 20px; line-height: 1; padding: 0; }
+  #menu {
+    position: fixed; left: 0; top: 0; height: 100%; width: 340px; z-index: 35;
+    background: rgba(13,10,24,0.97); border-right: 1px solid rgba(255,255,255,0.25);
+    transform: translateX(-105%); transition: transform 0.22s ease;
+    display: flex; flex-direction: column; color: #f2eee6;
+  }
+  #menu.open { transform: translateX(0); }
+  .menuHead { display: flex; gap: 8px; padding: 12px 12px 8px; align-items: center; }
+  .menuTitle { font: 700 13px system-ui, sans-serif; letter-spacing: 1px; color: #d8c8ff; flex: 0 0 auto; }
+  .searchInput {
+    flex: 1; min-width: 0; padding: 10px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.1); color: #fff; font: 14px system-ui, sans-serif; outline: none;
+    pointer-events: auto; position: relative; z-index: 2;
+  }
+  .searchInput:focus { border-color: #c4b5fd; background: rgba(124,58,237,0.25); }
+  .searchInput::placeholder { color: rgba(255,255,255,0.5); }
+  .closeBtn {
+    width: 38px; height: 38px; flex: 0 0 38px; border-radius: 8px; background: transparent; color: #f2eee6;
+    border: 1px solid rgba(255,255,255,0.3); font-size: 16px;
+  }
+  #crumbBar {
+    display: flex; align-items: center; gap: 9px; padding: 9px 14px;
+    border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14);
+    background: rgba(124,58,237,0.22); font: 600 13px system-ui, sans-serif; min-height: 42px;
+  }
+  #crumbBack {
+    background: rgba(255,255,255,0.1); color: #e8e2f2; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px;
+  }
+  #crumbBack:hover { background: rgba(124,58,237,0.6); }
+  #crumbText { color: #fff; letter-spacing: 0.3px; }
+  #crumbClear {
+    margin-left: auto; background: transparent; color: #fca5a5; border: 1px solid rgba(252,165,165,0.5);
+    border-radius: 999px; padding: 4px 11px; font-size: 12px;
+  }
+  #indexList { flex: 1; overflow-y: auto; padding: 8px; }
+  .idxRow {
+    display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+    background: transparent; color: #e8e2f2; border: 1px solid transparent; border-radius: 8px;
+    padding: 7px 9px; font: 13px system-ui, sans-serif;
+  }
+  .idxRow:hover { background: rgba(124,58,237,0.35); }
+  .idxRow.sel { background: rgba(124,58,237,0.65); border-color: #c4b5fd; color: #fff; }
+  .idxNum {
+    flex: 0 0 34px; text-align: center; font-weight: 700; font-size: 11px;
+    background: rgba(255,255,255,0.12); border-radius: 6px; padding: 3px 0; color: #d8c8ff;
+  }
+  .idxName { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .idxTag { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #cfd8ff; }
+  .idxTag.tn { background: #b45309; color: #fff7ed; }
+  .idxTag.horror { background: #7f1d1d; color: #fee2e2; }
+  .packRow {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; margin: 4px 0;
+    background: rgba(255,255,255,0.06); color: #f2eee6; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px; padding: 13px 12px; font: 700 14px system-ui, sans-serif;
+  }
+  .packRow:hover { background: rgba(124,58,237,0.4); }
+  .packRow .cnt { margin-left: auto; font-size: 12px; font-weight: 700; background: rgba(0,0,0,0.3); border-radius: 999px; padding: 3px 10px; }
+  .packRow .arr { color: #d8c8ff; font-size: 16px; }
+  .menuFoot { padding: 9px 12px; border-top: 1px solid rgba(255,255,255,0.18); font: 12px system-ui, sans-serif; color: #b8aee0; }
+  #stageName {
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 40; display: none;
+    text-align: center; pointer-events: none; max-width: 70%;
+  }
+  #stageName .nm { font: 800 30px system-ui, sans-serif; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.8); letter-spacing: 0.3px; }
+  #stageName .kb { font: 600 13px system-ui, sans-serif; color: #d8c8ff; text-shadow: 0 2px 8px rgba(0,0,0,0.8); margin-top: 3px; }
+  #stageDesc {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: none;
+    align-items: center; gap: 14px; max-width: 76%;
+    background: rgba(13,10,24,0.92); color: #f2eee6; border: 1px solid rgba(196,181,253,0.7); border-radius: 16px;
+    padding: 12px 16px;
+  }
+  #stageDesc .txt { font: 500 14px/1.5 system-ui, sans-serif; text-align: center; white-space: pre-wrap; }
+  .navBtn {
+    flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; font-size: 22px;
+    background: rgba(124,58,237,0.85); color: #fff; border: 1px solid #c4b5fd;
+  }
+  .navBtn:hover { background: #7c3aed; }
+  #exitStage {
+    position: fixed; top: 124px; left: 50%; transform: translateX(-50%); z-index: 40; display: none;
+    background: rgba(20,16,34,0.92); color: #f2eee6; border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px; padding: 8px 18px;
+  }
+  #report {
+    position: fixed; left: 12px; bottom: 12px; z-index: 20; max-width: 38%;
+    color: #f2eee6; background: rgba(10,8,18,0.72); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px; padding: 9px 12px; font: 12px/1.45 system-ui, sans-serif; white-space: pre-wrap;
+  }
+  #hint {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20;
+    color: rgba(240,236,250,0.75); font: 600 13px system-ui, sans-serif; text-shadow: 0 2px 8px #000;
+    pointer-events: none; text-align: center;
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<button id="menuBtn" title="Open asset index (left)">☰ ASSETS</button>
+<div id="zoomBar">
+  <button id="zoomIn" title="Zoom in">+</button>
+  <button id="zoomOut" title="Zoom out">−</button>
+  <button id="zoomReset" title="Reset view">⌂</button>
+</div>
+<aside id="menu">
+  <div class="menuHead">
+    <span class="menuTitle">ASSETS</span>
+    <input id="search" class="searchInput" type="text" autocomplete="off" placeholder="Search… (in open pack)">
+    <button id="menuClose" class="closeBtn" title="Close">✕</button>
+  </div>
+  <div id="crumbBar"></div>
+  <div id="indexList"></div>
+  <div id="menuFoot" class="menuFoot"></div>
+</aside>
+<div id="stageName"><div class="nm"></div><div class="kb"></div></div>
+<button id="exitStage">✕ EXIT STAGE · Esc</button>
+<div id="stageDesc">
+  <button class="navBtn" id="prevBtn" title="Previous model (←)">‹</button>
+  <div class="txt"></div>
+  <button class="navBtn" id="nextBtn" title="Next model (→)">›</button>
+</div>
+<div id="hint">Drag to orbit · Scroll / + − to zoom · Click a model or pick from ☰ ASSETS to open its stage · ← → move between models</div>
+<div id="report">building gallery…</div>
+<script type="module" src="./asset-gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "production-factory-characters3d-library",
+  "private": true,
+  "type": "module",
+  "description": "3D character builders/presets/gait. type=module lets Node tests import the pure gait/IK math; Vite consumers alias 'three' as before."
+}

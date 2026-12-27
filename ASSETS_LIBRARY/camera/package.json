@@ -1,0 +1,6 @@
+{
+  "name": "production-factory-camera-library",
+  "private": true,
+  "type": "module",
+  "description": "Camera preset + shot-player library. type=module lets Node gate scripts/tests import these ESM files; Vite consumers alias 'three' as before."
+}

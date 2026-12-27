@@ -1,453 +1,762 @@
-﻿{
-    "version":  1,
-    "updated":  "2026-12-27",
-    "root":  "ASSETS_LIBRARY",
-    "license_note":  "All assets are original project work unless a row says otherwise. Audio assets are registered in ASSETS_LIBRARY/AUDIO_LICENSES.md.",
-    "characters":  [
-                       {
-                           "scale":  1,
-                           "id":  "worker_01",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/worker_01.json",
-                           "tags":  [
-                                        "human",
-                                        "casual"
-                                    ],
-                           "name":  "Worker",
-                           "compatible":  [
-                                              "office",
-                                              "studio"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "worker_02",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/worker_02.json",
-                           "tags":  [
-                                        "human",
-                                        "formal"
-                                    ],
-                           "name":  "Worker Top Hat",
-                           "compatible":  [
-                                              "studio",
-                                              "park"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "char_scientist",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_scientist.json",
-                           "tags":  [
-                                        "adult",
-                                        "professional"
-                                    ],
-                           "name":  "Scientist",
-                           "compatible":  [
-                                              "lab",
-                                              "office"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "char_executive",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_executive.json",
-                           "tags":  [
-                                        "adult",
-                                        "business"
-                                    ],
-                           "name":  "Executive",
-                           "compatible":  [
-                                              "office",
-                                              "cafe"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "char_kid",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_kid.json",
-                           "tags":  [
-                                        "child",
-                                        "playful"
-                                    ],
-                           "name":  "Kid",
-                           "compatible":  [
-                                              "park",
-                                              "school"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "char_artist",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_artist.json",
-                           "tags":  [
-                                        "adult",
-                                        "creative"
-                                    ],
-                           "name":  "Artist",
-                           "compatible":  [
-                                              "studio",
-                                              "cafe"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "char_mechanic",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_mechanic.json",
-                           "tags":  [
-                                        "adult",
-                                        "worker"
-                                    ],
-                           "name":  "Mechanic",
-                           "compatible":  [
-                                              "factory",
-                                              "shop"
-                                          ]
-                       },
-                       {
-                           "scale":  1,
-                           "id":  "char_teacher",
-                           "orientation":  "+Z",
-                           "license":  "original",
-                           "file":  "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_teacher.json",
-                           "tags":  [
-                                        "adult",
-                                        "educator"
-                                    ],
-                           "name":  "Teacher",
-                           "compatible":  [
-                                              "school",
-                                              "library"
-                                          ]
-                       }
-                   ],
-    "environments":  [
-                         {
-                             "mood":  "studio",
-                             "id":  "studio",
-                             "tags":  [
-                                          "neutral"
-                                      ]
-                         },
-                         {
-                             "mood":  "night",
-                             "id":  "bedroom",
-                             "tags":  [
-                                          "interior",
-                                          "home"
-                                      ]
-                         },
-                         {
-                             "mood":  "warm_room",
-                             "id":  "office",
-                             "tags":  [
-                                          "interior",
-                                          "work"
-                                      ]
-                         },
-                         {
-                             "mood":  "day",
-                             "id":  "school",
-                             "tags":  [
-                                          "interior"
-                                      ]
-                         },
-                         {
-                             "mood":  "cold_lab",
-                             "id":  "hospital",
-                             "tags":  [
-                                          "interior"
-                                      ]
-                         },
-                         {
-                             "mood":  "dusk",
-                             "id":  "street",
-                             "tags":  [
-                                          "exterior"
-                                      ]
-                         },
-                         {
-                             "mood":  "day",
-                             "id":  "park",
-                             "tags":  [
-                                          "exterior"
-                                      ]
-                         },
-                         {
-                             "mood":  "warm_room",
-                             "id":  "shop",
-                             "tags":  [
-                                          "interior"
-                                      ]
-                         },
-                         {
-                             "mood":  "dusk",
-                             "id":  "factory",
-                             "tags":  [
-                                          "interior"
-                                      ]
-                         },
-                         {
-                             "mood":  "cold_lab",
-                             "id":  "lab",
-                             "tags":  [
-                                          "interior"
-                                      ]
-                         },
-                         {
-                             "mood":  "studio",
-                             "id":  "abstract",
-                             "tags":  [
-                                          "stylized"
-                                      ]
-                         },
-                         {
-                             "mood":  "warm_room",
-                             "id":  "cafe",
-                             "tags":  [
-                                          "interior",
-                                          "social"
-                                      ]
-                         },
-                         {
-                             "mood":  "cold_lab",
-                             "id":  "gym",
-                             "tags":  [
-                                          "interior",
-                                          "sport"
-                                      ]
-                         },
-                         {
-                             "mood":  "warm_room",
-                             "id":  "library",
-                             "tags":  [
-                                          "interior",
-                                          "quiet"
-                                      ]
-                         },
-                         {
-                             "mood":  "night",
-                             "id":  "rooftop",
-                             "tags":  [
-                                          "exterior"
-                                      ]
-                         }
-                     ],
-    "props":  [
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "lamp"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "plant"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "crate"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "desk"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "phone"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "clock"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "book"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "bed"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "tasks"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "chair"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "forward",
-                      "id":  "computer"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "money"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "car"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "wrench"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "cup"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "ball"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "door"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "window"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "world",
-                      "id":  "sofa"
-                  },
-                  {
-                      "interactive":  false,
-                      "front":  "forward",
-                      "id":  "tv"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "bottle"
-                  },
-                  {
-                      "interactive":  true,
-                      "front":  "up",
-                      "id":  "backpack"
-                  }
-              ],
-    "actions":  [
-                    "idle",
-                    "notice_right",
-                    "reach",
-                    "surprise",
-                    "shrug",
-                    "laugh",
-                    "point",
-                    "jump",
-                    "walk",
-                    "scroll",
-                    "clock_check",
-                    "overwhelmed",
-                    "sit",
-                    "think",
-                    "run",
-                    "view_phone",
-                    "sip",
-                    "stand",
-                    "wave_hello",
-                    "thumbs_up",
-                    "facepalm",
-                    "nod",
-                    "shake_head"
-                ],
-    "vfx":  [
-                "speed_lines",
-                "shockwave",
-                "dust",
-                "sparks",
-                "highlight",
-                "arrow",
-                "notification",
-                "confetti",
-                "smoke"
-            ],
-    "lighting":  [
-                     "studio",
-                     "day",
-                     "dusk",
-                     "night",
-                     "warm_room",
-                     "cold_lab"
-                 ],
-    "textures":  [
-                     {
-                         "id":  "tex_aerial_asphalt_01",
-                         "name":  "Aerial Asphalt 01 (1k set)",
-                         "file":  "ASSETS_LIBRARY/textures/cc0-polyhaven/aerial_asphalt_01/aerial_asphalt_01_diff_1k.jpg",
-                         "license":  "CC0",
-                         "source":  "https://polyhaven.com/a/aerial_asphalt_01",
-                         "tags":  [
-                                      "asphalt",
-                                      "road",
-                                      "aerial",
-                                      "texture"
-                                  ],
-                         "channels":  [
-                                          "diffuse",
-                                          "nor_gl",
-                                          "roughness"
-                                      ],
-                         "compatible":  [
-                                            "city2.5d",
-                                            "diorama",
-                                            "three-js"
-                                        ]
-                     },
-                     {
-                         "id":  "tex_aerial_grass_rock",
-                         "name":  "Aerial Grass Rock (1k set)",
-                         "file":  "ASSETS_LIBRARY/textures/cc0-polyhaven/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
-                         "license":  "CC0",
-                         "source":  "https://polyhaven.com/a/aerial_grass_rock",
-                         "tags":  [
-                                      "grass",
-                                      "rock",
-                                      "terrain",
-                                      "aerial",
-                                      "texture"
-                                  ],
-                         "channels":  [
-                                          "diffuse",
-                                          "nor_gl",
-                                          "roughness"
-                                      ],
-                         "compatible":  [
-                                            "city2.5d",
-                                            "diorama",
-                                            "three-js"
-                                        ]
-                     }
-                 ]
+{
+  "version": 1,
+  "updated": "2026-12-27 (factory pass: threeJsCharacters/creatures/archerGLB/expressions/poses/threeJsProps/gait + tnVillage batch added)",
+  "root": "ASSETS_LIBRARY",
+  "license_note": "All assets are original project work unless a row says otherwise. Audio assets are registered in ASSETS_LIBRARY/AUDIO_LICENSES.md.",
+  "characters": [
+    {
+      "scale": 1,
+      "id": "worker_01",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/worker_01.json",
+      "tags": [
+        "human",
+        "casual"
+      ],
+      "name": "Worker",
+      "compatible": [
+        "office",
+        "studio"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "worker_02",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/worker_02.json",
+      "tags": [
+        "human",
+        "formal"
+      ],
+      "name": "Worker Top Hat",
+      "compatible": [
+        "studio",
+        "park"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "char_scientist",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_scientist.json",
+      "tags": [
+        "adult",
+        "professional"
+      ],
+      "name": "Scientist",
+      "compatible": [
+        "lab",
+        "office"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "char_executive",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_executive.json",
+      "tags": [
+        "adult",
+        "business"
+      ],
+      "name": "Executive",
+      "compatible": [
+        "office",
+        "cafe"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "char_kid",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_kid.json",
+      "tags": [
+        "child",
+        "playful"
+      ],
+      "name": "Kid",
+      "compatible": [
+        "park",
+        "school"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "char_artist",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_artist.json",
+      "tags": [
+        "adult",
+        "creative"
+      ],
+      "name": "Artist",
+      "compatible": [
+        "studio",
+        "cafe"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "char_mechanic",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_mechanic.json",
+      "tags": [
+        "adult",
+        "worker"
+      ],
+      "name": "Mechanic",
+      "compatible": [
+        "factory",
+        "shop"
+      ]
+    },
+    {
+      "scale": 1,
+      "id": "char_teacher",
+      "orientation": "+Z",
+      "license": "original",
+      "file": "godot/3d/STICK MAN/TEST PROJECT/data/characters/char_teacher.json",
+      "tags": [
+        "adult",
+        "educator"
+      ],
+      "name": "Teacher",
+      "compatible": [
+        "school",
+        "library"
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "mood": "studio",
+      "id": "studio",
+      "tags": [
+        "neutral"
+      ]
+    },
+    {
+      "mood": "night",
+      "id": "bedroom",
+      "tags": [
+        "interior",
+        "home"
+      ]
+    },
+    {
+      "mood": "warm_room",
+      "id": "office",
+      "tags": [
+        "interior",
+        "work"
+      ]
+    },
+    {
+      "mood": "day",
+      "id": "school",
+      "tags": [
+        "interior"
+      ]
+    },
+    {
+      "mood": "cold_lab",
+      "id": "hospital",
+      "tags": [
+        "interior"
+      ]
+    },
+    {
+      "mood": "dusk",
+      "id": "street",
+      "tags": [
+        "exterior"
+      ]
+    },
+    {
+      "mood": "day",
+      "id": "park",
+      "tags": [
+        "exterior"
+      ]
+    },
+    {
+      "mood": "warm_room",
+      "id": "shop",
+      "tags": [
+        "interior"
+      ]
+    },
+    {
+      "mood": "dusk",
+      "id": "factory",
+      "tags": [
+        "interior"
+      ]
+    },
+    {
+      "mood": "cold_lab",
+      "id": "lab",
+      "tags": [
+        "interior"
+      ]
+    },
+    {
+      "mood": "studio",
+      "id": "abstract",
+      "tags": [
+        "stylized"
+      ]
+    },
+    {
+      "mood": "warm_room",
+      "id": "cafe",
+      "tags": [
+        "interior",
+        "social"
+      ]
+    },
+    {
+      "mood": "cold_lab",
+      "id": "gym",
+      "tags": [
+        "interior",
+        "sport"
+      ]
+    },
+    {
+      "mood": "warm_room",
+      "id": "library",
+      "tags": [
+        "interior",
+        "quiet"
+      ]
+    },
+    {
+      "mood": "night",
+      "id": "rooftop",
+      "tags": [
+        "exterior"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "lamp"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "plant"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "crate"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "desk"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "phone"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "clock"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "book"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "bed"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "tasks"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "chair"
+    },
+    {
+      "interactive": true,
+      "front": "forward",
+      "id": "computer"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "money"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "car"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "wrench"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "cup"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "ball"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "door"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "window"
+    },
+    {
+      "interactive": false,
+      "front": "world",
+      "id": "sofa"
+    },
+    {
+      "interactive": false,
+      "front": "forward",
+      "id": "tv"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "bottle"
+    },
+    {
+      "interactive": true,
+      "front": "up",
+      "id": "backpack"
+    }
+  ],
+  "actions": [
+    "idle",
+    "notice_right",
+    "reach",
+    "surprise",
+    "shrug",
+    "laugh",
+    "point",
+    "jump",
+    "walk",
+    "scroll",
+    "clock_check",
+    "overwhelmed",
+    "sit",
+    "think",
+    "run",
+    "view_phone",
+    "sip",
+    "stand",
+    "wave_hello",
+    "thumbs_up",
+    "facepalm",
+    "nod",
+    "shake_head"
+  ],
+  "vfx": [
+    "speed_lines",
+    "shockwave",
+    "dust",
+    "sparks",
+    "highlight",
+    "arrow",
+    "notification",
+    "confetti",
+    "smoke"
+  ],
+  "lighting": [
+    "studio",
+    "day",
+    "dusk",
+    "night",
+    "warm_room",
+    "cold_lab"
+  ],
+  "textures": [
+    {
+      "id": "tex_aerial_asphalt_01",
+      "name": "Aerial Asphalt 01 (1k set)",
+      "file": "ASSETS_LIBRARY/textures/cc0-polyhaven/aerial_asphalt_01/aerial_asphalt_01_diff_1k.jpg",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/aerial_asphalt_01",
+      "tags": [
+        "asphalt",
+        "road",
+        "aerial",
+        "texture"
+      ],
+      "channels": [
+        "diffuse",
+        "nor_gl",
+        "roughness"
+      ],
+      "compatible": [
+        "city2.5d",
+        "diorama",
+        "three-js"
+      ]
+    },
+    {
+      "id": "tex_aerial_grass_rock",
+      "name": "Aerial Grass Rock (1k set)",
+      "file": "ASSETS_LIBRARY/textures/cc0-polyhaven/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/aerial_grass_rock",
+      "tags": [
+        "grass",
+        "rock",
+        "terrain",
+        "aerial",
+        "texture"
+      ],
+      "channels": [
+        "diffuse",
+        "nor_gl",
+        "roughness"
+      ],
+      "compatible": [
+        "city2.5d",
+        "diorama",
+        "three-js"
+      ]
+    }
+  ],
+  "threeJsCharacters": {
+    "note": "BigHead preset configs (data) \u2014 create via characters3d/presets.js createCharacter(name). Added 2026-12-27 factory pass.",
+    "file": "ASSETS_LIBRARY/characters3d/presets.js",
+    "builder": "ASSETS_LIBRARY/characters3d/bighead/index.js",
+    "presets": [
+      "kid",
+      "mom",
+      "dad",
+      "grandma",
+      "grandpa",
+      "toddler",
+      "teenager",
+      "twins",
+      "masked_intruder",
+      "ghost_child",
+      "bully",
+      "boss",
+      "worker",
+      "scientist",
+      "teacher",
+      "doctor",
+      "mechanic",
+      "hero",
+      "ninja",
+      "samurai",
+      "boxer",
+      "thug",
+      "cop",
+      "soldier",
+      "assassin",
+      "stranger",
+      "neighbor",
+      "crowd_unit"
+    ],
+    "specialBuilders": {
+      "twins": "createTwins() identical pair",
+      "ghost_child": "createGhostChild() translucent + ink sprite",
+      "masked_intruder": "createMaskedIntruder() blank mask + single orb"
+    }
+  },
+  "creatures": {
+    "note": "Procedural animal/creature builders \u2014 createCreature(name) in characters3d/creatures.js.",
+    "file": "ASSETS_LIBRARY/characters3d/creatures.js",
+    "creatures": [
+      "dog",
+      "cat",
+      "bird",
+      "rat",
+      "shadow_hound",
+      "spider_creature"
+    ]
+  },
+  "archerGLB": {
+    "note": "Stickman Archer skinned GLB (MIT, Abolfazl Soltan) \u2014 load via characters3d/stickman-archer/index.js loadStickmanArcher(variant{,url}).",
+    "folder": "ASSETS_LIBRARY/characters3d/stickman-archer/",
+    "license": "MIT (LICENSE file kept in folder)",
+    "variants": [
+      "archer",
+      "archer_blue",
+      "archer_gold",
+      "archer_green",
+      "archer_red",
+      "archer_violet"
+    ],
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Jump"
+    ]
+  },
+  "expressions": [
+    "neutral",
+    "happy",
+    "shock",
+    "forcedSmile",
+    "cry",
+    "crying",
+    "angry",
+    "deadpan",
+    "worried",
+    "terrified",
+    "suspicious",
+    "relieved",
+    "furious",
+    "blank_stare",
+    "evil_smile"
+  ],
+  "poses": [
+    "idle",
+    "point",
+    "shrug",
+    "cower",
+    "leanIn",
+    "midStep",
+    "crouch",
+    "hide_behind",
+    "point_back",
+    "cover_ears",
+    "hold_phone",
+    "swing_weapon",
+    "run_pose",
+    "sit_pose",
+    "fall_pose"
+  ],
+  "threeJsProps": {
+    "note": "Reusable prop builders with animation handles \u2014 props/3d/index.js. Each returns {group, mesh, state, update(t), trigger(), ...handles} where animated.",
+    "file": "ASSETS_LIBRARY/props/3d/index.js",
+    "props": [
+      "clock",
+      "cake",
+      "candle",
+      "chair",
+      "door",
+      "door_ajar",
+      "door_closed",
+      "phone",
+      "flashlight",
+      "flashlight_beam",
+      "framed_picture",
+      "bowl",
+      "cup",
+      "book",
+      "hanging_lamp",
+      "knife",
+      "bat",
+      "rope",
+      "key",
+      "padlock",
+      "mirror",
+      "doll",
+      "television",
+      "radio",
+      "curtain",
+      "wardrobe",
+      "bed",
+      "pillow",
+      "alarm_clock",
+      "laptop",
+      "monitor",
+      "desk",
+      "sofa",
+      "backpack",
+      "money_stack",
+      "plant",
+      "vase",
+      "digital_clock",
+      "whiteboard",
+      "checklist_board",
+      "arrow_sign",
+      "trash_bin",
+      "plate",
+      "fork",
+      "spoon",
+      "bottle",
+      "glass",
+      "kettle",
+      "toaster",
+      "sword",
+      "shield",
+      "staff",
+      "pistol_prop",
+      "impact_spark",
+      "shockwave_ring",
+      "dust_cloud",
+      "speed_lines",
+      "debris_chunk",
+      "crack_decal",
+      "blood_splat_sprite",
+      "doormat",
+      "light_switch",
+      "wall_lamp",
+      "ceiling_fan",
+      "window_pane",
+      "window_curtain",
+      "mailbox",
+      "streetlamp",
+      "car_simple"
+    ]
+  },
+  "gait": {
+    "note": "Planted-foot gait + 2-bone IK (pure math) \u2014 characters3d/gait.js, tests in characters3d/tests/gait.test.mjs.",
+    "file": "ASSETS_LIBRARY/characters3d/gait.js"
+  },
+  "tnVillage": {
+    "note": "Tamil Nadu village batch (tn_*): 17 archetypes (19 preset keys incl. aliases tn_naattukootam_farmer, tn_kalai_teacher) with attire via createTnCharacter; 73 prop builders + teashop alias in props/3d/tn-village.js (re-exported from props/3d/index.js). Palettes: terracotta/mustard/coconut green/brass/vermilion/indigo (TN_PALETTE).",
+    "charactersFile": "ASSETS_LIBRARY/characters3d/presets.js (createTnCharacter)",
+    "propsFile": "ASSETS_LIBRARY/props/3d/tn-village.js",
+    "archetypes": [
+      "tn_thatha",
+      "tn_paatti",
+      "tn_ayya",
+      "tn_amma",
+      "tn_payan",
+      "tn_ponnu",
+      "tn_teen_boy",
+      "tn_teen_girl",
+      "tn_farmer",
+      "tn_naattukootam_farmer",
+      "tn_vyapari",
+      "tn_pujari",
+      "tn_teacher",
+      "tn_kalai_teacher",
+      "tn_snake_charmer",
+      "tn_bus_conductor",
+      "tn_auto_driver",
+      "tn_police_local",
+      "tn_kid_street"
+    ],
+    "expressionsAdded": [
+      "respectful_namaste",
+      "fearful_shiver",
+      "suspicious_squint",
+      "village_curious",
+      "laughing_heartily",
+      "angry_shout",
+      "sad_tears",
+      "praying_eyes_closed"
+    ],
+    "posesAdded": [
+      "namaste_pose",
+      "praying_pose",
+      "squat_chai",
+      "squat_smoke_or_chai",
+      "carry_head_load",
+      "plow_farming",
+      "scooter_sit",
+      "temple_bow",
+      "sit_veranda",
+      "sit_on_porch_veranda",
+      "hunched"
+    ],
+    "props": [
+      "tn_kal_uruli",
+      "tn_chatti",
+      "tn_kudam",
+      "tn_mortar_pestle",
+      "tn_charpai",
+      "tn_terracotta_roof_tile",
+      "tn_cow_dung_cake_stack",
+      "tn_firewood_bundle",
+      "tn_chulha",
+      "tn_teashop",
+      "tn_sarai_small_teashop(alias)",
+      "tn_veranda_pillar",
+      "tn_thoranam",
+      "tn_kolam_decal",
+      "tn_idli_plate",
+      "tn_dosa_plate",
+      "tn_pongal_pot",
+      "tn_sambar_bowl",
+      "tn_rasam_bowl",
+      "tn_coconut_half",
+      "tn_banana_leaf_meal",
+      "tn_filter_coffee",
+      "tn_tea_glass",
+      "tn_banana_bunch",
+      "tn_sugarcane_stalk",
+      "tn_groundnut_heap",
+      "tn_paanai",
+      "tn_betel_leaf_box",
+      "tn_palm_jaggery",
+      "tn_scooter",
+      "tn_cycle_black",
+      "tn_bullock_cart",
+      "tn_auto_rickshaw",
+      "tn_share_auto",
+      "tn_bus_tnstc",
+      "tn_tractor",
+      "tn_boat_parisal",
+      "tn_fishing_catamaran",
+      "tn_hand_pump",
+      "tn_coconut_palm",
+      "tn_banana_plant",
+      "tn_banyan_tree",
+      "tn_neem_tree",
+      "tn_mango_tree",
+      "tn_tamarind_tree",
+      "tn_peepal_tree",
+      "tn_teak_tree",
+      "tn_curry_leaf_bush",
+      "tn_tulsi_madam",
+      "tn_paddy_field",
+      "tn_lily_pond",
+      "tn_canal_water",
+      "tn_murugan_temple_front",
+      "tn_kuladeivam_shrine",
+      "tn_pillaiyar_shrine",
+      "tn_deepastambham",
+      "tn_bell_temple",
+      "tn_kulam_tank",
+      "tn_stone_nandi",
+      "tn_gopuram_small",
+      "tn_vel_kambam",
+      "tn_kavadi",
+      "tn_pookka_plate",
+      "tn_arati_lamp",
+      "tn_ther_car",
+      "tn_mud_house_wall",
+      "tn_veranda_thinnai",
+      "tn_kottagai_roof",
+      "tn_well_stone",
+      "tn_silo_grain",
+      "tn_cattle_shed",
+      "tn_fence_thorns",
+      "tn_stone_boundary",
+      "tn_street_lamp_old"
+    ]
+  }
 }

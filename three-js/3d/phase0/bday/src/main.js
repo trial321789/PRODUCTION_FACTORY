@@ -3,15 +3,15 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { createMoebiusPipeline } from 'moebius-core/src/engine/moebius-pipeline.js';
 import { RENDER_PARAMS } from 'moebius-core/src/engine/render-params.js';
-import { toonMaterial, outlineMat, OUTLINES, addPropOutlines, makeRadialTexture } from '../../../../ASSETS_LIBRARY/materials/toon.js';
-import { createBigHeadPerson } from '../../../../ASSETS_LIBRARY/characters3d/bighead/index.js';
-import { buildNightRoom } from '../../../../ASSETS_LIBRARY/environments/night-room/index.js';
-import { buildStairwell, createStairActor } from '../../../../ASSETS_LIBRARY/environments/stairwell/index.js';
-import { applyShotsCamera } from '../../../../ASSETS_LIBRARY/camera/shotPlayer.js';
+import { toonMaterial, outlineMat, OUTLINES, addPropOutlines, makeRadialTexture } from '../../../../../ASSETS_LIBRARY/materials/toon.js';
+import { createBigHeadPerson } from '../../../../../ASSETS_LIBRARY/characters3d/bighead/index.js';
+import { buildNightRoom } from '../../../../../ASSETS_LIBRARY/environments/night-room/index.js';
+import { buildStairwell, createStairActor } from '../../../../../ASSETS_LIBRARY/environments/stairwell/index.js';
+import { applyShotsCamera } from '../../../../../ASSETS_LIBRARY/camera/shotPlayer.js';
 
 // =====================================================
-// PHASE 0 — "DON'T LOOK BACK" (30 s / 900 f @30, 540x960)
-// First build in three-js/3D/phase0. All reusable builders come
+// PHASE 0 / BDAY — "DON'T LOOK BACK" (30 s / 900 f @30, 540x960)
+// First build, moved to three-js/3d/phase0/bday. All reusable builders come
 // from ASSETS_LIBRARY (characters3d, environments, camera,
 // materials, procedural textures); this file holds only the
 // story: shot list, captions, pose timeline, grade, capture.
