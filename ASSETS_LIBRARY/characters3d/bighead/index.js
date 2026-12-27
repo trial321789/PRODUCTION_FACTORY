@@ -1,82 +1,236 @@
 // =====================================================
-// characters3d/bighead/index.js — big-head cartoon character factory
-// Production Factory asset library. One builder for all projects:
-// proportions/face/hair from the v5/v6 night-stairs films, matching
-// the reference reel's ink-face language (arc eyes happy, oval eyes
-// shock, brows on skin under fringe, O-mouth, bob hair options).
-// Caller adds .group to its scene/graph. Returns pivots for posing:
-// { group, headPivot, eyes, eyeArcs, browL, browR, mouthO, smile, arms, legs }
-// arms[i] = { pivot, hand, side }  legs[i] = { pivot, side } (hip pivots)
+// characters3d/bighead/index.js — rebuilt stable character factory
 // =====================================================
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { toonMaterial, toonGradientSoft, addOutline, box, rbox } from '../../materials/toon.js';
+import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+import { toonMaterial, box, rbox, addOutline, toonGradientSoft } from '../../materials/toon.js';
 
-export function createBigHeadPerson({ shirt = 0x3a7bd5, pants = 0x333a44, skin = 0xf6cf9f, hair = 0x4a2e1e, scale = 0.85, capColor = null, hairStyle = 'bob' } = {}) {
-    const g = new THREE.Group();
-    const matShirt = toonMaterial(shirt, { roughness: 0.85 });
-    const matPants = toonMaterial(pants, { roughness: 0.9 });
-    const matSkinL = toonMaterial(skin, { roughness: 0.65 });
-    const matHairL = toonMaterial(hair, { roughness: 0.9 });
-    matSkinL.gradientMap = toonGradientSoft; matHairL.gradientMap = toonGradientSoft;
-    const matFaceDark = toonMaterial(0x241a16, { roughness: 0.6 });
-    const legs = [-0.11, 0.11].map(lx => {
-        const pivot = new THREE.Group(); pivot.position.set(lx, 0.52, 0); g.add(pivot);
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.05, 0.52, 10), matPants);
-        leg.position.y = -0.26; pivot.add(leg); addOutline(leg, 1.12);
-        box(pivot, 0.15, 0.07, 0.26, matFaceDark, 0, -0.485, 0.05);
-        return { pivot, side: lx < 0 ? -1 : 1 };
-    });
-    const torsoMesh = rbox(g, 0.54, 0.62, 0.34, 0.1, matShirt, 0, 0.85, 0);
-    addOutline(torsoMesh, 1.045);
-    const arms = [-1, 1].map(side => {
-        const pivot = new THREE.Group(); pivot.position.set(side * 0.31, 1.08, 0); g.add(pivot);
-        const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.034, 0.3, 4, 8), matSkinL);
-        upper.position.y = -0.19; pivot.add(upper); addOutline(upper, 1.15);
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), matSkinL);
-        hand.position.y = -0.42; pivot.add(hand);
-        return { pivot, hand, side };
-    });
-    const headPivot = new THREE.Group(); headPivot.position.y = 1.22; g.add(headPivot);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), matSkinL);
-    head.position.y = 0.22; head.scale.set(1.18, 0.92, 0.95); headPivot.add(head); addOutline(head, 1.05);
-    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.365, 24, 12, 0, Math.PI * 2, 0, hairStyle === 'bob' ? 1.05 : 1.15), matHairL);
-    hairCap.position.y = 0.22; hairCap.scale.set(1.18, 0.95, 0.98); headPivot.add(hairCap); addOutline(hairCap, 1.04);
-    const hairSides = new THREE.Group(); headPivot.add(hairSides);
-    [-1, 1].forEach(sd => {
-        const panel = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.62, 0.30, 2, 0.05), matHairL);
-        panel.position.set(sd * 0.37, 0.06, -0.03); hairSides.add(panel); addOutline(panel, 1.06);
-    });
-    const hairBack = new THREE.Mesh(new RoundedBoxGeometry(0.58, 0.58, 0.10, 2, 0.04), matHairL);
-    hairBack.position.set(0, 0.08, -0.31); hairSides.add(hairBack);
-    hairSides.visible = hairStyle === 'bob' && capColor === null;
-    if (capColor !== null) {
-        const matCap = toonMaterial(capColor, { roughness: 0.8 });
-        const crown = new THREE.Mesh(new THREE.SphereGeometry(0.365, 20, 10, 0, Math.PI * 2, 0, 1.05), matCap);
-        crown.position.y = 0.235; headPivot.add(crown);
-        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.025, 16), matCap);
-        brim.position.set(0, 0.42, 0.3); brim.scale.set(1, 1, 1.3); headPivot.add(brim);
-        hairCap.visible = false;
+export function createBigHeadPerson({
+  shirt = 0x3a7bd5,
+  pants = 0x333a44,
+  skin = 0xf6cf9f,
+  hair = 0x4a2e1e,
+  scale = 0.85,
+  capColor = null,
+  hairStyle = 'bob'
+} = {}) {
+  const g = new THREE.Group();
+
+  const matShirt = toonMaterial(shirt, { roughness: 0.85 });
+  const matPants = toonMaterial(pants, { roughness: 0.9 });
+  const matSkin = toonMaterial(skin, { roughness: 0.65 });
+  const matHair = toonMaterial(hair, { roughness: 0.9 });
+  matSkin.gradientMap = toonGradientSoft;
+  matHair.gradientMap = toonGradientSoft;
+  const matFace = toonMaterial(0x241a16, { roughness: 0.6 });
+
+  // Legs
+  const legs = [-0.11, 0.11].map(lx => {
+    const pivot = new THREE.Group();
+    pivot.position.set(lx, 0.52, 0);
+    g.add(pivot);
+
+    const leg = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.042, 0.05, 0.52, 10),
+      matPants
+    );
+    leg.position.y = -0.26;
+    pivot.add(leg);
+    addOutline(leg, 1.12);
+
+    box(pivot, 0.15, 0.07, 0.26, matFace, 0, -0.485, 0.05);
+    return { pivot, side: lx < 0 ? -1 : 1 };
+  });
+
+  // Torso
+  const torso = rbox(g, 0.54, 0.62, 0.34, 0.1, matShirt, 0, 0.85, 0);
+  addOutline(torso, 1.045);
+
+  // Arms
+  const arms = [-1, 1].map(side => {
+    const pivot = new THREE.Group();
+    pivot.position.set(side * 0.31, 1.08, 0);
+    g.add(pivot);
+
+    const upper = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.034, 0.30, 4, 8),
+      matSkin
+    );
+    upper.position.y = -0.19;
+    pivot.add(upper);
+    addOutline(upper, 1.15);
+
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), matSkin);
+    hand.position.y = -0.42;
+    pivot.add(hand);
+
+    return { pivot, hand, side };
+  });
+
+  // Head
+  const headPivot = new THREE.Group();
+  headPivot.position.y = 1.22;
+  g.add(headPivot);
+
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.34, 24, 18),
+    matSkin
+  );
+  head.position.y = 0.22;
+  head.scale.set(1.18, 0.92, 0.95);
+  headPivot.add(head);
+  addOutline(head, 1.05);
+
+  // Hair: top cap + back (merged). Forehead/eyes clear. Styles: bob/long/braid.
+  if (capColor === null && (hairStyle === 'bob' || hairStyle === 'long' || hairStyle === 'braid')) {
+    const hairGeo = [];
+    const addGeo = (geo, pos, rot, scl) => {
+      const m = new THREE.Matrix4();
+      m.compose(pos, rot ? new THREE.Quaternion().setFromEuler(rot) : new THREE.Quaternion(), scl || new THREE.Vector3(1, 1, 1));
+      geo.applyMatrix4(m); hairGeo.push(geo);
+    };
+
+    // Top cap: tilted back so front edge sits above forehead
+    addGeo(new THREE.SphereGeometry(0.395, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.56),
+      new THREE.Vector3(0, 0.255, -0.05), new THREE.Euler(-0.38, 0, 0), new THREE.Vector3(1.18, 0.98, 1.02));
+
+    // back hair base - joined to crown (same merged mesh)
+    const backLen = hairStyle === 'long' ? 0.72 : 0.52;
+    addGeo(new THREE.SphereGeometry(0.34, 24, 16, Math.PI * 0.18, Math.PI * 1.64, Math.PI * 0.28, Math.PI * backLen),
+      new THREE.Vector3(0, 0.18, -0.11), new THREE.Euler(0.10, 0, 0), new THREE.Vector3(1.08, 1.0, 0.92));
+
+    const hair = new THREE.Mesh(BufferGeometryUtils.mergeGeometries(hairGeo), matHair);
+    headPivot.add(hair); addOutline(hair, 1.04);
+
+    // centre part groove on top surface (subtle)
+    const part = box(headPivot, 0.014, 0.18, 0.012, matHair, 0, 0.58, 0.12);
+    part.rotation.x = -0.45;
+
+    if (hairStyle === 'long') {
+      // free hair flowing down the back (till back, below neck)
+      const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.62, 6, 10), matHair);
+      tail.position.set(0, -0.18, -0.33);
+      tail.rotation.x = 0.18;
+      tail.scale.set(1.0, 1.0, 0.55);
+      headPivot.add(tail); addOutline(tail, 1.04);
     }
-    const eyeArcGeo = new THREE.TorusGeometry(0.045, 0.011, 8, 16, Math.PI);
-    const eyeArcs = [-0.13, 0.13].map(ex => {
-        const e = new THREE.Mesh(eyeArcGeo, matFaceDark);
-        e.position.set(ex, 0.26, 0.305); headPivot.add(e); return e;
-    });
-    const eyeGeo = new THREE.SphereGeometry(0.032, 10, 8);
-    const eyes = [-0.13, 0.13].map(ex => {
-        const e = new THREE.Mesh(eyeGeo, matFaceDark);
-        e.position.set(ex, 0.26, 0.30); e.scale.set(0.75, 1.25, 0.5); headPivot.add(e); return e;
-    });
-    const browGeo = new THREE.TorusGeometry(0.058, 0.010, 8, 16, Math.PI * 0.8);
-    const browL = new THREE.Mesh(browGeo, matFaceDark); browL.position.set(-0.13, 0.36, 0.285); browL.rotation.z = 0.31; headPivot.add(browL);
-    const browR = new THREE.Mesh(browGeo, matFaceDark); browR.position.set(0.13, 0.36, 0.285); browR.rotation.z = 0.31; headPivot.add(browR);
-    const mouthO = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), matFaceDark);
-    mouthO.position.set(0, 0.10, 0.30); mouthO.scale.set(0.001, 0.001, 0.5); mouthO.visible = false; headPivot.add(mouthO);
-    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.012, 8, 20, Math.PI), matFaceDark);
-    smile.position.set(0, 0.13, 0.31); smile.rotation.z = Math.PI; headPivot.add(smile);
-    g.scale.setScalar(scale);
-    return { group: g, headPivot, eyes, eyeArcs, browL, browR, mouthO, smile, arms, legs };
+
+    if (hairStyle === 'braid') {
+      // jadai / braid: tied criss-cross tail at back
+      const tie = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.022, 8, 16), matHair);
+      tie.position.set(0, -0.02, -0.33);
+      tie.rotation.y = Math.PI / 2;
+      headPivot.add(tie); addOutline(tie, 1.06);
+
+      const braidLen = 0.56;
+      const segments = 7;
+      for (let i = 0; i < segments; i++) {
+        const t = i / (segments - 1);
+        const y = -0.12 - t * braidLen;
+        const swing = Math.sin(i * Math.PI) * 0.028;
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.062 - t * 0.012, 10, 8), matHair);
+        bead.position.set(swing, y, -0.33 - t * 0.04);
+        bead.scale.set(1.05, 0.78, 0.9);
+        headPivot.add(bead);
+      }
+      // criss-cross weave overlay
+      for (let i = 0; i < segments - 1; i++) {
+        const t = (i + 0.5) / (segments - 1);
+        const y = -0.12 - t * braidLen;
+        const dir = i % 2 === 0 ? 1 : -1;
+        const weave = box(headPivot, 0.11, 0.028, 0.03, matHair, 0, y, -0.33 - t * 0.04);
+        weave.rotation.z = dir * 0.55;
+      }
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), matHair);
+      tip.position.set(0, -0.12 - braidLen - 0.03, -0.37);
+      headPivot.add(tip);
+    }
+  } else if (capColor !== null) {
+    const matCap = toonMaterial(capColor, { roughness: 0.8 });
+
+    const crown = new THREE.Mesh(
+      new THREE.SphereGeometry(0.365, 20, 10, 0, Math.PI * 2, 0, 1.05),
+      matCap
+    );
+    crown.position.y = 0.235;
+    headPivot.add(crown);
+
+    const brim = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.2, 0.2, 0.025, 16),
+      matCap
+    );
+    brim.position.set(0, 0.42, 0.3);
+    brim.scale.set(1, 1, 1.3);
+    headPivot.add(brim);
+  } else {
+    const hairCap = new THREE.Mesh(
+      new THREE.SphereGeometry(0.365, 24, 12, 0, Math.PI * 2, 0, 1.15),
+      matHair
+    );
+    hairCap.position.y = 0.22;
+    hairCap.scale.set(1.18, 0.95, 0.98);
+    headPivot.add(hairCap);
+    addOutline(hairCap, 1.04);
+  }
+
+  // Eyes, brows, mouth
+  const eyeArcGeo = new THREE.TorusGeometry(0.045, 0.011, 8, 16, Math.PI);
+  const eyeArcs = [-0.13, 0.13].map(ex => {
+    const eye = new THREE.Mesh(eyeArcGeo, matFace);
+    eye.position.set(ex, 0.26, 0.305);
+    headPivot.add(eye);
+    return eye;
+  });
+
+  const eyeGeo = new THREE.SphereGeometry(0.032, 10, 8);
+  const eyes = [-0.13, 0.13].map(ex => {
+    const eye = new THREE.Mesh(eyeGeo, matFace);
+    eye.position.set(ex, 0.26, 0.30);
+    eye.scale.set(0.75, 1.25, 0.5);
+    headPivot.add(eye);
+    return eye;
+  });
+
+  const browGeo = new THREE.TorusGeometry(0.058, 0.010, 8, 16, Math.PI * 0.8);
+
+  const browL = new THREE.Mesh(browGeo, matFace);
+  browL.position.set(-0.13, 0.36, 0.285);
+  browL.rotation.z = 0.31;
+  headPivot.add(browL);
+
+  const browR = new THREE.Mesh(browGeo, matFace);
+  browR.position.set(0.13, 0.36, 0.285);
+  browR.rotation.z = 0.31;
+  headPivot.add(browR);
+
+  const mouthO = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), matFace);
+  mouthO.position.set(0, 0.10, 0.30);
+  mouthO.scale.set(0.001, 0.001, 0.5);
+  mouthO.visible = false;
+  headPivot.add(mouthO);
+
+  const smile = new THREE.Mesh(
+    new THREE.TorusGeometry(0.075, 0.012, 8, 20, Math.PI),
+    matFace
+  );
+  smile.position.set(0, 0.13, 0.31);
+  smile.rotation.z = Math.PI;
+  headPivot.add(smile);
+
+  g.scale.setScalar(scale);
+
+  return {
+    group: g,
+    headPivot,
+    eyes,
+    eyeArcs,
+    browL,
+    browR,
+    mouthO,
+    smile,
+    arms,
+    legs
+  };
 }
 
 export default createBigHeadPerson;
