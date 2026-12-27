@@ -1,0 +1,1959 @@
+THE LAST LIMIT - SOUND CREDITS AND LICENSES
+============================================
+
+Checked 23 December 2026. Every license below was read on the source page or in the data published with the recording.
+All sounds are stored next to the page in assets/audio. Nothing is loaded from other websites while the film plays.
+
+
+1. WHAT YOU HAVE TO DO WHEN YOU POST THE FILM
+---------------------------------------------
+Give these credits. Paste them into the description of the video or next to the page:
+
+    Choir voices: VocalSet by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo,
+    https://doi.org/10.5281/zenodo.1193957, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+    re-pitched, layered and mixed.
+
+Every other recording is CC0 1.0: no credit needed, commercial and monetized use allowed.
+No file here has a non-commercial or no-derivatives license.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+
+2. OVERVIEW
+-----------
+music/     5 files     original score written for this film, see part 3
+all other  265 files   sound effects and ambience cut from 219 recordings, see part 4
+           173 published on freesound.org, CC0 1.0
+            46 published on archive.org, CC0 1.0
+
+Changes made to the recordings: trimmed, cleaned, filtered, faded, levelled, some pitched, some layered, some looped.
+
+The Freesound clips were taken from the FSD50K data set by E. Fonseca, X. Favory, J. Pons, F. Font and X. Serra
+(https://doi.org/10.5281/zenodo.4060432), which lists the license of every clip. The data set as a collection is CC BY 4.0
+and is named here for that reason; its labels and texts are not included. Two of the recordings listed with a Freesound
+address were taken from the Sonic Pi sample set (https://github.com/sonic-pi-net/sonic-pi), which publishes them as CC0 1.0.
+
+Generated sound, not recordings: the synthesizer part of the score (score_synth.mp3), the reverberation, and simple
+stand-ins that play only when a file cannot be loaded.
+
+
+3. SCORE
+--------
+Composed for this film. No existing melody, recording or loop was used.
+Files: music/score_choir.mp3, music/score_drums.mp3, music/score_low.mp3, music/score_orchestra.mp3, music/score_synth.mp3
+
+Voices
+    Title        VocalSet: A Singing Voice Dataset
+    Creators     Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo (Northwestern University)
+    Source       https://doi.org/10.5281/zenodo.1193957
+    License      Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+    Attribution  REQUIRED, text in part 1
+    Used in      music/score_choir.mp3
+    Changes      long notes re-pitched, layered into a choir, mixed with reverberation
+
+Instruments
+    Title        VSCO 2 Community Edition
+    Creator      Versilian Studios LLC
+    Source       https://github.com/sgossner/VSCO-2-CE
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Used         bass drums, cello section, clash cymbals, contrabass, French horn, giant drum, gongs, metal
+                 percussion, short strings, snare drums, solo violin, tenor drums, trombones, trumpet, tuba, viola
+                 section, violin section (409 recordings)
+
+    Title        Versilian Community Sample Library (VCSL)
+    Creator      Versilian Studios LLC
+    Source       https://github.com/sgossner/VCSL
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Used         anvil, bass drum, bowed vibraphone, brake drum, gongs, pipe organ, slapstick, snare drums, Steinway
+                 grand piano, suspended cymbals, timpani, toms, tubular bells, wine glasses (72 recordings)
+
+    Title        War Tuba
+    Creator      Karoryfer Samples
+    Source       https://github.com/sfzinstruments/karoryfer.war-tuba
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Used         tuba (48 recordings)
+
+    Title        ambi_glass_hum (Sonic Pi sample set, https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples)
+    Creator      kaligari
+    Source       https://freesound.org/people/kaligari/sounds/35391/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+    Title        ambi_haunted_hum (Sonic Pi sample set, https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples)
+    Creator      kaligari
+    Source       https://freesound.org/people/kaligari/sounds/35392/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+    Title        drum_heavy_kick (Sonic Pi sample set, https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples)
+    Creator      Zajo
+    Source       https://freesound.org/people/Zajo/sounds/4832/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+
+4. SOUND EFFECTS AND AMBIENCE, FILE BY FILE
+-------------------------------------------
+A file with several titles is layered from several recordings.
+
+ambience/earth_rumble_loop.mp3
+    Title        FIREBurn_Fire burning with rumble; without crackle
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FIRE
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/embers_loop.mp3
+    Title        crackle4.wav
+    Creator      tran5ient
+    Source       https://freesound.org/people/tran5ient/sounds/190073/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/rain_close_loop.mp3
+    Title        rain_session_11sec_2006.wav
+    Creator      vibe_crc
+    Source       https://freesound.org/people/vibe_crc/sounds/50057/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/rain_heavy_loop.mp3
+    Title        rainfall
+    Creator      Sevin7
+    Source       https://freesound.org/people/Sevin7/sounds/323427/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/tone_wineglass_loop.mp3
+    Title        Wine Glass Sustained Note Bb3
+    Creator      spectral9
+    Source       https://freesound.org/people/spectral9/sounds/256222/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/wind_distant_loop.mp3
+    Title        Wind_Arctic_Storm_Breeze-001.wav
+    Creator      erothebest
+    Source       https://freesound.org/people/erothebest/sounds/407013/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/wind_eerie_loop.mp3
+    Title        WINDDsgn_Eerie wind; mainly oscillating tones; magic
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_WIND
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/wind_high_loop.mp3
+    Title        Wind_Arctic_Storm_Breeze-004.wav
+    Creator      erothebest
+    Source       https://freesound.org/people/erothebest/sounds/407010/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/wind_ruins_loop.mp3
+    Title        ruin wind.wav
+    Creator      Zixem
+    Source       https://freesound.org/people/Zixem/sounds/69509/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+ambience/wind_soft_dawn_loop.mp3
+    Title        Winter Winds
+    Creator      UrsaDaBear
+    Source       https://freesound.org/people/UrsaDaBear/sounds/400992/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/block_forearm_1.wav
+    Title        Blocking Arm With Hand
+    Creator      mmasonghi
+    Source       https://freesound.org/people/mmasonghi/sounds/321810/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/block_grab_1.wav
+    Title        Hand 1
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/395357/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/block_palm_1.wav
+    Title        Hand 2
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/395356/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_big_film_1.wav
+    Title        R19-27-Big Fight Punches
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_big_film_2.wav
+    Title        R19-27-Big Fight Punches
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_big_film_3.wav
+    Title        R19-27-Big Fight Punches
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_boxing_1.wav
+    Title        PUNCH-BOXING-02.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/348243/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_boxing_2.wav
+    Title        PUNCH-BOXING-01.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/348244/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_deep_film_1.wav
+    Title        R24-08-Single Thumps or Whacks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_deep_film_2.wav
+    Title        R24-08-Single Thumps or Whacks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_door_1.wav
+    Title        Door impact 9.wav
+    Creator      Adam_N
+    Source       https://freesound.org/people/Adam_N/sounds/164571/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_door_2.wav
+    Title        Door impact 1.wav
+    Creator      Adam_N
+    Source       https://freesound.org/people/Adam_N/sounds/164566/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_dull_1.wav
+    Title        Dull Decompression Punch Impact Explodes 96kHz
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/71274/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_thud_1.wav
+    Title        big thud2.wav
+    Creator      Reitanna
+    Source       https://freesound.org/people/Reitanna/sounds/332668/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_wall_1.wav
+    Title        VSH-06-fist-slam-concrete wall-dry.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/369079/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_wall_2.wav
+    Title        VSH-21-fist-slam-concrete wall-long.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/369095/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/body_wall_3.wav
+    Title        VSH-07-fist-slam-concrete wall-long-reverb.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/369078/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_crunch_1.wav
+    Title        Crunching Bones.wav
+    Creator      spookymodem
+    Source       https://freesound.org/people/spookymodem/sounds/249811/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_crunch_2.wav
+    Title        Crunching Bones.wav
+    Creator      spookymodem
+    Source       https://freesound.org/people/spookymodem/sounds/249811/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_snap_1.wav
+    Title        Bone break/crack 4
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/395423/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_snap_2.wav
+    Title        Crack #7.wav
+    Creator      Agaxly
+    Source       https://freesound.org/people/Agaxly/sounds/348937/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_snap_3.wav
+    Title        Wood crack
+    Creator      Diramus
+    Source       https://freesound.org/people/Diramus/sounds/351422/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_snap_4.wav
+    Title        Crack_of_branch.wav
+    Creator      Adam_N
+    Source       https://freesound.org/people/Adam_N/sounds/144890/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/bone_snap_5.wav
+    Title        Crack of branch 3.wav
+    Creator      Adam_N
+    Source       https://freesound.org/people/Adam_N/sounds/164472/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/elbow_crack_1.wav
+    Title        VSH-48-plastic-crack-bright-slam-short.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/369092/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/elbow_crack_2.wav
+    Title        VSH-50-thump-bright-plastic-slam-med.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/369107/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/kick_whack_film_1.wav
+    Title        R15-12-Loud Slaps or Whacks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/kick_whack_film_2.wav
+    Title        R17-50-Slaps or Smacks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/kick_whack_film_3.wav
+    Title        FGHTImpt_Body hits; boxing punches; very noisy
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FIGHT
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/knee_crack_1.wav
+    Title        VSH-51-plastic-crack-bright-slam-short.wav
+    Creator      newagesoup
+    Source       https://freesound.org/people/newagesoup/sounds/369103/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/knock_dry_1.wav
+    Title        Two thumps
+    Creator      Mafon2
+    Source       https://freesound.org/people/Mafon2/sounds/203086/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/knock_dry_2.wav
+    Title        Three dull thumps with hammer
+    Creator      Mafon2
+    Source       https://freesound.org/people/Mafon2/sounds/264879/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/neck_crack_1.wav
+    Title        Crunching Bones.wav
+    Creator      spookymodem
+    Source       https://freesound.org/people/spookymodem/sounds/249811/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/neck_crack_2.wav
+    Title        Wood crack
+    Creator      Diramus
+    Source       https://freesound.org/people/Diramus/sounds/351422/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_face_crack_film.wav
+    Title        FGHTImpt_Fist crack; face punch
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FIGHT
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_smack_film_1.wav
+    Title        FGHTImpt_Body hits; boxing punches; very noisy
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FIGHT
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_smack_film_2.wav
+    Title        FGHTImpt_Body hits; boxing punches; very noisy
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FIGHT
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_smack_film_3.wav
+    Title        FGHTImpt_Body hits; boxing punches; very noisy
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FIGHT
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_smack_film_4.wav
+    Title        R17-50-Slaps or Smacks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_smack_film_5.wav
+    Title        R17-50-Slaps or Smacks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Fights
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_snap_kungfu_1.wav
+    Title        Kung Fu punch 3
+    Creator      peridactyloptrix
+    Source       https://freesound.org/people/peridactyloptrix/sounds/209490/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_snap_kungfu_2.wav
+    Title        Kung Fu punch 1
+    Creator      peridactyloptrix
+    Source       https://freesound.org/people/peridactyloptrix/sounds/209392/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_snap_kungfu_3.wav
+    Title        Kung Fu punch 2
+    Creator      peridactyloptrix
+    Source       https://freesound.org/people/peridactyloptrix/sounds/209393/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_snap_kungfu_4.wav
+    Title        Kung Fu punch 4
+    Creator      peridactyloptrix
+    Source       https://freesound.org/people/peridactyloptrix/sounds/209627/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/punch_snap_kungfu_5.wav
+    Title        Kung Fu punch 5
+    Creator      peridactyloptrix
+    Source       https://freesound.org/people/peridactyloptrix/sounds/210897/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_body_anvil_1.wav
+    Title        Anvil - Lokomo A 100 kg - Hammer on horn 1 time short
+    Creator      ldezem
+    Source       https://freesound.org/people/ldezem/sounds/386103/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_body_anvil_2.wav
+    Title        Anvil - Lokomo A 100 kg - Hammer on back 1 time short and bright
+    Creator      ldezem
+    Source       https://freesound.org/people/ldezem/sounds/386106/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_body_anvil_3.wav
+    Title        Anvil - Lokomo A 100 kg - Combination of hot and cold hits
+    Creator      ldezem
+    Source       https://freesound.org/people/ldezem/sounds/386124/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_break_hit.wav
+    Title        Crash.wav
+    Creator      Eponn
+    Source       https://freesound.org/people/Eponn/sounds/420356/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_1.wav
+    Title        Sword_Clash (22).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326838/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_2.wav
+    Title        Sword_Clash (2).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326841/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_3.wav
+    Title        Sword_Clash (40).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326848/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_4.wav
+    Title        Sword_Clash (12).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326782/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_5.wav
+    Title        Sword_Clash (50).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326800/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_6.wav
+    Title        Sword_Clash (46).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326795/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_clash_7.wav
+    Title        Sword_Clash (38).wav
+    Creator      JohnBuhr
+    Source       https://freesound.org/people/JohnBuhr/sounds/326851/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_draw_film.wav
+    Title        R26-24-Drawing Sword from Sheath
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Swords
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_forge_ring.wav
+    Title        knife sharpen - slow 03.wav
+    Creator      Anthousai
+    Source       https://freesound.org/people/Anthousai/sounds/336587/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_grind.wav
+    Title        METAL SFX & FOLEY, Metal scrapes on sand paper .wav
+    Creator      Alexbuk
+    Source       https://freesound.org/people/Alexbuk/sounds/391752/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_ring_film_1.wav
+    Title        R27-03-Large Sword Rings
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Swords
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_ring_film_2.wav
+    Title        R26-33-Single Large Sword Hits
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Swords
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_ring_film_3.wav
+    Title        R28-04-Sword Hits ans Slides
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Swords
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_shatter.wav
+    Title        Slow Motion Glass Shatter
+    Creator      benjaminharveydesign
+    Source       https://freesound.org/people/benjaminharveydesign/sounds/349905/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_swing_1.wav
+    Title        Sword Swipes
+    Creator      Pinball_Wiz
+    Source       https://freesound.org/people/Pinball_Wiz/sounds/380488/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_swing_2.wav
+    Title        Sword Swipes
+    Creator      Pinball_Wiz
+    Source       https://freesound.org/people/Pinball_Wiz/sounds/380488/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_swing_3.wav
+    Title        Sword Swipes
+    Creator      Pinball_Wiz
+    Source       https://freesound.org/people/Pinball_Wiz/sounds/380488/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_swing_4.wav
+    Title        Sword Swipes
+    Creator      Pinball_Wiz
+    Source       https://freesound.org/people/Pinball_Wiz/sounds/380488/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+combat/sword_swing_5.wav
+    Title        R26-29-Sword Whooshes
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Swords
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_branch_1.mp3
+    Title        ELECArc_Electrical arcs; arcing; metallic squeals
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_branch_2.mp3
+    Title        ELECArc_Electrical arcing and sparking
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_branch_3.mp3
+    Title        Welding_Electric Sparks.wav
+    Creator      weaveofkev
+    Source       https://freesound.org/people/weaveofkev/sounds/396240/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_1.wav
+    Title        Crackle #3.wav
+    Creator      Agaxly
+    Source       https://freesound.org/people/Agaxly/sounds/348940/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_2.wav
+    Title        Crackle #2.wav
+    Creator      Agaxly
+    Source       https://freesound.org/people/Agaxly/sounds/348941/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_3.wav
+    Title        Welding_Electric Sparks.wav
+    Creator      weaveofkev
+    Source       https://freesound.org/people/weaveofkev/sounds/396240/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_4.wav
+    Title        Welding_Electric Sparks.wav
+    Creator      weaveofkev
+    Source       https://freesound.org/people/weaveofkev/sounds/396240/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_5.mp3
+    Title        ELECArc_Electrical arcs; arcing; metallic squeals
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_6.wav
+    Title        ELECArc_Electrical arcs; arcing; metallic squeals
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_7.mp3
+    Title        ELECArc_Electrical arcing and sparking
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/arc_short_8.wav
+    Title        Firecracker
+    Creator      j1987
+    Source       https://freesound.org/people/j1987/sounds/140716/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/beast_growl_1.mp3
+    Title        CREAMnstr_Deep throated growls of a big cat slowed
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_CREATURES
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/beast_roar_1.mp3
+    Title        Beast Roar from raw to finish.wav
+    Creator      cylon8472
+    Source       https://freesound.org/people/cylon8472/sounds/326743/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/beast_roar_2.mp3
+    Title        Beast Roar from raw to finish.wav
+    Creator      cylon8472
+    Source       https://freesound.org/people/cylon8472/sounds/326743/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/beast_roar_3.mp3
+    Title        dragonroar.wav
+    Creator      juryduty
+    Source       https://freesound.org/people/juryduty/sounds/185069/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/burning_air_loop.mp3
+    Title        burning air
+    Creator      sergeeo
+    Source       https://freesound.org/people/sergeeo/sounds/242721/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/buzz_high_loop.mp3
+    Title        Electricity 4
+    Creator      PureAudioNinja
+    Source       https://freesound.org/people/PureAudioNinja/sounds/341612/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/buzz_low_loop.mp3
+    Title        Electricity 1
+    Creator      PureAudioNinja
+    Source       https://freesound.org/people/PureAudioNinja/sounds/341609/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/charge_rise_1.mp3
+    Title        charge up and explode
+    Creator      lowpolygon
+    Source       https://freesound.org/people/lowpolygon/sounds/423351/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/charge_rise_2.mp3
+    Title        SCIRetro_Classic spaceship time machine in
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/charge_rise_3.mp3
+    Title        Breath Riser
+    Creator      JoeyCorlett
+    Source       https://freesound.org/people/JoeyCorlett/sounds/208824/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/clone_split_1.mp3
+    Title        backwards swoosh with fast delay.wav
+    Creator      Chriddof
+    Source       https://freesound.org/people/Chriddof/sounds/135508/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/dissolve_whisper.mp3
+    Title        SCIRetro_Classic spaceship time machine out
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/flame_burst_1.mp3
+    Title        HQ Flamethrower - Burning
+    Creator      Quaker540
+    Source       https://freesound.org/people/Quaker540/sounds/214456/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/flame_burst_2.mp3
+    Title        CREADrgn_Dragon spits flame
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_CREATURES
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/flame_burst_3.mp3
+    Title        CREADrgn_Dragon spits flame
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_CREATURES
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/flame_stream_loop.mp3
+    Title        flamewind.wav
+    Creator      scarbelly25
+    Source       https://freesound.org/people/scarbelly25/sounds/33943/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/implosion_1.mp3
+    Title        implosion_near.WAV
+    Creator      Klerrp
+    Source       https://freesound.org/people/Klerrp/sounds/121942/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/jet_flyby_1.mp3
+    Title        Jet Plane Flyby.flac
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/189446/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/jet_flyby_2.mp3
+    Title        F-35C Liftoff and Fly-by
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/162408/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/jet_stream_loop.mp3
+    Title        Jet Plane Wind Noise Loop of a KC-135 Stratotanker 1.flac
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/162417/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_flyby_1.mp3
+    Title        SCIWeap_Laser zaps
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_flyby_2.mp3
+    Title        SCIWeap_Laser zaps
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_launch_1.wav
+    Title        WHSH-FIREWORKS_Fireworks launching swooshes
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SWOOSHES
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_launch_2.wav
+    Title        SCIWeap_Laser zaps
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_launch_3.mp3
+    Title        WHSH-FIREWORKS_Fireworks launching swooshes
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SWOOSHES
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_launch_4.wav
+    Title        SCIWeap_Laser zaps
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_touch_bowl.mp3
+    Title        Singing Bowl_23042017 01 [RAW]
+    Creator      cabled_mess
+    Source       https://freesound.org/people/cabled_mess/sounds/389524/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/orb_touch_glass.mp3
+    Title        Wine Glass Hit A5
+    Creator      spectral9
+    Source       https://freesound.org/people/spectral9/sounds/255651/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/power_burst_1.mp3
+    Title        Energy explosion 1
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/413220/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/power_pulse_1.mp3
+    Title        Energy impact 1
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/413219/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/spark_pulse_1.wav
+    Title        camera flash charge.wav
+    Creator      adeluc4
+    Source       https://freesound.org/people/adeluc4/sounds/125326/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/spark_pulse_2.wav
+    Title        camera flash charge.wav
+    Creator      adeluc4
+    Source       https://freesound.org/people/adeluc4/sounds/125326/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/spark_shower.mp3
+    Title        sparkler_fuse_nm.wav
+    Creator      theneedle.tv
+    Source       https://freesound.org/people/theneedle.tv/sounds/316682/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/tesla_spark_loop.mp3
+    Title        ELECSprk_Tesla coil sparking and humming_CHS_USC
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_close_1.mp3
+    Title        thunder2.aif
+    Creator      sophoclesarvanitis
+    Source       https://freesound.org/people/sophoclesarvanitis/sounds/394070/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_close_2.mp3
+    Title        thunder 3
+    Creator      greenvwbeetle
+    Source       https://freesound.org/people/greenvwbeetle/sounds/240791/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_close_3.mp3
+    Title        thunder 2
+    Creator      greenvwbeetle
+    Source       https://freesound.org/people/greenvwbeetle/sounds/240792/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_close_4.mp3
+    Title        single_thunder_clap.wav
+    Creator      SpeedY
+    Source       https://freesound.org/people/SpeedY/sounds/17057/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_far_1.mp3
+    Title        Distant Thunder isolated.wav
+    Creator      dr19
+    Source       https://freesound.org/people/dr19/sounds/414064/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_far_2.mp3
+    Title        Thunder big
+    Creator      s-light
+    Source       https://freesound.org/people/s-light/sounds/414050/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_far_3.mp3
+    Title        Thunder_in_the_distance.wav
+    Creator      ivolipa
+    Source       https://freesound.org/people/ivolipa/sounds/360297/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_strike_boom.mp3
+    Title        lightning strike.wav
+    Creator      parnellij
+    Source       https://freesound.org/people/parnellij/sounds/74892/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/thunder_strike_direct.mp3
+    Title        Lightning_direct_hit-Rowy101.wav
+    Creator      Rowy101
+    Source       https://freesound.org/people/Rowy101/sounds/186907/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/vortex_wind_loop.mp3
+    Title        WINDDsgn_Tornado wind; canvas wind machine
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_WIND
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/zap_giant_1.mp3
+    Title        ELECZap_Machine made electrical lightning explosions
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+energy/zap_giant_2.mp3
+    Title        ELECZap_Machine made electrical lightning explosions
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ELECTRICITY
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_air.wav
+    Title        Air Explosion.wav
+    Creator      1histori
+    Source       https://freesound.org/people/1histori/sounds/401609/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_close_1.wav
+    Title        kl_ex1.wav
+    Creator      Klerrp
+    Source       https://freesound.org/people/Klerrp/sounds/113746/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_close_2.wav
+    Title        kl_ex1c.wav
+    Creator      Klerrp
+    Source       https://freesound.org/people/Klerrp/sounds/113748/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_close_4.wav
+    Title        kl_ex2.wav
+    Creator      Klerrp
+    Source       https://freesound.org/people/Klerrp/sounds/114046/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_debris_1.wav
+    Title        Explosion with Debris.wav
+    Creator      FxKid2
+    Source       https://freesound.org/people/FxKid2/sounds/367622/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_debris_2.wav
+    Title        Explosion and Rubble/Debris
+    Creator      CkSned
+    Source       https://freesound.org/people/CkSned/sounds/132929/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_film_violent.wav
+    Title        EXPLReal_Violent explosion and debris; 2 takes_CHS_USC
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_EXPLOSIONS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_fire.wav
+    Title        fire_explosion.wav
+    Creator      ReadeOnly
+    Source       https://freesound.org/people/ReadeOnly/sounds/186932/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_huge_1.wav
+    Title        Huge Explosion Part 2 - Impact
+    Creator      benjaminharveydesign
+    Source       https://freesound.org/people/benjaminharveydesign/sounds/366088/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_huge_2.wav
+    Title        Explosion.wav
+    Creator      morganpurkis
+    Source       https://freesound.org/people/morganpurkis/sounds/388329/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_huge_3.wav
+    Title        explosion.wav
+    Creator      WhaTThes
+    Source       https://freesound.org/people/WhaTThes/sounds/418970/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_punchy_1.wav
+    Title        BOOMING PUNCHY EXPLOSION - close, big SCHOEPS MK41.wav
+    Creator      misosound
+    Source       https://freesound.org/people/misosound/sounds/251759/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_punchy_2.wav
+    Title        HQ Explosion
+    Creator      Quaker540
+    Source       https://freesound.org/people/Quaker540/sounds/245372/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_small_1.wav
+    Title        small explosion
+    Creator      benjaminharveydesign
+    Source       https://freesound.org/people/benjaminharveydesign/sounds/315826/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_small_2.wav
+    Title        explosion11.wav
+    Creator      V-ktor
+    Source       https://freesound.org/people/V-ktor/sounds/435414/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_small_3.wav
+    Title        explosion10.wav
+    Creator      V-ktor
+    Source       https://freesound.org/people/V-ktor/sounds/435415/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/blast_small_4.wav
+    Title        cannon_boom7.wav
+    Creator      ReadeOnly
+    Source       https://freesound.org/people/ReadeOnly/sounds/186951/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_bricks.mp3
+    Title        G26-04-Bricks Fall
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/GOLD_TAPE_26_Crashes
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_concrete_glass.mp3
+    Title        Concrete and Glass breaking in dumpster
+    Creator      rodincoil
+    Source       https://freesound.org/people/rodincoil/sounds/321143/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_crash_long.mp3
+    Title        Huge Explosion Part 3 - Long Crash
+    Creator      benjaminharveydesign
+    Source       https://freesound.org/people/benjaminharveydesign/sounds/366086/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_quake_crash.mp3
+    Title        DESTRCrsh_Misc crashes for earthquake; or general
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_DESTRUCTION
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_rocks_1.mp3
+    Title        NATDAval_Rocks falling
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_NATURAL_DISASTER
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_rocks_2.mp3
+    Title        rolling stones
+    Creator      rucisko
+    Source       https://freesound.org/people/rucisko/sounds/164764/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_rocks_3.mp3
+    Title        NATDAval_Boulders fall down mountain and crash explosively
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_NATURAL_DISASTER
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/debris_wall_collapse.mp3
+    Title        DESTRClpse_Wall falls down from fire damage
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_DESTRUCTION
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/tail_atomic.mp3
+    Title        EXPLReal_Atomic bomb blast; overhead explosion
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_EXPLOSIONS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+explosions/tail_long_decay.mp3
+    Title        Explosion005 with decay.wav
+    Creator      klangfabrik
+    Source       https://freesound.org/people/klangfabrik/sounds/232961/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/breath_strained_1.mp3
+    Title        5_Heavy_Breath.wav
+    Creator      mariiao2
+    Source       https://freesound.org/people/mariiao2/sounds/238495/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/breath_strained_2.mp3
+    Title        5_Heavy_Breath.wav
+    Creator      mariiao2
+    Source       https://freesound.org/people/mariiao2/sounds/238495/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/cloth_move_1.mp3
+    Title        ClothingEquip.mp3
+    Creator      SoundEffEcks
+    Source       https://freesound.org/people/SoundEffEcks/sounds/396429/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/cloth_move_2.wav
+    Title        Vårjacka.wav
+    Creator      Ryding
+    Source       https://freesound.org/people/Ryding/sounds/97171/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/cloth_move_3.mp3
+    Title        Skinnjacka.wav
+    Creator      Ryding
+    Source       https://freesound.org/people/Ryding/sounds/97167/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/cloth_move_4.wav
+    Title        Vårjacka.wav
+    Creator      Ryding
+    Source       https://freesound.org/people/Ryding/sounds/97171/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/cloth_move_5.wav
+    Title        Skinnjacka.wav
+    Creator      Ryding
+    Source       https://freesound.org/people/Ryding/sounds/97167/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/cloth_snap_1.wav
+    Title        Fabric Flap.wav
+    Creator      akennedybrewer
+    Source       https://freesound.org/people/akennedybrewer/sounds/389170/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/coat_wind_loop.mp3
+    Title        F4_clothes in the wind.mp3
+    Creator      Iamgiorgio
+    Source       https://freesound.org/people/Iamgiorgio/sounds/371717/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/dust_fall.mp3
+    Title        FEETMisc_Mountain climbing; much dirt debris & clothing
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FOOTSTEPS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/fall_body_1.wav
+    Title        BodyFall.wav
+    Creator      000600
+    Source       https://freesound.org/people/000600/sounds/187136/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/heartbeat_1.mp3
+    Title        HMNHart_Human heartbeat
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_HUMAN
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/pebbles_1.mp3
+    Title        rolling stones
+    Creator      rucisko
+    Source       https://freesound.org/people/rucisko/sounds/164764/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/pebbles_2.mp3
+    Title        G43-07-Rocks Fall in Quarry
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/GOLD_TAPE_43_Seismic_Effects
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/rubble_shift_1.wav
+    Title        concrete_block2.wav
+    Creator      mannhawks
+    Source       https://freesound.org/people/mannhawks/sounds/248321/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/rubble_shift_2.mp3
+    Title        concrete_block2.wav
+    Creator      mannhawks
+    Source       https://freesound.org/people/mannhawks/sounds/248321/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/slide_drag_1.wav
+    Title        Passos arrastados.wav
+    Creator      pollyschambers
+    Source       https://freesound.org/people/pollyschambers/sounds/428981/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/slide_gravel_1.wav
+    Title        FEETHmn_Movement and footsteps on dirt trail; debris
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_FOOTSTEPS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/slide_gravel_2.mp3
+    Title        rolling stones
+    Creator      rucisko
+    Source       https://freesound.org/people/rucisko/sounds/164764/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_low_1.wav
+    Title        concrete footstep 1
+    Creator      Yoyodaman234
+    Source       https://freesound.org/people/Yoyodaman234/sounds/166509/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_rubble_1.wav
+    Title        Footsteps_Gravel_1.wav
+    Creator      KieranKeegan
+    Source       https://freesound.org/people/KieranKeegan/sounds/422743/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_rubble_2.wav
+    Title        Footsteps_Gravel_3.wav
+    Creator      KieranKeegan
+    Source       https://freesound.org/people/KieranKeegan/sounds/422747/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_rubble_3.wav
+    Title        Footsteps_Gravel_4.wav
+    Creator      KieranKeegan
+    Source       https://freesound.org/people/KieranKeegan/sounds/422758/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_stomp.wav
+    Title        glasstomp.wav
+    Creator      Alexromanski
+    Source       https://freesound.org/people/Alexromanski/sounds/376308/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_stone_1.wav
+    Title        Footsteps_Stone_2.wav
+    Creator      KieranKeegan
+    Source       https://freesound.org/people/KieranKeegan/sounds/422756/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_stone_2.wav
+    Title        Footsteps_Stone_4.wav
+    Creator      KieranKeegan
+    Source       https://freesound.org/people/KieranKeegan/sounds/422762/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_stone_3.wav
+    Title        dirt/gravel footstep 3
+    Creator      Yoyodaman234
+    Source       https://freesound.org/people/Yoyodaman234/sounds/223154/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/step_stone_4.wav
+    Title        dirt/gravel footstep 2
+    Creator      Yoyodaman234
+    Source       https://freesound.org/people/Yoyodaman234/sounds/166510/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_heavy_1.mp3
+    Title        Simple Swoosh_12.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402243/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_heavy_2.wav
+    Title        Woosh_Low_Short_01.wav
+    Creator      moogy73
+    Source       https://freesound.org/people/moogy73/sounds/425704/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_heavy_3.mp3
+    Title        Simple Swoosh_04.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402238/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_heavy_4.mp3
+    Title        ambi_swoosh
+    Creator      Halgrimm
+    Source       https://freesound.org/people/Halgrimm/sounds/169867/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_kick_1.wav
+    Title        whoosh 24
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60011/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_kick_2.wav
+    Title        swosh swinging sword 37.flac
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60024/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_kick_3.wav
+    Title        Swosh / Whoosh / Air Cut
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60030/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_kick_4.mp3
+    Title        Simple Swoosh_22.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402194/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_kick_5.wav
+    Title        R26-31-Large Sword Whooshes
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Swords
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_light_2.wav
+    Title        swosh-22.flac
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60009/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_light_4.wav
+    Title        Fast Sword Swing Sound
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60004/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_spin_1.mp3
+    Title        Double Whoosh
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60028/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+foley/whoosh_spin_2.mp3
+    Title        Quadruple Whoosh!!!
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60019/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/boom_cinematic_1.wav
+    Title        CinematicBoom_Re-created_Rhapsodize.wav
+    Creator      rhapsodize
+    Source       https://freesound.org/people/rhapsodize/sounds/255111/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/boom_cinematic_2.wav
+    Title        Big impact.wav
+    Creator      AudioPapkin
+    Source       https://freesound.org/people/AudioPapkin/sounds/430977/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/boom_cinematic_3.wav
+    Title        Distant Explosion.wav
+    Creator      Mr_KeybOred
+    Source       https://freesound.org/people/Mr_KeybOred/sounds/372086/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/boom_drop_1.wav
+    Title        Explosion drop.mp3
+    Creator      Dasgoat
+    Source       https://freesound.org/people/Dasgoat/sounds/361592/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/boom_drop_2.wav
+    Title        Kick Subbass Wakdorf Q Reverb 3.wav
+    Creator      kaonaya
+    Source       https://freesound.org/people/kaonaya/sounds/131350/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/boom_hits_low.wav
+    Title        multi low hits.aiff
+    Creator      SoundCollectah
+    Source       https://freesound.org/people/SoundCollectah/sounds/109751/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/ground_crack_1.wav
+    Title        Ice Crack 1
+    Creator      j_p_higgins
+    Source       https://freesound.org/people/j_p_higgins/sounds/262635/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/ground_crack_2.wav
+    Title        Ice Crack 8.wav
+    Creator      ecfike
+    Source       https://freesound.org/people/ecfike/sounds/177214/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/ground_crack_3.wav
+    Title        Ice 1
+    Creator      JarredGibb
+    Source       https://freesound.org/people/JarredGibb/sounds/263905/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/ground_crack_4.wav
+    Title        Ice 4
+    Creator      JarredGibb
+    Source       https://freesound.org/people/JarredGibb/sounds/263931/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/metal_bang_1.wav
+    Title        metal bang.mp3
+    Creator      Link-Boy
+    Source       https://freesound.org/people/Link-Boy/sounds/414848/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/metal_crash_1.wav
+    Title        METLCrsh_Heavy metal objets crashing on stone floor;
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_METAL
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/metal_groan_1.mp3
+    Title        METLMvmt-GIRDERS_Steel girders wrench and tear; creaking metal
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_METAL
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/metal_groan_2.mp3
+    Title        METLMvmt-GIRDERS_Steel girders wrench and tear; creaking metal
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_METAL
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/metal_groan_3.mp3
+    Title        Creaking Metal - With Metallic Reverb
+    Creator      EagleStealthTeam
+    Source       https://freesound.org/people/EagleStealthTeam/sounds/172407/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/metal_pipes_1.wav
+    Title        G26-10-Iron Pipes Dropping
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/GOLD_TAPE_26_Crashes
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/slab_cement_film.wav
+    Title        G26-06-Cement Crashes
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/GOLD_TAPE_26_Crashes
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/slab_room_film.wav
+    Title        R29-34-Big Object Falls and Crashes in Room
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Crashes
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/slab_stone_1.wav
+    Title        ROCKCrsh_Heavy stone falling onto stone
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ROCKS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/slab_stone_2.wav
+    Title        ROCKCrsh_Heavy stone falling onto stone
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ROCKS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/slab_stone_3.wav
+    Title        ROCKCrsh_Heavy stone falling onto stone
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_ROCKS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_blast_1.wav
+    Title        explosion03.wav
+    Creator      V-ktor
+    Source       https://freesound.org/people/V-ktor/sounds/434424/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_blast_2.wav
+    Title        explosion02.wav
+    Creator      V-ktor
+    Source       https://freesound.org/people/V-ktor/sounds/434425/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_blast_3.wav
+    Title        explosion05.wav
+    Creator      V-ktor
+    Source       https://freesound.org/people/V-ktor/sounds/434430/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_blast_4.wav
+    Title        explosion09.wav
+    Creator      V-ktor
+    Source       https://freesound.org/people/V-ktor/sounds/434431/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_thump_1.wav
+    Title        Hit 1
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/395361/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_thump_2.wav
+    Title        Thump.wav
+    Creator      Macif
+    Source       https://freesound.org/people/Macif/sounds/207824/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/sub_thump_3.wav
+    Title        Boom_01.wav
+    Creator      Faulkin
+    Source       https://freesound.org/people/Faulkin/sounds/336487/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+impacts/tectonic.mp3
+    Title        Tectonic Plates Collide
+    Creator      benjaminharveydesign
+    Source       https://freesound.org/people/benjaminharveydesign/sounds/366090/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_pop_1.wav
+    Title        Whoosh
+    Creator      jsbarrett
+    Source       https://freesound.org/people/jsbarrett/sounds/393943/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_pop_2.wav
+    Title        Whoosh
+    Creator      jsbarrett
+    Source       https://freesound.org/people/jsbarrett/sounds/393943/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_pop_3.wav
+    Title        Whoosh
+    Creator      jsbarrett
+    Source       https://freesound.org/people/jsbarrett/sounds/393943/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_rush_1.wav
+    Title        Woosh 10
+    Creator      ihitokage
+    Source       https://freesound.org/people/ihitokage/sounds/395336/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_rush_2.wav
+    Title        Live Swoosh_30.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402260/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_rush_3.wav
+    Title        Sharp Swosh 18
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60005/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/air_rush_4.wav
+    Title        Live Swoosh_28.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402262/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/arrive_snap_1.wav
+    Title        Whip Crack Swish
+    Creator      deleted_user_6479820
+    Source       https://freesound.org/people/deleted_user_6479820/sounds/394099/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/arrive_snap_2.wav
+    Title        R24-10-Whip Cracks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Misc
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/arrive_snap_3.mp3
+    Title        WEAPWhip_Whip crack
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_WEAPONS
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/arrive_snap_4.mp3
+    Title        Slice01.wav
+    Creator      kingsrow
+    Source       https://freesound.org/people/kingsrow/sounds/348083/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/arrive_snap_5.wav
+    Title        R21-43-Whip Cracks
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/Red_Library_Weapons_Misc
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/riser_rumble.mp3
+    Title        Short Increasing Rumble
+    Creator      epicdude959
+    Source       https://freesound.org/people/epicdude959/sounds/431390/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/riser_scifi.mp3
+    Title        SCIRetro_Classic spaceship fast takeoff
+    Creator      USC / Sunset Editorial sound effects archive, digitized by Craig Smith
+    Source       https://archive.org/details/SSE_Library_SCIFI
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/riser_wind.mp3
+    Title        windexplode reverse.wav
+    Creator      ghettovan
+    Source       https://freesound.org/people/ghettovan/sounds/378174/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/slowmo_down_1.mp3
+    Title        Jet Plane Flyby.flac
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/189446/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_air_1.wav
+    Title        Air Explosion.wav
+    Creator      1histori
+    Source       https://freesound.org/people/1histori/sounds/401609/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_air_2.wav
+    Title        Swosh / Whoosh / Air Cut
+    Creator      qubodup
+    Source       https://freesound.org/people/qubodup/sounds/60030/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+    Title        Air Explosion.wav
+    Creator      1histori
+    Source       https://freesound.org/people/1histori/sounds/401609/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_cymbal.mp3
+    Title        Singing Bowl_23042017 02 [RAW]
+    Creator      cabled_mess
+    Source       https://freesound.org/people/cabled_mess/sounds/389523/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_deep_1.mp3
+    Title        thunder2.aif
+    Creator      sophoclesarvanitis
+    Source       https://freesound.org/people/sophoclesarvanitis/sounds/394070/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_deep_2.mp3
+    Title        kl_ex2.wav
+    Creator      Klerrp
+    Source       https://freesound.org/people/Klerrp/sounds/114046/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_electric_1.wav
+    Title        Firecracker
+    Creator      j1987
+    Source       https://freesound.org/people/j1987/sounds/140716/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_electric_2.wav
+    Title        Welding_Electric Sparks.wav
+    Creator      weaveofkev
+    Source       https://freesound.org/people/weaveofkev/sounds/396240/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/suck_glass_1.wav
+    Title        Wine Glass Hit C6
+    Creator      spectral9
+    Source       https://freesound.org/people/spectral9/sounds/255654/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/tail_glass.mp3
+    Title        Wine Glass Hit C6
+    Creator      spectral9
+    Source       https://freesound.org/people/spectral9/sounds/255654/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/tail_sparks.wav
+    Title        keeponcracklin.wav
+    Creator      dayvonjersen
+    Source       https://freesound.org/people/dayvonjersen/sounds/156335/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/tick_1.wav
+    Title        Click
+    Creator      michorvath
+    Source       https://freesound.org/people/michorvath/sounds/414763/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/tick_2.wav
+    Title        Clock Tick-Tock.wav
+    Creator      Lynx_5969
+    Source       https://freesound.org/people/Lynx_5969/sounds/418896/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/tick_3.wav
+    Title        Clock Tick (Tik Tak)
+    Creator      Skullfire2099
+    Source       https://freesound.org/people/Skullfire2099/sounds/403001/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/time_brake.mp3
+    Title        vinyl_backspin
+    Creator      il112
+    Source       https://freesound.org/people/il112/sounds/182316/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/whip_cut_1.wav
+    Title        Simple Swoosh_28.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402203/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/whip_cut_2.mp3
+    Title        woosh.wav
+    Creator      ReadeOnly
+    Source       https://freesound.org/people/ReadeOnly/sounds/186956/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required
+
+transitions/whip_cut_3.mp3
+    Title        Simple Swoosh_19.wav
+    Creator      s-cheremisinov
+    Source       https://freesound.org/people/s-cheremisinov/sounds/402199/
+    License      CC0 1.0 (public domain dedication)
+    Attribution  not required

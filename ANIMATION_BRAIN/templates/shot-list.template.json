@@ -1,0 +1,59 @@
+{
+  "film": {
+    "title": "EXAMPLE — replace with film title",
+    "engine": "three-js r182 (or godot-x.x)",
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "durationSec": 30,
+    "promise": "One sentence: place, mood, viewer role, discovery.",
+    "paletteRoles": { "sky": "", "ground": "", "hero": "", "accent": "" },
+    "lightingLogic": "One key source + fill/rim; theme changes per act listed in shots."
+  },
+  "budgets": {
+    "maxDrawCalls": 300,
+    "shadowCasters": "key light only",
+    "maxTextureSize": 1024,
+    "notes": "Target Intel UHD 730, pixelRatio 1."
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "from": 0, "to": 5,
+      "cutIn": "fade-in",
+      "size": "extreme-wide",
+      "anglePreset": "establish_high",
+      "move": "slow push 5%",
+      "fov": 44,
+      "pos": [0, 24, 32],
+      "look": [0, 1, -0.5],
+      "subject": "whole diorama (named landmarks must be legible)",
+      "action": "Establish place/time; actors busy, no crisis yet.",
+      "caption": "Caption text for this beat (or null).",
+      "sfx": "ambience bed only",
+      "mood": "bright morning"
+    },
+    {
+      "id": "S02",
+      "from": 9.8, "to": 11.0,
+      "cutIn": "cut-on-reaction",
+      "size": "close-up",
+      "anglePreset": "face_closeup",
+      "move": "locked tripod",
+      "fov": 36,
+      "pos": [3.4, 1.25, 2.6],
+      "look": [2.1, 1.0, 1.0],
+      "subject": "hero face (eyes lead, brows asymmetric, mouth O last)",
+      "action": "Freeze 2f, then eyes->brows->head->mouth surprise chain.",
+      "caption": null,
+      "sfx": "record scratch / sting on freeze frame",
+      "mood": "glitch onset"
+    }
+  ],
+  "gates": {
+    "cameraGate": "every shot subject visible, not blocked, legible at phone size",
+    "spatialGate": "grounded contacts, no floating/buried/interpenetrating props",
+    "evidence": "contact-sheet JPEG in renders/ (canonical + route look-back + high + low + close-up)",
+    "scoreBar": "independent critic >= 78/100, no category < 55"
+  }
+}

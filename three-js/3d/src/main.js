@@ -131,11 +131,15 @@ async function createThreeEngine() {
 
     const renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: false,
+        antialias: true,
         powerPreference: 'low-power'
     });
 
     renderer.setPixelRatio(1);
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
 
     renderer.setSize(
         CONFIG.width,
@@ -149,7 +153,7 @@ async function createThreeEngine() {
 
     const ambient = new THREE.AmbientLight(
         0xffffff,
-        1
+        0.35
     );
 
     scene.add(ambient);

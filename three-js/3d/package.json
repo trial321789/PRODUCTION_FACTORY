@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "gsap": "^3.14.0",
+    "moebius-core": "github:Checkpoint-Forge/moebius-core",
     "pixi.js": "^8.14.0",
     "three": "^0.182.0",
     "webm-muxer": "^5.1.4"

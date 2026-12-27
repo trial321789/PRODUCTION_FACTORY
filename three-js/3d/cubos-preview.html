@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CUBOS — Surprise (5s review clip)</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #070b12;
+        }
+        #stage {
+            position: relative;
+            width: 540px;
+            height: 960px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        #stage canvas { display: block; width: 540px; height: 960px; }
+        #vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(0, 0, 0, 0.42) 100%);
+            opacity: 0;
+        }
+        #grain {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+        }
+        #hud {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 18px 24px 26px;
+            font: 600 16px/1.35 ui-monospace, Consolas, monospace;
+            letter-spacing: 0.08em;
+            color: #f4e9d2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        #hud .mode { font-size: 13px; opacity: 0.75; }
+    </style>
+</head>
+<body>
+    <div id="stage">
+        <div id="vignette"></div>
+        <div id="grain"></div>
+        <div id="hud">
+            <span id="beat">IDLE</span>
+            <span class="mode" id="mode-label">ENHANCED · 00:00.00</span>
+        </div>
+    </div>
+    <script type="module" src="/src/cubosPreview.js"></script>
+</body>
+</html>
