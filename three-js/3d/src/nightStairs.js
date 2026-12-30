@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { BufferGeometryUtils } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeSmoothNoiseTexture as noiseTexture } from './systems/smoothTextures.js';
 import { createMoebiusPipeline } from 'moebius-core/src/engine/moebius-pipeline.js';
 import { RENDER_PARAMS } from 'moebius-core/src/engine/render-params.js';
+import { PORTRAIT } from './systems/portraitConfig.js';
 
 // =====================================================
 // THE NIGHT THE LIGHTS FLICKERED — 10 s / 300 f @30
@@ -19,7 +20,8 @@ import { RENDER_PARAMS } from 'moebius-core/src/engine/render-params.js';
 // NO haze/fog (per theme rule).
 // =====================================================
 
-const WIDTH = 540, HEIGHT = 960, FPS = 30, DURATION = 10;
+const { width: WIDTH, height: HEIGHT, fps: FPS } = PORTRAIT;
+const DURATION = 10;
 const params = new URLSearchParams(location.search);
 const CAPTURE_FRAME = params.has('frame') ? Number(params.get('frame')) : null;
 
@@ -364,6 +366,7 @@ function bigPerson({ shirt = 0x3a7bd5, pants = 0x333a44, skin = 0xf6cf9f, hair =
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), matSkinL);
     head.position.y = 0.22; head.scale.set(1.18, 0.92, 0.95); headPivot.add(head); addOutline(head, 1.05);
     const hairSides = new THREE.Group(); headPivot.add(hairSides);
+    let hairCap = null;
     if (hairStyle === 'bob' && capColor === null) {
         // One unified hair piece: flows from the crown, down both sides past
         // the jaw, and down the back of the neck to the upper back — a single
@@ -397,11 +400,11 @@ function bigPerson({ shirt = 0x3a7bd5, pants = 0x333a44, skin = 0xf6cf9f, hair =
             new THREE.Vector3(0, 0.06, -0.24),
             new THREE.Euler(0.42, 0, 0)
         );
-        const hair = new THREE.Mesh(BufferGeometryUtils.mergeBufferGeometries(hairGeo), matHairL);
+        const hair = new THREE.Mesh(mergeGeometries(hairGeo), matHairL);
         headPivot.add(hair);
         addOutline(hair, 1.04);
     } else {
-        const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.365, 24, 12, 0, Math.PI * 2, 0, hairStyle === 'bob' ? 1.05 : 1.15), matHairL);
+        hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.365, 24, 12, 0, Math.PI * 2, 0, hairStyle === 'bob' ? 1.05 : 1.15), matHairL);
         hairCap.position.y = 0.22; hairCap.scale.set(1.18, 0.95, 0.98); headPivot.add(hairCap); addOutline(hairCap, 1.04);
     }
     hairSides.visible = hairStyle === 'bob' && capColor === null;
@@ -411,7 +414,7 @@ function bigPerson({ shirt = 0x3a7bd5, pants = 0x333a44, skin = 0xf6cf9f, hair =
         crown.position.y = 0.235; headPivot.add(crown);
         const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.025, 16), matCap);
         brim.position.set(0, 0.42, 0.3); brim.scale.set(1, 1, 1.3); headPivot.add(brim);
-        hairCap.visible = false;
+        if (hairCap) hairCap.visible = false;
     }
     const eyeArcGeo = new THREE.TorusGeometry(0.045, 0.011, 8, 16, Math.PI);
     const eyeArcs = [-0.13, 0.13].map(ex => {

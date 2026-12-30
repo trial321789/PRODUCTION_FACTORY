@@ -1046,3 +1046,5 @@ export function createCarSimple({ color = 0xa83a3a, trimColor = 0x22242a } = {})
 export * from './tn-village.js';
 
 export { flameTex, inkTex };
+export { createStoryLantern } from './story-props.js';
+export { createStoryCompass } from './story-compass.js';

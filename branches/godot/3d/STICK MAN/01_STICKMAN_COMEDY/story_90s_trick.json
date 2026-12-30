@@ -1,0 +1,17 @@
+{
+  "title": "The Last Biscuit",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "total_duration": 12.0,
+  "beats": [
+    { "duration": 1.1, "action": "idle", "emotion": "thinking", "caption": "There was ONE biscuit left.", "shout": "ONE BISCUIT.", "move_x": 0, "prop": "none", "mess": 0.2, "room": "living", "shot": "wide" },
+    { "duration": 1.0, "action": "notice_right", "emotion": "surprised", "caption": "And everyone wanted it.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.2, "room": "living", "shot": "reaction" },
+    { "duration": 1.2, "action": "reach", "emotion": "thinking", "caption": "So he made a plan.", "shout": "", "move_x": 0, "prop": "mop", "mess": 0.2, "room": "living", "shot": "insert" },
+    { "duration": 1.5, "action": "point", "emotion": "excited", "caption": "Step one: distract them.", "shout": "", "move_x": -45, "prop": "none", "mess": 0.2, "room": "living", "shot": "close" },
+    { "duration": 1.4, "action": "run", "emotion": "fear", "caption": "Step two: move fast.", "shout": "", "move_x": 110, "prop": "laundry", "mess": 0.3, "room": "living", "shot": "medium" },
+    { "duration": 1.4, "action": "hide_mess", "emotion": "thinking", "caption": "Step three: hide the evidence.", "shout": "", "move_x": -70, "prop": "none", "mess": 0.05, "room": "hall", "shot": "insert" },
+    { "duration": 1.2, "action": "sit", "emotion": "happy", "caption": "Perfect.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.05, "room": "living", "shot": "reaction" },
+    { "duration": 1.2, "action": "surprise", "emotion": "surprised", "caption": "Then Mom walked in.", "shout": "WAIT…", "move_x": 0, "prop": "none", "mess": 0.05, "room": "living", "shot": "close" },
+    { "duration": 1.0, "action": "facepalm", "emotion": "frustrated", "caption": "She had already eaten it.", "shout": "IT WAS GONE.", "move_x": 0, "prop": "none", "mess": 0.05, "room": "living", "shot": "reaction" }
+  ]
+}

@@ -107,7 +107,7 @@ export function createBigHeadPerson({
     part.rotation.x = -0.45;
 
     if (hairStyle === 'long') {
-      // free hair flowing down the back (till back, below neck)
+      // Long natural hair falls behind the head only.
       const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.62, 6, 10), matHair);
       tail.position.set(0, -0.18, -0.33);
       tail.rotation.x = 0.18;
@@ -217,6 +217,70 @@ export function createBigHeadPerson({
   smile.rotation.z = Math.PI;
   headPivot.add(smile);
 
+  // Small, scriptable expression layer for readable short-form acting.
+  const setExpression = (name = 'neutral', intensity = 1) => {
+    const k = Math.max(0, Math.min(1, intensity));
+    const presets = {
+      neutral: { eyeY: 0.26, eyeScale: 1, brow: 0, mouth: false, smile: 0.7 },
+      happy: { eyeY: 0.26, eyeScale: 0.8, brow: -0.08, mouth: false, smile: 1.15 },
+      surprised: { eyeY: 0.27, eyeScale: 1.45, brow: 0.28, mouth: true, smile: 0 },
+      scared: { eyeY: 0.27, eyeScale: 1.3, brow: 0.42, mouth: true, smile: 0 },
+      angry: { eyeY: 0.25, eyeScale: 0.82, brow: -0.34, mouth: false, smile: 0 },
+    };
+    const p = presets[presets[name] ? name : 'neutral'];
+    eyes.forEach(eye => { eye.position.y = p.eyeY; eye.scale.y = 1.25 * (1 + (p.eyeScale - 1) * k); });
+    browL.rotation.z = 0.31 + p.brow * k;
+    browR.rotation.z = 0.31 - p.brow * k;
+    mouthO.visible = p.mouth;
+    mouthO.scale.set(0.001 + 0.8 * k, 0.001 + 1.2 * k, 0.5);
+    smile.visible = !p.mouth;
+    smile.scale.setScalar(p.smile);
+  };
+  setExpression();
+
+  const setAction = (name = 'idle', intensity = 1) => {
+    const k = Math.max(0, Math.min(1, intensity));
+    arms.forEach(({ pivot, side }) => {
+      pivot.rotation.set(0, 0, side * 0.08);
+    });
+    legs.forEach(({ pivot, side }) => {
+      pivot.rotation.set(0, 0, side * 0.02);
+    });
+    headPivot.rotation.set(0, 0, 0);
+    const actions = {
+      idle: () => setExpression('neutral', k),
+      surprised: () => {
+        setExpression('surprised', k);
+        headPivot.rotation.z = -0.08 * k;
+        arms.forEach(({ pivot, side }) => { pivot.rotation.z = side * -0.75 * k; });
+      },
+      scared: () => {
+        setExpression('scared', k);
+        headPivot.rotation.z = 0.12 * k;
+        arms.forEach(({ pivot, side }) => { pivot.rotation.z = side * 0.95 * k; });
+        legs.forEach(({ pivot, side }) => { pivot.rotation.z = side * 0.16 * k; });
+      },
+      run: () => {
+        setExpression('happy', k);
+        arms.forEach(({ pivot, side }) => { pivot.rotation.z = side * 0.45 * k; });
+        legs.forEach(({ pivot, side }) => { pivot.rotation.z = side * 0.35 * k; });
+      },
+      reach: () => {
+        setExpression('surprised', k);
+        arms.find(a => a.side < 0).pivot.rotation.z = -1.15 * k;
+        arms.find(a => a.side > 0).pivot.rotation.z = 0.2 * k;
+        headPivot.rotation.z = -0.12 * k;
+      },
+      wave: () => {
+        setExpression('happy', k);
+        arms.find(a => a.side > 0).pivot.rotation.z = -1.25 * k;
+        arms.find(a => a.side < 0).pivot.rotation.z = 0.1 * k;
+      },
+    };
+    (actions[name] || actions.idle)();
+  };
+  setAction();
+
   g.scale.setScalar(scale);
 
   return {
@@ -228,6 +292,8 @@ export function createBigHeadPerson({
     browR,
     mouthO,
     smile,
+    setExpression,
+    setAction,
     arms,
     legs
   };

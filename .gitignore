@@ -46,3 +46,6 @@ godot/**/data/timing/
 # production history and automatic backups
 godot/**/history/
 godot/**/backups/
+
+# vite cache
+.vite/

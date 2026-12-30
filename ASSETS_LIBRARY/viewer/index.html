@@ -25,12 +25,20 @@
   #zoomBar { position: fixed; right: 12px; bottom: 12px; z-index: 40; display: flex; gap: 8px; }
   #zoomBar button { width: 42px; height: 42px; border-radius: 50%; font-size: 20px; line-height: 1; padding: 0; }
   #menu {
-    position: fixed; left: 0; top: 0; height: 100%; width: 340px; z-index: 35;
-    background: rgba(13,10,24,0.97); border-right: 1px solid rgba(255,255,255,0.25);
+    position: fixed; left: 0; top: 0; height: 100%; width: 25vw; min-width: 280px; max-width: 380px; z-index: 60;
+    background: rgba(13,10,24,0.99); border-right: 1px solid rgba(255,255,255,0.25);
     transform: translateX(-105%); transition: transform 0.22s ease;
     display: flex; flex-direction: column; color: #f2eee6;
+    box-shadow: 8px 0 32px rgba(0,0,0,0.65);
   }
   #menu.open { transform: translateX(0); }
+  #menuScrim { position: fixed; left: 25vw; right: 0; top: 0; bottom: 0; z-index: 55; background: rgba(0,0,0,0.12); display: none; }
+  #menuScrim.open { display: block; }
+  body.menu-open #stageName, body.menu-open #stageDesc, body.menu-open #exitStage {
+    margin-left: 12.5vw;
+  }
+  body.menu-open #hint { left: 62.5vw; }
+  body.menu-open #report { left: calc(25vw + 12px); }
   .menuHead { display: flex; gap: 8px; padding: 12px 12px 8px; align-items: center; }
   .menuTitle { font: 700 13px system-ui, sans-serif; letter-spacing: 1px; color: #d8c8ff; flex: 0 0 auto; }
   .searchInput {
@@ -44,6 +52,13 @@
     width: 38px; height: 38px; flex: 0 0 38px; border-radius: 8px; background: transparent; color: #f2eee6;
     border: 1px solid rgba(255,255,255,0.3); font-size: 16px;
   }
+  .calendarBtn { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 8px; background: rgba(124,58,237,0.45); color: #fff; border: 1px solid rgba(255,255,255,0.35); font-size: 17px; }
+  #dateFilter { display: none; gap: 5px; padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.18); background: rgba(124,58,237,0.18); }
+  #dateFilter.open { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; }
+  #dateFilter select, #dateFilter input { min-width: 0; height: 30px; padding: 4px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: #211a35; color: #fff; }
+  #dateFilter select { grid-column: 1 / 3; }
+  #dateFilter input { grid-row: 2; }
+  #dateFilter .calendarBtn { width: auto; height: 30px; padding: 4px 8px; }
   #crumbBar {
     display: flex; align-items: center; gap: 9px; padding: 9px 14px;
     border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -86,36 +101,49 @@
   .menuFoot { padding: 9px 12px; border-top: 1px solid rgba(255,255,255,0.18); font: 12px system-ui, sans-serif; color: #b8aee0; }
   #stageName {
     position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 40; display: none;
-    text-align: center; pointer-events: none; max-width: 70%;
+    text-align: center; pointer-events: none; max-width: min(680px, calc(100% - 48px));
+    background: rgba(13,10,24,0.82); border-radius: 14px; padding: 8px 20px 10px;
+    border: 1px solid rgba(196,181,253,0.35);
   }
-  #stageName .nm { font: 800 30px system-ui, sans-serif; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.8); letter-spacing: 0.3px; }
-  #stageName .kb { font: 600 13px system-ui, sans-serif; color: #d8c8ff; text-shadow: 0 2px 8px rgba(0,0,0,0.8); margin-top: 3px; }
+  #stageName .nm { font: 800 24px system-ui, sans-serif; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.8); letter-spacing: 0.3px; }
+  #stageName .kb { font: 600 12px system-ui, sans-serif; color: #d8c8ff; text-shadow: 0 2px 8px rgba(0,0,0,0.8); margin-top: 3px; }
   #stageDesc {
-    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: none;
-    align-items: center; gap: 14px; max-width: 76%;
-    background: rgba(13,10,24,0.92); color: #f2eee6; border: 1px solid rgba(196,181,253,0.7); border-radius: 16px;
-    padding: 12px 16px;
+    position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%); z-index: 40; display: none;
+    align-items: center; gap: 14px; width: min(560px, calc(100% - 48px));
+    background: rgba(13,10,24,0.94); color: #f2eee6; border: 1px solid rgba(196,181,253,0.7); border-radius: 16px;
+    padding: 10px 14px;
   }
-  #stageDesc .txt { font: 500 14px/1.5 system-ui, sans-serif; text-align: center; white-space: pre-wrap; }
+  /* Keep the gallery's long stage description hidden; the compact hint is enough. */
+  #stageDesc { display: none !important; }
+  #stageDesc .txt { flex: 1; font: 500 13px/1.5 system-ui, sans-serif; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
   .navBtn {
-    flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; font-size: 22px;
+    flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; font-size: 20px;
     background: rgba(124,58,237,0.85); color: #fff; border: 1px solid #c4b5fd;
   }
   .navBtn:hover { background: #7c3aed; }
   #exitStage {
-    position: fixed; top: 124px; left: 50%; transform: translateX(-50%); z-index: 40; display: none;
-    background: rgba(20,16,34,0.92); color: #f2eee6; border: 1px solid rgba(255,255,255,0.4);
-    border-radius: 999px; padding: 8px 18px;
+    position: fixed; top: 138px; left: 50%; transform: translateX(-50%); z-index: 45; display: none;
+    background: rgba(20,16,34,0.95); color: #f2eee6; border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px; padding: 7px 18px;
   }
+  #exitStage { display: none !important; }
   #report {
-    position: fixed; left: 12px; bottom: 12px; z-index: 20; max-width: 38%;
-    color: #f2eee6; background: rgba(10,8,18,0.72); border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 8px; padding: 9px 12px; font: 12px/1.45 system-ui, sans-serif; white-space: pre-wrap;
+    position: fixed; left: 12px; bottom: 58px; z-index: 20; max-width: 38%; display: none;
+    color: #f2eee6; background: rgba(10,8,18,0.82); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px; padding: 8px 11px; font: 11px/1.4 system-ui, sans-serif; white-space: pre-wrap;
   }
+  #infoBtn { position: fixed; left: 12px; bottom: 12px; z-index: 25; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: rgba(10,8,18,0.82); color: #fff; font-weight: 800; }
+  #report.info-open { display: block; }
+  .dateHead {
+    display: flex; align-items: center; gap: 8px; margin: 12px 4px 5px;
+    font: 700 11px system-ui, sans-serif; letter-spacing: 0.7px; color: #c4b5fd;
+    border-bottom: 1px solid rgba(196,181,253,0.3); padding-bottom: 5px;
+  }
+  .dateHead .cnt { margin-left: auto; background: rgba(124,58,237,0.4); border-radius: 999px; padding: 1px 8px; }
   #hint {
-    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20;
-    color: rgba(240,236,250,0.75); font: 600 13px system-ui, sans-serif; text-shadow: 0 2px 8px #000;
-    pointer-events: none; text-align: center;
+    position: fixed; left: 58px; right: 174px; bottom: 23px; z-index: 20;
+    color: rgba(240,236,250,0.75); font: 600 12px system-ui, sans-serif; text-shadow: 0 2px 8px #000;
+    pointer-events: none; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 </style>
 <script type="importmap">
@@ -127,6 +155,7 @@
 </head>
 <body>
 <div id="app"></div>
+<div id="menuScrim"></div>
 <button id="menuBtn" title="Open asset index (left)">☰ ASSETS</button>
 <div id="zoomBar">
   <button id="zoomIn" title="Zoom in">+</button>
@@ -137,7 +166,14 @@
   <div class="menuHead">
     <span class="menuTitle">ASSETS</span>
     <input id="search" class="searchInput" type="text" autocomplete="off" placeholder="Search… (in open pack)">
+    <button id="calendarBtn" class="calendarBtn" title="Filter by build date">▣</button>
     <button id="menuClose" class="closeBtn" title="Close">✕</button>
+  </div>
+  <div id="dateFilter">
+    <select id="dateMode"><option value="all">All dates</option><option value="today">Today</option><option value="range">Date range</option></select>
+    <input id="dateFrom" type="date" aria-label="From date">
+    <input id="dateTo" type="date" aria-label="To date">
+    <button id="dateOk" class="calendarBtn">OK</button><button id="dateClear" class="calendarBtn">Clear</button>
   </div>
   <div id="crumbBar"></div>
   <div id="indexList"></div>
@@ -150,7 +186,8 @@
   <div class="txt"></div>
   <button class="navBtn" id="nextBtn" title="Next model (→)">›</button>
 </div>
-<div id="hint">Drag to orbit · Scroll / + − to zoom · Click a model or pick from ☰ ASSETS to open its stage · ← → move between models</div>
+<button id="infoBtn" title="Gallery status">i</button>
+<div id="hint">Drag to orbit · Scroll to zoom</div>
 <div id="report">building gallery…</div>
 <script type="module" src="./asset-gallery.js"></script>
 </body>

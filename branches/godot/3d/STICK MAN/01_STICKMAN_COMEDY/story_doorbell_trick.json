@@ -1,0 +1,17 @@
+{
+  "title": "The Doorbell Trick",
+  "fps": 30,
+  "resolution": [720, 1280],
+  "total_duration": 12.0,
+  "beats": [
+    { "duration": 1.2, "action": "idle", "emotion": "thinking", "caption": "He heard the doorbell.", "shout": "DING DONG!", "move_x": 0, "prop": "none", "mess": 0.15, "room": "living", "shot": "wide" },
+    { "duration": 1.0, "action": "notice_right", "emotion": "surprised", "caption": "But he wasn't dressed.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.15, "room": "living", "shot": "reaction" },
+    { "duration": 1.2, "action": "reach", "emotion": "thinking", "caption": "So he grabbed a mop.", "shout": "", "move_x": -30, "prop": "mop", "mess": 0.15, "room": "living", "shot": "insert" },
+    { "duration": 1.4, "action": "point", "emotion": "excited", "caption": "And made one tiny change.", "shout": "", "move_x": 35, "prop": "mop", "mess": 0.15, "room": "hall", "shot": "close" },
+    { "duration": 1.4, "action": "run", "emotion": "fear", "caption": "He ran back inside.", "shout": "", "move_x": -100, "prop": "none", "mess": 0.15, "room": "living", "shot": "wide" },
+    { "duration": 1.2, "action": "sit", "emotion": "happy", "caption": "Then he waited.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.05, "room": "living", "shot": "medium" },
+    { "duration": 1.0, "action": "surprise", "emotion": "surprised", "caption": "The door opened by itself.", "shout": "CLICK.", "move_x": 0, "prop": "none", "mess": 0.05, "room": "hall", "shot": "insert" },
+    { "duration": 1.2, "action": "notice_right", "emotion": "confused", "caption": "Nobody was outside.", "shout": "", "move_x": 0, "prop": "none", "mess": 0.05, "room": "hall", "shot": "reaction" },
+    { "duration": 1.4, "action": "facepalm", "emotion": "frustrated", "caption": "He had taped the mop to the bell.", "shout": "OH.", "move_x": 0, "prop": "mop", "mess": 0.05, "room": "hall", "shot": "close" }
+  ]
+}

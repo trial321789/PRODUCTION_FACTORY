@@ -125,6 +125,8 @@ reads as a bug.
 - Add facial controls and eye targets early.
 - Use procedural motion for secondary parts and springs, not for acting.
 - Check mesh deformation and intersections at extreme poses.
+- Three.js girl/big-head rig implementation: see `THREEJS_GIRL_ANIMATION.md`
+  (same folder) — mandatory before animating Three.js characters.
 
 ## 14. Reference policy
 

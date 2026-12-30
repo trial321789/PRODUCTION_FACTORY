@@ -1,0 +1,17 @@
+{
+  "title": "Portrait Story Board",
+  "format": "9:16",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "durationSeconds": 8,
+  "captureUrl": "story-board.html?frame=0",
+  "storyBeats": [
+    "idle",
+    "notice",
+    "reach",
+    "scared",
+    "run",
+    "recover"
+  ]
+}

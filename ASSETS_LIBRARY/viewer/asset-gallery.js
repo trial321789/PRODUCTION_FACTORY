@@ -16,7 +16,6 @@ import archerBlueUrl from '../characters3d/stickman-archer/models/variants/Stick
 import { EXPRESSIONS, POSES, applyExpression, applyPose } from '../characters3d/expressions.js';
 
 const app = document.getElementById('app');
-const reportEl = document.getElementById('report');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(1);
 renderer.setSize(innerWidth, innerHeight);
@@ -106,11 +105,9 @@ const HORROR_PROPS = new Set(['Knife', 'Bat', 'Rope', 'Key', 'Padlock', 'Mirror'
     'Door', 'DoorAjar', 'DoorClosed', 'WallClock', 'HangingLamp', 'WallLamp', 'Streetlamp', 'LightSwitch',
     'ImpactSpark', 'ShockwaveRing', 'CrackDecal', 'BloodSplatSprite']);
 const HORROR_NAMES = new Set([...HORROR_PROPS, 'masked_intruder', 'ghost_child', 'shadow_hound', 'spider_creature']);
-function packOf(it) {
-    if (it.name.startsWith('Tn') || it.name.startsWith('tn_')) return 'tn';
-    if (HORROR_NAMES.has(it.name)) return 'horror';
-    return 'generic';
-}
+let DATE_MAP = {};
+try { DATE_MAP = await (await fetch('./asset-dates.json')).json(); } catch (e) { console.warn('asset-dates.json:', e.message); }
+const dateNames = new Set(Object.values(DATE_MAP).flatMap(list => list.map(e => e.name)));
 for (const it of items) it.pack = packOf(it);
 const packCount = p => p === 'all' ? items.length : items.filter(it => it.pack === p).length;
 
@@ -193,19 +190,31 @@ function layout(visible) {
 }
 
 // ---- Filter state, index menu (left), pack menu (right) ----
-const state = { pack: 'all', query: '', view: 'packs', selected: null, mode: 'grid', lastInteract: -10 };
+const today = new Date().toISOString().slice(0, 10);
+const state = { pack: 'all', query: '', view: 'packs', selected: null, mode: 'grid', lastInteract: -10, dateMode: 'all', dateFrom: today, dateTo: today };
 const menuEl = document.getElementById('menu');
 const listEl = document.getElementById('indexList');
 const crumbEl = document.getElementById('crumbBar');
 const footEl = document.getElementById('menuFoot');
+const reportEl = document.getElementById('report');
 const stageNameEl = document.getElementById('stageName');
 const stageDescEl = document.getElementById('stageDesc');
 const exitBtn = document.getElementById('exitStage');
 const hintEl = document.getElementById('hint');
 const searchEl = document.getElementById('search');
+const dateFilterEl = document.getElementById('dateFilter');
+const dateModeEl = document.getElementById('dateMode');
+const dateFromEl = document.getElementById('dateFrom');
+const dateToEl = document.getElementById('dateTo');
 
 function matches(it) {
     if (state.pack !== 'all' && it.pack !== state.pack) return false;
+    if (state.dateMode !== 'all') {
+        const dates = Object.entries(DATE_MAP).filter(([, list]) => list.some(e => e.name === it.name)).map(([d]) => d);
+        if (!dates.length) return false;
+        if (state.dateMode === 'today' && state.dateFrom && !dates.includes(state.dateFrom)) return false;
+        if (state.dateMode === 'range' && ((state.dateFrom && dates.every(d => d < state.dateFrom)) || (state.dateTo && dates.every(d => d > state.dateTo)))) return false;
+    }
     const q = state.query.trim().toLowerCase();
     return !q || it.name.toLowerCase().includes(q);
 }
@@ -213,17 +222,19 @@ const currentList = () => items.filter(matches);
 
 function tagFor(it) {
     if (it.pack === 'tn') return '<span class="idxTag tn">TN</span>';
-    if (it.pack === 'horror') return '<span class="idxTag horror">HORROR</span>';
+    if (it.pack === 'home') return '<span class="idxTag horror">HOME</span>';
     return `<span class="idxTag">${it.kind.toUpperCase()}</span>`;
 }
 const PACK_ROWS = [
-    { id: 'horror', label: '1 · HORROR PACK' },
+    { id: 'home', label: '1 · HOME PACK' },
     { id: 'tn', label: '2 · TN PACK' },
-    { id: 'all', label: 'ALL ASSETS' },
-    { id: 'generic', label: 'GENERIC' }
+    { id: 'all', label: 'ALL ASSETS' }
 ];
 function packLabel(p) {
-    return p === 'horror' ? '1 · HORROR PACK' : p === 'tn' ? '2 · TN PACK' : p === 'generic' ? 'GENERIC' : 'ALL ASSETS';
+    return p === 'home' ? '1 · HOME PACK' : p === 'tn' ? '2 · TN PACK' : 'ALL ASSETS';
+}
+function packOf(it) {
+    return (it.name.startsWith('Tn') || it.name.startsWith('tn_')) ? 'tn' : 'home';
 }
 const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Left menu v4: pack rows first (Horror row 1), drill-down lists its assets,
@@ -314,6 +325,18 @@ function applyFilter() {
     footEl.textContent = `${visible.length} of ${items.length} shown · ${packLabel(state.pack)} · click a number to open its stage`;
     syncState();
     return visible;
+}
+const scrim = document.getElementById('menuScrim');
+function setMenu(open) {
+    menuEl.classList.toggle('open', open);
+    scrim.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    renderer.domElement.style.position = open ? 'fixed' : '';
+    renderer.domElement.style.left = open ? '25vw' : '';
+    renderer.domElement.style.top = open ? '0' : '';
+    renderer.domElement.style.width = open ? '75vw' : '';
+    renderer.domElement.style.height = open ? '100vh' : '';
+    renderer.domElement.style.objectFit = 'contain';
 }
 // mode 'home' (top ALL pill / back) shows pack rows; 'drill' opens that pack's list.
 function setPack(pack, mode = 'drill') {
@@ -421,10 +444,26 @@ function stepStage(dir) {
 // ---- UI wiring ----
 document.getElementById('menuBtn').addEventListener('click', () => {
     const opening = !menuEl.classList.contains('open');
-    menuEl.classList.toggle('open');
+    setMenu(opening);
     if (opening) setTimeout(() => searchEl.focus(), 60);
 });
-document.getElementById('menuClose').addEventListener('click', () => menuEl.classList.remove('open'));
+document.getElementById('menuClose').addEventListener('click', () => setMenu(false));
+scrim.addEventListener('click', () => setMenu(false));
+dateFromEl.value = today;
+dateToEl.value = today;
+document.getElementById('calendarBtn').addEventListener('click', () => dateFilterEl.classList.toggle('open'));
+document.getElementById('infoBtn').addEventListener('click', () => reportEl.classList.toggle('info-open'));
+function updateDateFilter() {
+    state.dateMode = dateModeEl.value;
+    state.dateFrom = dateFromEl.value;
+    state.dateTo = dateToEl.value;
+    applyFilter();
+}
+document.getElementById('dateOk').addEventListener('click', () => { updateDateFilter(); dateFilterEl.classList.remove('open'); });
+document.getElementById('dateClear').addEventListener('click', () => {
+    dateModeEl.value = 'all'; state.dateMode = 'all'; state.dateFrom = ''; state.dateTo = '';
+    dateFilterEl.classList.remove('open'); applyFilter();
+});
 searchEl.addEventListener('input', () => onSearch(searchEl.value));
 searchEl.addEventListener('keydown', e => e.stopPropagation());
 document.getElementById('zoomIn').addEventListener('click', () => zoomBy(0.78));
@@ -479,7 +518,7 @@ addEventListener('keydown', e => {
     if (e.target?.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight') { stepStage(1); }
     else if (e.key === 'ArrowLeft') { stepStage(-1); }
-    else if (e.key === 'Escape') { if (state.mode === 'stage') exitStage(); menuEl.classList.remove('open'); }
+    else if (e.key === 'Escape') { if (state.mode === 'stage') exitStage(); setMenu(false); }
     else if (e.key === '+' || e.key === '=') zoomBy(0.78);
     else if (e.key === '-') zoomBy(1.28);
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); menuEl.classList.add('open'); searchEl.focus(); }

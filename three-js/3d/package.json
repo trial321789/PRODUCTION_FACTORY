@@ -11,6 +11,7 @@
     "join": "node scripts/join-parts.mjs"
   },
   "dependencies": {
+    "@pixiv/three-vrm": "^3.7.0",
     "gsap": "^3.14.0",
     "moebius-core": "github:Checkpoint-Forge/moebius-core",
     "pixi.js": "^8.14.0",
