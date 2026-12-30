@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>#182 Cube Firefighter</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#191423;color:#fff;font-family:system-ui}
+#stage{height:100%}canvas{display:block}#bar{position:fixed;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;max-height:94vh;overflow:auto;padding:6px}
+button{background:#171326eF;color:#fff;border:1px solid #8d7aaa;border-radius:20px;padding:9px 13px;text-align:left;font-weight:700;font-size:12px;white-space:nowrap}button.active{background:#7c3aed}
+#title{position:fixed;top:18px;left:50%;transform:translateX(-50%);text-align:center;font-weight:800;font-size:23px}#label{font-size:13px;color:#d8c8ff;margin-top:3px}
+</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head>
+<body><div id="stage"></div><div id="title">#182 Cube Firefighter<div id="label">Relaxed_Stand</div></div><div id="bar"></div>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;document.querySelector('#stage').appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x191423);s.add(new THREE.HemisphereLight(0xfff2df,0x3a3358,2));let l=new THREE.DirectionalLight(0xffe8c8,2.5);l.position.set(3,5,4);s.add(l);
+const g=await new GLTFLoader().loadAsync('/npc_Firefighter.glb');s.add(g.scene);const m=new THREE.AnimationMixer(g.scene),acts={};for(const c of g.animations){acts[c.name]=m.clipAction(c);acts[c.name].loop=THREE.LoopRepeat}
+const names=['Relaxed_Stand','Confident_Point','Thinking_Question','Proud_HandsOnHips','Shrug_Confused','Walk_Cartoon','Run_Panic','Jump_Crouch','Jump_Air','Jump_Land','Wave_Salute','Big_Wave','Shy_ScratchHead','Shock_HandsOnCheeks','Point_Shout','Angry_Balloon','Cry_Fountain','Laugh_BellyJiggle','Scared_Shiver','Dizzy_Stars','Freeze_IceBlock','Sneeze_HeadPop','Deflate_MeltSad','Victory_Cheer','Spin_TwirlDance'];
+let cur;function play(n){if(!acts[n])return;m.stopAllAction();acts[n].reset().play();cur=n;document.querySelector('#label').textContent=n;document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.n===n))}
+for(const n of names){let b=document.createElement('button');b.textContent=n;b.dataset.n=n;b.onclick=()=>play(n);document.querySelector('#bar').appendChild(b)}play('Relaxed_Stand');
+const c=new THREE.PerspectiveCamera(38,1,.05,100);let yaw=.35,pitch=.25,dist=3.2,drag=0,lx=0,ly=0;function frame(){c.position.set(dist*Math.cos(pitch)*Math.sin(yaw),.7+dist*Math.sin(pitch),dist*Math.cos(pitch)*Math.cos(yaw));c.lookAt(0,.7,0)};let cv=r.domElement;cv.onpointerdown=e=>{drag=1;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){yaw-=(e.clientX-lx)*.008;pitch=Math.max(-.1,Math.min(1.1,pitch+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY}};cv.onpointerup=()=>drag=0;cv.onwheel=e=>{e.preventDefault();dist=Math.max(1.8,Math.min(7,dist+Math.sign(e.deltaY)*.25))};
+function resize(){r.setSize(innerWidth,innerHeight,false);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()}addEventListener('resize',resize);resize();let clock=new THREE.Clock();r.setAnimationLoop(()=>{m.update(Math.min(clock.getDelta(),.05));frame();r.render(s,c)});window.__ffReady=true;
+</script></body></html>
