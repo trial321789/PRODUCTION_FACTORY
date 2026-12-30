@@ -17,6 +17,7 @@ def mat(name,rgb):
 SKIN=mat("Skin",(.82,.56,.34)); BLACK=mat("Black",(.025,.02,.025)); WHITE=mat("White",(.95,.95,.9))
 NAVY=mat("Navy",(.06,.11,.20)); BOOT=mat("Boot",(.04,.035,.03)); GOLD=mat("Gold",(1,.68,.05))
 PALETTES=[(.20,.48,.85),(.85,.22,.12),(.15,.65,.45),(.72,.30,.72),(.90,.50,.10),(.25,.65,.75),(.55,.45,.22),(.32,.38,.55)]
+HAIR=mat("Hair",(.08,.045,.025)); BROWN=mat("BagBrown",(.35,.18,.08)); METAL=mat("AccessoryMetal",(.45,.5,.55))
 
 def make(name, top_rgb):
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
@@ -47,9 +48,34 @@ def make(name, top_rgb):
         B("Brow",(.10*side,-.197,1.08),(.10,.018,.025),BLACK,"head",(0,0,-.14*side))
     B("Nose",(0,-.205,.94),(.05,.03,.05),SKIN,"head")
     B("Mouth",(0,-.198,.82),(.10,.015,.025),BLACK,"head")
-    B("HelmetBrim",(0,-.01,1.16),(.48,.42,.045),top,"head")
-    B("HelmetDome",(0,.01,1.25),(.44,.40,.14),top,"head")
-    B("Badge",(0,-.215,1.25),(.12,.018,.13),GOLD,"head")
+    helmet_roles={"Firefighter","ConstructionWorker","Foreman","BikeCourier","TrafficCop"}
+    cap_roles={"CommuterMale","CommuterFemale","TaxiDriver","BusDriver","DeliveryCourier","FoodRider","PoliceOfficer","Paramedic","Teacher","Doctor","TouristMale","TouristFemale","Jogger","DogWalker","Skateboarder","StreetMusician","GraffitiArtist","RushWorker","MallShopper","ParkingAttendant","SanitationWorker","MailCarrier","NeighborhoodKid","TeenagerPhone"}
+    if name in helmet_roles:
+        B("HelmetBrim",(0,-.01,1.16),(.48,.42,.045),top,"head")
+        B("HelmetDome",(0,.01,1.25),(.44,.40,.14),top,"head")
+        B("Badge",(0,-.215,1.25),(.12,.018,.13),GOLD,"head")
+    elif name in cap_roles:
+        B("CapBrim",(0,-.20,1.10),(.34,.16,.035),top,"head")
+        B("CapTop",(0,.01,1.16),(.34,.30,.09),top,"head")
+    else:
+        B("HairBlock",(0,.02,1.14),(.34,.30,.08),HAIR,"head")
+    # Role silhouettes: every prop is a rigid block attached to a single bone.
+    if any(x in name for x in ("Courier","MailCarrier","SchoolStudent","CollegeStudent","NeighborhoodKid")):
+        B("Backpack",(0,.16,.68),(.28,.10,.24),BROWN,"spine")
+    if any(x in name for x in ("Doctor","Nurse","Paramedic")):
+        B("MedicalBadge",(0,-.13,.58),(.08,.018,.08),WHITE,"spine")
+    if any(x in name for x in ("Police","Security","Parking","Valet")):
+        B("Radio",(.12,-.13,.60),(.06,.025,.10),BLACK,"spine")
+    if any(x in name for x in ("Teacher","Librarian","BankTeller","Priest","Imam")):
+        B("Clipboard",(.22,-.08,.48),(.13,.035,.18),BROWN,"arm.1")
+    if any(x in name for x in ("Tourist","Photographer")):
+        B("Camera",(.18,-.13,.58),(.10,.05,.08),BLACK,"arm.1")
+    if any(x in name for x in ("Barista","Bartender","StreetVendor","Newsvendor")):
+        B("Apron",(0,-.125,.55),(.22,.018,.22),BROWN,"spine")
+    if any(x in name for x in ("Musician","Guitar")):
+        B("Instrument",(.18,-.13,.45),(.16,.035,.24),BROWN,"arm.1")
+    if any(x in name for x in ("Bouncer","Foreman","ConstructionWorker")):
+        B("ShoulderMark",(.18,-.12,.70),(.08,.025,.08),YELLOW if 'YELLOW' in globals() else GOLD,"spine")
     arm_data=bpy.data.armatures.new(name+"Rig"); arm=bpy.data.objects.new(name+"Rig",arm_data); bpy.context.collection.objects.link(arm)
     bpy.context.view_layer.objects.active=arm; bpy.ops.object.mode_set(mode="EDIT")
     def bone(n,h,t,p=None):
